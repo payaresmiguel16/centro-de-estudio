@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: verde institucional y dorado, fondo claro; letra hiperlegible; una columna, bloques grandes y táctiles. */
+:root{--bg:#f3f5ef;--surface:#ffffff;--ink:#17231c;--muted:#56665c;--green:#0e5a3c;--green-ink:#ffffff;--gold:#a8780a;--line:#d6ddd1;--ok:#1b7a44;--okbg:#e2f3e8;--bad:#b3341f;--badbg:#fbe7e2;--soft:#e8efe4;--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Atkinson Hyperlegible','Segoe UI',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1712;--surface:#18231c;--ink:#e8efe9;--muted:#9db0a3;--green:#4fc08a;--green-ink:#08150e;--gold:#e0b44a;--line:#2a3a2f;--ok:#5fd08d;--okbg:#17352358;--bad:#ff8d77;--badbg:#3a1d17;--soft:#1f2e24}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1712;--surface:#18231c;--ink:#e8efe9;--muted:#9db0a3;--green:#4fc08a;--green-ink:#08150e;--gold:#e0b44a;--line:#2a3a2f;--ok:#5fd08d;--okbg:#17352358;--bad:#ff8d77;--badbg:#3a1d17;--soft:#1f2e24}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;line-height:1.1;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:8px 0 14px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 6px;min-height:92px;cursor:pointer;text-align:center;font-size:15px;line-height:1.2}
+.ic[aria-pressed="true"]{border-color:var(--gold);background:var(--soft)}
+.ic.ok{border-color:var(--ok);background:var(--okbg)}
+.ic.bad{border-color:var(--bad);background:var(--badbg)}
+.ic[disabled]{opacity:.35;cursor:default}
+.insig{display:block;max-width:100%;height:auto}
+.big{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:6px 0}
+.seg2{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px}
+.seg2 .btn{white-space:nowrap}
+.escal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
+.escal .ic{min-height:0;padding:6px 4px;font-size:13px}
+</style>
+
+<style>
+.top{padding:10px 16px 8px}
+.top h1{font-size:24px;white-space:nowrap}
+.top .in{align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.04em;white-space:nowrap}
+.mat>summary .small{white-space:nowrap}
+.fold{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.fold>summary{cursor:pointer;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 20px/1.2 var(--display);list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-size:24px;color:var(--muted)}
+.fold[open]>summary::after{content:"–"}
+.fold>.in{padding:0 0 14px}
+.mat{margin-top:10px}
+.mat>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:17px;list-style:none;padding:4px 2px}
+.mat>summary::-webkit-details-marker{display:none}
+.mat>summary::after{content:"+";font-size:22px;color:var(--muted)}
+.mat[open]>summary::after{content:"–"}
+.fila{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:10px 12px 12px;min-height:52px;margin-top:6px;overflow:hidden}
+.fila.due{border-left-color:var(--gold)}
+.fila .ft{display:grid;min-width:0}
+.fila .ft b{font-size:17px;line-height:1.25}
+.fila .pc{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.fila::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:var(--p,0%);background:var(--green)}
+.sig{border-left:6px solid var(--gold)}
+.pj2{display:flex;gap:12px;align-items:center}
+.pj2 .rk{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pj2 h2{font-size:26px}
+@media (max-width:520px){.slot{grid-template-columns:1fr;gap:2px}.slotw{grid-template-columns:1fr}.hecho{min-height:44px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--green);color:var(--green-ink);padding:14px 16px 12px}
+.top .in{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.top h1{font-size:34px}
+.chip{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:15px;white-space:nowrap}
+.top .xp{max-width:760px;margin:8px auto 0}
+.xpbar{height:8px;background:rgba(255,255,255,.22);border-radius:6px;overflow:hidden}
+.xpbar span{display:block;height:100%;background:#e8c15a;width:0;transition:width .4s}
+.xptxt{font-size:13px;opacity:.92;margin-top:3px}
+</style>
+<header class="top">
+  <div class="in">
+    <div>
+      <div class="eyebrow">Técnico Profesional en Servicio de Policía</div>
+      <h1>Centro de Estudio</h1>
+    </div>
+    <div class="chip" id="chipBloques">Nv 1</div>
+  </div>
+  <div class="xp"><div class="xpbar"><span id="xpFill"></span></div><div class="xptxt" id="xpTxt"></div></div>
+</header>
+
+<style>
+.timer{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.timer .in{max-width:760px;margin:0 auto;padding:10px 16px;display:grid;gap:8px}
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.time{font:700 34px/1 var(--display);font-variant-numeric:tabular-nums;min-width:84px}
+.modo{font-size:14px;color:var(--muted)}
+.timer .in{padding:6px 16px 8px;gap:4px}
+.aj summary{cursor:pointer;font-size:14px;color:var(--muted);min-height:32px;display:flex;align-items:center}
+.seg{display:flex;gap:6px;margin-left:auto}
+.btn{border:2px solid var(--green);background:transparent;color:var(--green);border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700}
+.btn.fill{background:var(--green);color:var(--green-ink)}
+.btn.sm{padding:6px 10px;min-height:38px;font-size:15px}
+.btn[aria-pressed="true"]{background:var(--soft)}
+.btn:disabled{opacity:.5;cursor:default}
+.meta{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px}
+.tbar{height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
+.tbar span{display:block;height:100%;background:var(--gold);width:0}
+</style>
+<div class="timer" role="region" aria-label="Temporizador de estudio">
+  <div class="in">
+    <div class="trow" style="flex-wrap:nowrap">
+      <div class="time" id="tTime" aria-live="off">25:00</div>
+      <div class="modo" id="tModo">Estudio</div>
+      <button class="btn fill sm" id="tGo" style="margin-left:auto">Iniciar</button>
+      <button class="btn sm" id="tReset">Reiniciar</button>
+    </div>
+    <details class="aj">
+      <summary>Duración y meta del bloque</summary>
+      <div class="trow" style="margin-top:8px">
+        <button class="btn sm" id="m10" aria-pressed="false">10 min</button>
+        <button class="btn sm" id="m25" aria-pressed="true">25 min</button>
+        <button class="btn sm" id="m5" aria-pressed="false">Pausa 5</button>
+      </div>
+      <input class="meta" id="tMeta" type="text" maxlength="90" placeholder="Meta: por ejemplo, 10 tarjetas de Rangos" aria-label="Meta de este bloque" style="margin-top:8px">
+    </details>
+    <div class="tbar" aria-hidden="true"><span id="tFill"></span></div>
+  </div>
+</div>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:16px 16px 80px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stack{display:grid;gap:14px}
+.sec{margin-top:22px}
+.sec>h2{font-size:26px;margin-bottom:10px}
+.grid{display:grid;gap:12px}
+.tema{display:grid;gap:8px;text-align:left;width:100%;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--green);border-radius:14px;padding:14px 16px}
+.tema h3{font-size:24px}
+.tema .sub{color:var(--muted);font-size:15px}
+.tema.due{border-left-color:var(--gold)}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green);border-radius:6px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:14px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.tag.gold{background:var(--gold);color:#fff}
+:root:not([data-theme="light"]) .tag.gold{color:#1a1204}
+.back{margin-bottom:10px}
+.lead{color:var(--muted);margin:6px 0 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:16px 0 12px;padding-bottom:4px}
+.tabs .btn{white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--bg);border-radius:12px;padding:12px}
+.steps li::before{content:counter(s);font:700 22px/36px var(--display);width:36px;height:36px;text-align:center;border-radius:50%;background:var(--green);color:var(--green-ink)}
+.steps b{display:block}
+.flash{min-height:190px;display:grid;gap:12px;align-content:space-between}
+.flash .q{font-size:22px;line-height:1.35}
+.flash .a{background:var(--soft);border-radius:12px;padding:12px 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1;min-width:130px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer;min-height:48px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pick{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;min-height:46px;cursor:pointer}
+.pick[disabled]{opacity:.35;cursor:default}
+.slots{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;counter-reset:o}
+.slots li{counter-increment:o;background:var(--okbg);border-radius:10px;padding:8px 12px}
+.slots li::before{content:counter(o)". ";font-weight:700}
+.note{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.note:last-child{border-bottom:0}
+.note span{flex:1;overflow-wrap:anywhere}
+textarea.meta{min-height:70px;resize:vertical}
+.small{font-size:15px;color:var(--muted)}
+.dia summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:19px}
+.dia .cl{background:var(--soft);border-radius:10px;padding:8px 12px;margin-top:6px}
+.slot{display:grid;grid-template-columns:104px 1fr;gap:10px;text-align:left;width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;min-height:56px}
+.hh{font:700 17px/1.2 var(--display);color:var(--green)}
+.slotw{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-top:8px}
+.slotw .slot{margin-top:0}
+.hecho{border:2px solid var(--green);background:transparent;color:var(--green);border-radius:12px;font-weight:700;cursor:pointer;min-height:56px}
+.hecho[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+.pj{display:flex;gap:16px;align-items:center}
+.pj .esc{flex:0 0 auto}
+.lg{grid-template-columns:1fr 1fr}
+@media (max-width:440px){.lg{grid-template-columns:1fr}}
+.logro{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);opacity:.55}
+.logro.on{opacity:1;border-color:var(--gold);border-left-width:6px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;place-items:center;z-index:20;padding:16px}
+.mcard{background:var(--surface);border-radius:20px;padding:24px;text-align:center;max-width:340px;width:100%;display:grid;gap:8px;justify-items:center;animation:pop .35s ease-out}
+.mcard h2{font-size:36px}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.txt p{margin:0 0 22px;line-height:1.75}
+.txt .fr.blk{display:block;margin:3px 0}
+.gancho{display:block;font:700 15px var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.hole{border:0;border-bottom:3px solid var(--gold);background:var(--soft);border-radius:4px;padding:.1em 3px;margin:0 1px;font:inherit;color:var(--ink);cursor:pointer;line-height:1.3;vertical-align:baseline;min-height:1.5em}
+.rev{color:var(--ok);font-weight:700}
+.big{font-size:22px;line-height:1.5}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;max-width:90%;display:none;z-index:9}
+</style>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+
+<script>
+/* ================= TEMAS =================
+   Cada tema: id, titulo, materia, resumen, estrategia[], tarjetas[], quiz[], ordenes[].
+   Los temas nuevos se agregan en el marcador de abajo. */
+const TEMAS = [
+{
+  id:'codigo-etica', titulo:'Código de Ética Policial', materia:'Identidad y Cultura Institucional',
+  ganchos:['Servir','Ejemplo','Imparcial','Lema'],
+  notaTexto:'Texto del PDF de tu escuela. En el párrafo 3 tu foto dice “oficiosamente” donde el PDF dice “ilegalmente”. Pregunta a tu instructor cuál debes decir.',
+  texto:[
+    'Como policía tengo la obligación fundamental de servir a la sociedad,| proteger vidas y bienes;| defender al inocente del engaño,| a los débiles de la opresión y la intimidación;| emplear la paz contra la violencia y el desorden| y respetar los derechos constitucionales de libertad, igualdad y justicia de todos los hombres.',
+    'Llevaré una vida irreprochable como ejemplo para todos;| mostraré valor y calma frente al peligro, al desprecio, al abuso o al oprobio;| practicaré la moderación en todo| y tendré constantemente presente el bienestar de los demás.| Seré honesto en mi pensamiento y en mis acciones,| tanto en mi vida personal como profesional;| seré un ejemplo en el cumplimiento de las leyes y de los reglamentos de mi institución.| Todo lo que observe de naturaleza confidencial o que se me confíe en el ejercicio de mis funciones oficiales,| lo guardaré en secreto| a menos que su revelación sea necesaria en cumplimiento de mi deber.',
+    'Nunca actuaré ilegalmente| ni permitiré que los sentimientos, prejuicios, animosidades o amistades personales lleguen a influir sobre mis decisiones.| Seré inflexible pero justo con los delincuentes| y haré observar las leyes en forma cortés y adecuada,| sin temores ni favores,| sin malicia o mala voluntad,| sin emplear violencia o fuerza innecesaria| y sin aceptar jamás recompensas.',
+    'Reconozco que el lema “Dios y Patria” simboliza la fe del público| y que lo acepto en representación de la confianza de mis conciudadanos| y que lo conservaré mientras que siga fiel a los principios de la ética policial.| Lucharé constantemente para lograr estos objetivos e ideales,| dedicándome ante Dios a la profesión escogida: LA POLICIA.'
+  ],
+  resumen:'El código tiene cuatro párrafos. Para recordarlos usa la palabra SEIL, que suena a sello: Servir, Ejemplo, Imparcial y Lema. Primero aprende la idea de cada párrafo y después las palabras exactas del PDF de tu escuela.',
+  estrategia:[
+    {t:'Aprende el esqueleto',d:'Di en voz alta SEIL: Servir, Ejemplo, Imparcial, Lema. Repítelo tres veces sin mirar.'},
+    {t:'Un párrafo por bloque',d:'Dedica un bloque a cada párrafo. Escúchalo, repítelo con el texto a la vista, tápalo y dilo de memoria.'},
+    {t:'Une los párrafos',d:'Al terminar el segundo, di el primero y el segundo juntos. Luego suma el tercero, y después el cuarto.'},
+    {t:'Grábate',d:'Graba tu voz diciendo el código completo. Escúchalo caminando o antes de dormir.'},
+    {t:'Confirma la versión',d:'En el párrafo 3 tu foto dice “oficiosamente” y el PDF dice “ilegalmente”. Pregunta a tu instructor cuál debes decir.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué significa SEIL?',a:'Los cuatro párrafos: Servir, Ejemplo, Imparcial y Lema.'},
+    {q:'Párrafo 1 (Servir): ¿cuál es mi obligación fundamental?',a:'Servir a la sociedad: proteger vidas y bienes, defender al inocente y al débil, usar la paz contra la violencia y respetar la libertad, la igualdad y la justicia.'},
+    {q:'Párrafo 2 (Ejemplo): ¿qué prometo sobre mi conducta?',a:'Una vida irreprochable, valor y calma ante el peligro, moderación, honestidad, cumplir las leyes y los reglamentos y guardar la confidencialidad.'},
+    {q:'Párrafo 3 (Imparcial): ¿qué no debe influir en mis decisiones?',a:'Los sentimientos, los prejuicios, las animosidades y las amistades personales.'},
+    {q:'Párrafo 3: ¿cómo trato a los delincuentes?',a:'Inflexible pero justo, haciendo cumplir la ley con cortesía, sin violencia ni fuerza innecesaria y sin aceptar jamás recompensas.'},
+    {q:'Párrafo 4 (Lema): ¿qué simboliza “Dios y Patria”?',a:'La fe del público y la confianza de mis conciudadanos. Lo conservo mientras sea fiel a la ética policial.'},
+    {q:'¿Cómo termina el código?',a:'Luchando constantemente por esos ideales y dedicándome ante Dios a la profesión escogida: La Policía.'},
+    {q:'¿Con qué palabras empieza cada párrafo?',a:'1: “Como policía tengo la obligación fundamental”. 2: “Llevaré una vida irreprochable”. 3: “Nunca actuaré…”. 4: “Reconozco que el lema…”.'}
+  ],
+  quiz:[
+    {q:'Un amigo de la infancia comete una infracción frente a ti. ¿Qué párrafo del código te guía?',o:['Servir','Ejemplo','Imparcial','Lema'],c:2,e:'El párrafo 3 dice que las amistades personales no deben influir en tus decisiones.'},
+    {q:'Alguien te ofrece dinero para que no pongas un comparendo. ¿Qué dice el código?',o:['Aceptar si es poco','Nunca aceptar recompensas','Aceptar si nadie ve','Pedir más'],c:1,e:'El párrafo 3 termina diciendo que jamás aceptarás recompensas.'},
+    {q:'¿Qué haces con la información confidencial que conoces por tu función?',o:['Se la cuentas a tus amigos','La publicas en redes','La guardas en secreto, salvo que revelarla sea necesario para cumplir tu deber','La olvidas'],c:2,e:'Está en el párrafo 2, el de Ejemplo.'},
+    {q:'“Dios y Patria” simboliza…',o:['El uniforme','La fe del público y la confianza de los ciudadanos','El grado de los oficiales','El saludo militar'],c:1,e:'Es la idea central del párrafo 4, el del Lema.'}
+  ],
+  ordenes:[{titulo:'Ordena los cuatro párrafos',items:['Servir','Ejemplo','Imparcial','Lema']}]
+},
+{
+  id:'oracion-patria', titulo:'Oración Patria', materia:'Identidad y Cultura Institucional',
+  ganchos:['Corazón','Querido','Gloria'],
+  notaTexto:'Texto del PDF de tu escuela.',
+  texto:[
+    'Colombia patria mía,| te llevo con amor en mi corazón,| creo en tu destino| y espero verte siempre grande, respetada y libre.',
+    'En ti amo todo lo que me es querido:| tus glorias, tu hermosura, mi hogar,| las tumbas de mis mayores, mis creencias,| el fruto de mis esfuerzos| y la realización de mis sueños.',
+    'Ser policía tuyo es la mayor de mis glorias,| mi ambición más grande| es llevar con honor el título de colombiano| y, llegado el caso, morir por defenderte.'
+  ],
+  resumen:'La Oración Patria tiene tres partes. Recuerda la secuencia Corazón, Querido, Gloria: primero el amor a Colombia, luego lo que amas en ella, y al final lo que significa para ti ser policía.',
+  estrategia:[
+    {t:'Aprende las tres partes',d:'Di en voz alta: Corazón, Querido, Gloria. Repítelo hasta que salga sin pensar.'},
+    {t:'Una parte por bloque corto',d:'Usa el bloque de 10 minutos. Escucha la parte, repítela tres veces con el texto, tápalo y dila.'},
+    {t:'Dila de pie y con voz firme',d:'Como en formación. Mover el cuerpo y usar el ritmo ayuda a fijar el texto.'},
+    {t:'Grábate y repasa',d:'Graba la oración completa y repásala a los 1, 3, 7 y 21 días con el botón de repaso.'}
+  ],
+  tarjetas:[
+    {q:'¿Cuáles son las tres partes de la Oración Patria?',a:'Corazón, Querido y Gloria.'},
+    {q:'Parte 1 (Corazón): ¿cómo empieza y qué espero de Colombia?',a:'Empieza con “Colombia patria mía”. La llevo con amor en el corazón, creo en su destino y espero verla grande, respetada y libre.'},
+    {q:'Parte 2 (Querido): ¿qué amo en Colombia?',a:'Todo lo que me es querido: sus glorias, su hermosura, mi hogar, las tumbas de mis mayores, mis creencias, el fruto de mis esfuerzos y mis sueños.'},
+    {q:'Parte 3 (Gloria): ¿qué es ser policía para mí?',a:'Mi mayor gloria y mi mayor ambición: llevar con honor el título de colombiano y, si es necesario, morir defendiendo a la patria.'}
+  ],
+  quiz:[
+    {q:'¿En qué parte se habla de morir defendiendo a Colombia?',o:['Corazón','Querido','Gloria'],c:2,e:'Está en la tercera parte, la de Gloria.'},
+    {q:'¿Cómo espero ver siempre a Colombia?',o:['Rica y poderosa','Grande, respetada y libre','Tranquila y silenciosa','Unida y rica'],c:1,e:'Es el cierre de la parte de Corazón.'},
+    {q:'La parte que nombra las tumbas de los mayores es…',o:['Corazón','Querido','Gloria'],c:1,e:'Está en Querido, junto al hogar, las creencias y los sueños.'}
+  ],
+  ordenes:[{titulo:'Ordena las tres partes',items:['Corazón','Querido','Gloria']}]
+},
+{
+  id:'oracion-policia', titulo:'Oración del Policía', materia:'Identidad y Cultura Institucional',
+  ganchos:['Vocación','Virtudes','Protección'],
+  notaTexto:'Texto del PDF de tu escuela. La imagen de la Policía de Bogotá cambia algunas palabras.',
+  texto:[
+    'Señor, yo soy policía,| tú me infundiste esta vocación.| Así como tú velas por el orden en el mundo,| yo también te ayudo a cuidar| al menos una parte del mismo.',
+    'Dame, Señor, paciencia, prudencia e inteligencia| para servir acertadamente al público;',
+    'protégeme a toda hora, especialmente en mis servicios,| y protege también a mis seres queridos en mi ausencia.| Gracias, Señor.'
+  ],
+  resumen:'La Oración del Policía tiene tres partes: Vocación, Virtudes y Protección. Aprende la del PDF de tu escuela; la imagen de la Policía de Bogotá cambia algunas palabras.',
+  estrategia:[
+    {t:'Aprende las tres partes',d:'Vocación, Virtudes, Protección. Dilas en orden varias veces.'},
+    {t:'Aprende las tres virtudes',d:'Paciencia, prudencia e inteligencia. Escríbelas en un papel y pégalo donde lo veas.'},
+    {t:'Escucha y repite',d:'Usa el botón Escuchar del resumen y repite en voz alta después de cada parte.'},
+    {t:'Repasa con espacio',d:'Marca el repaso cuando termines y vuelve a los 1, 3, 7 y 21 días.'}
+  ],
+  tarjetas:[
+    {q:'¿Cuáles son las tres partes de la Oración del Policía?',a:'Vocación, Virtudes y Protección.'},
+    {q:'Vocación: ¿qué reconozco?',a:'Que Dios me dio esta vocación. Así como Él cuida el orden del mundo, yo ayudo a cuidar una parte.'},
+    {q:'Virtudes: ¿qué pido?',a:'Paciencia, prudencia e inteligencia para servir acertadamente al público.'},
+    {q:'Protección: ¿por quién pido?',a:'Por mí, a toda hora y en mis servicios, y por mis seres queridos en mi ausencia.'},
+    {q:'¿Cómo empieza y cómo termina?',a:'Empieza con “Señor, yo soy policía” y termina con “Gracias, Señor”.'}
+  ],
+  quiz:[
+    {q:'¿Qué tres virtudes se piden?',o:['Valor, fuerza y lealtad','Paciencia, prudencia e inteligencia','Honor, disciplina y respeto','Calma, humildad y fe'],c:1,e:'Están en la segunda parte, Virtudes.'},
+    {q:'¿Por quién se pide protección además de uno mismo?',o:['Los compañeros de turno','Los seres queridos en mi ausencia','Los ciudadanos','Los superiores'],c:1,e:'Es la parte final, Protección.'},
+    {q:'¿Cómo termina la oración?',o:['Dios y Patria','Amén','Gracias, Señor','Presente'],c:2,e:'Cierra agradeciendo.'}
+  ],
+  ordenes:[{titulo:'Ordena las tres partes',items:['Vocación','Virtudes','Protección']}]
+},
+{
+  id:'rangos', titulo:'Rangos de la Policía Nacional', materia:'Identidad y Cultura Institucional', insignias:true,
+  notaTexto:'Lista de mayor a menor. Confirma el orden con el material de tu escuela.',
+  texto:[
+    'Oficiales generales:| General,| Mayor General,| Brigadier General.',
+    'Oficiales superiores:| Coronel,| Teniente Coronel,| Mayor.',
+    'Oficiales subalternos:| Capitán,| Teniente,| Subteniente.',
+    'Nivel ejecutivo:| Comisario,| Subcomisario,| Intendente Jefe,| Intendente,| Subintendente.',
+    'Por debajo:| Patrullero.'
+  ],
+  resumen:'Entre los oficiales el orden es tres, tres, tres: generales, superiores y subalternos. Después viene el nivel ejecutivo y el patrullero. Cuidado con el Mayor: está debajo del Teniente Coronel. Confirma el orden con el material de tu escuela.',
+  estrategia:[
+    {t:'Aprende el tres, tres, tres',d:'Generales, superiores, subalternos. Cada grupo tiene tres rangos.'},
+    {t:'Dilos de arriba abajo y al revés',d:'Recita cada grupo de mayor a menor y luego de menor a mayor. Al revés se nota rápido si algo no está firme.'},
+    {t:'Juega a ordenar',d:'En la pestaña Ordenar toca los rangos en orden. Repite hasta acertar sin errores.'},
+    {t:'Cuidado con el Mayor',d:'Aunque suene alto, el Mayor es el último de los oficiales superiores.'},
+    {t:'Aprende al estudiante',d:'En el nivel directivo, el estudiante es cadete en la primera etapa y alférez en la segunda, según el Acuerdo 0010 de 2026.'}
+  ],
+  tarjetas:[
+    {q:'Oficiales generales, de mayor a menor',a:'General, Mayor General, Brigadier General.'},
+    {q:'Oficiales superiores, de mayor a menor',a:'Coronel, Teniente Coronel, Mayor.'},
+    {q:'Oficiales subalternos, de mayor a menor',a:'Capitán, Teniente, Subteniente.'},
+    {q:'Nivel ejecutivo, de mayor a menor',a:'Comisario, Subcomisario, Intendente Jefe, Intendente, Subintendente.'},
+    {q:'¿Qué rango va debajo del nivel ejecutivo?',a:'Patrullero.'},
+    {q:'¿Quién es más alto, el Mayor o el Teniente Coronel?',a:'El Teniente Coronel.'},
+    {q:'Estudiante de nivel directivo: ¿cadete o alférez?',a:'Cadete en la primera etapa y alférez en la segunda.'}
+  ],
+  quiz:[
+    {q:'¿Qué rango está justo por debajo del Coronel?',o:['Mayor','Brigadier General','Capitán','Teniente Coronel'],c:3,e:'Superiores: Coronel, Teniente Coronel, Mayor.'},
+    {q:'¿Cuál es el rango más bajo de los oficiales?',o:['Teniente','Subteniente','Capitán','Mayor'],c:1,e:'Subalternos: Capitán, Teniente, Subteniente.'},
+    {q:'¿Cuál es el menor de los oficiales generales?',o:['General','Mayor General','Brigadier General','Coronel'],c:2,e:'Generales: General, Mayor General, Brigadier General.'},
+    {q:'Quien estudia para nivel directivo en la segunda etapa es…',o:['Cadete','Alférez','Subteniente','Patrullero'],c:1,e:'Primera etapa cadete, segunda etapa alférez.'},
+    {q:'¿Quién es el primero del nivel ejecutivo?',o:['Intendente','Subcomisario','Comisario','Subintendente'],c:2,e:'Nivel ejecutivo: Comisario, Subcomisario, Intendente Jefe, Intendente, Subintendente.'}
+  ],
+  ordenes:[
+    {titulo:'Ordena los oficiales de mayor a menor',items:['General','Mayor General','Brigadier General','Coronel','Teniente Coronel','Mayor','Capitán','Teniente','Subteniente']},
+    {titulo:'Ordena el nivel ejecutivo de mayor a menor',items:['Comisario','Subcomisario','Intendente Jefe','Intendente','Subintendente']}
+  ]
+},
+{
+  id:'autoridades', titulo:'Autoridades de la Policía y la Escuela', materia:'Identidad y Cultura Institucional',
+  notaTexto:'Nombres como los enviaste. Falta el grado del Jefe del Comando de Agrupación.',
+  texto:[
+    'Policía:| Director, Mayor General Jesús Alejandro Barrera Peña.| Subdirector, Mayor General Norberto Mujica Jaime.| Jefatura del Servicio de Policía, Mayor General Ricardo Augusto Alarcón Campos.| Carabineros, Brigadier General Oscar Mauricio Rico Guzmán.',
+    'DIEPO:| Director, Coronel Mauricio Andrés Carrillo Álvarez.',
+    'Escuela:| Director, Teniente Coronel Jhonny Harley Castillo Español.| Subdirector, Mayor Andrés Leonardo Cabrera Barragán.| Jefe del Área Académica, Mayor Jorge Alfredo Riaño Pulido.| Jefe del Comando de Agrupación, Edier Yamir Gómez Gómez.| Comandante de Compañía, Subteniente Ruth Stepfany Fernández Guacaneme.'
+  ],
+  resumen:'Aprende en tres bloques: la Dirección de la Policía, la DIEPO y tu Escuela. Empieza por los apellidos y luego agrega el nombre. Falta el grado de Edier Yamir Gómez Gómez, Jefe del Comando de Agrupación. Revisa la ortografía de los nombres con tu material.',
+  estrategia:[
+    {t:'Tres bloques',d:'Bloque 1: Policía (cuatro generales). Bloque 2: DIEPO (un coronel). Bloque 3: Escuela (cinco personas).'},
+    {t:'Primero el apellido',d:'Aprende solo el apellido de cada cargo. Después suma nombre y grado.'},
+    {t:'Un bloque por sesión',d:'Una sesión de 10 minutos por bloque. No aprendas los tres el mismo día.'},
+    {t:'Practica con tarjetas y quiz',d:'Usa las tarjetas de cargo a nombre y el quiz. Si fallas uno, repásalo al final de la sesión.'},
+    {t:'Úsalo al saludar',d:'Cuando saludes, di “mi” y el grado correcto del mando. Así lo aplicas de verdad.'}
+  ],
+  tarjetas:[
+    {q:'Director de la Policía',a:'Mayor General Jesús Alejandro Barrera Peña.'},
+    {q:'Subdirector de la Policía',a:'Mayor General Norberto Mujica Jaime.'},
+    {q:'Director de la Jefatura del Servicio de Policía',a:'Mayor General Ricardo Augusto Alarcón Campos.'},
+    {q:'Director de Carabineros',a:'Brigadier General Oscar Mauricio Rico Guzmán.'},
+    {q:'Director de la DIEPO',a:'Coronel Mauricio Andrés Carrillo Álvarez.'},
+    {q:'Director de la Escuela',a:'Teniente Coronel Jhonny Harley Castillo Español.'},
+    {q:'Subdirector de la Escuela',a:'Mayor Andrés Leonardo Cabrera Barragán.'},
+    {q:'Jefe del Área Académica',a:'Mayor Jorge Alfredo Riaño Pulido.'},
+    {q:'Jefe del Comando de Agrupación',a:'Edier Yamir Gómez Gómez. Falta confirmar su grado.'},
+    {q:'Comandante de Compañía',a:'Subteniente Ruth Stepfany Fernández Guacaneme.'},
+    {q:'¿Quién es Barrera Peña?',a:'El Director de la Policía, Mayor General.'},
+    {q:'¿Quién es Castillo Español?',a:'El Director de la Escuela, Teniente Coronel.'},
+    {q:'¿Quién es Fernández Guacaneme?',a:'La Comandante de Compañía, Subteniente.'}
+  ],
+  quiz:[
+    {q:'¿Quién es el Director de la Policía?',o:['Mayor General Jesús Alejandro Barrera Peña','Mayor General Norberto Mujica Jaime','Mayor General Ricardo Augusto Alarcón Campos','Brigadier General Oscar Mauricio Rico Guzmán'],c:0,e:'Barrera Peña es el Director; Mujica Jaime es el Subdirector.'},
+    {q:'¿Quién es el Director de Carabineros?',o:['Mayor General Norberto Mujica Jaime','Brigadier General Oscar Mauricio Rico Guzmán','Coronel Mauricio Andrés Carrillo Álvarez','Mayor General Ricardo Augusto Alarcón Campos'],c:1,e:'Rico Guzmán es Brigadier General y dirige Carabineros.'},
+    {q:'¿Quién dirige la Jefatura del Servicio de Policía?',o:['Brigadier General Oscar Mauricio Rico Guzmán','Coronel Mauricio Andrés Carrillo Álvarez','Mayor General Ricardo Augusto Alarcón Campos','Mayor General Jesús Alejandro Barrera Peña'],c:2,e:'Es el Mayor General Alarcón Campos.'},
+    {q:'¿Quién es el Director de la DIEPO?',o:['Teniente Coronel Jhonny Harley Castillo Español','Coronel Mauricio Andrés Carrillo Álvarez','Mayor Jorge Alfredo Riaño Pulido','Brigadier General Oscar Mauricio Rico Guzmán'],c:1,e:'Es el Coronel Carrillo Álvarez.'},
+    {q:'¿Quién es el Director de tu Escuela?',o:['Mayor Andrés Leonardo Cabrera Barragán','Mayor Jorge Alfredo Riaño Pulido','Teniente Coronel Jhonny Harley Castillo Español','Coronel Mauricio Andrés Carrillo Álvarez'],c:2,e:'Es el Teniente Coronel Castillo Español.'},
+    {q:'¿Quién es el Jefe del Área Académica?',o:['Mayor Andrés Leonardo Cabrera Barragán','Subteniente Ruth Stepfany Fernández Guacaneme','Teniente Coronel Jhonny Harley Castillo Español','Mayor Jorge Alfredo Riaño Pulido'],c:3,e:'Riaño Pulido es el Jefe del Área Académica; Cabrera Barragán es el Subdirector.'},
+    {q:'¿Quién es tu Comandante de Compañía?',o:['Subteniente Ruth Stepfany Fernández Guacaneme','Mayor Andrés Leonardo Cabrera Barragán','Edier Yamir Gómez Gómez','Mayor Jorge Alfredo Riaño Pulido'],c:0,e:'Es la Subteniente Fernández Guacaneme.'}
+  ],
+  ordenes:[]
+},
+{
+  id:'saludo-dios-patria', titulo:'Saludo “Dios y Patria”', materia:'Identidad y Cultura Institucional',
+  texto:[
+    'Saludo al mando:| Buenos días, mi (grado),| Dios y Patria.',
+    'Saludo a un uniformado de mayor grado:| Dios y Patria.| Buenos días, mi (grado).',
+    'Inicio de reuniones, comités y seminarios:| Dios y Patria.| Policía Nacional.| Buenos días.',
+    'Cierre con otras instituciones o la comunidad:| Trabajamos convencidos del precepto Dios y Patria.'
+  ],
+  resumen:'El lema “Dios y Patria” se usa en el saludo y en las intervenciones, según el Instructivo 012 de 2012. Aprende cuatro casos: saludo al mando, saludo a un uniformado de mayor grado, inicio de reuniones y cierre de discursos con la comunidad.',
+  estrategia:[
+    {t:'Aprende los cuatro casos',d:'Mando, mayor grado, reuniones y comunidad. Cada uno tiene su frase.'},
+    {t:'Practícalo en voz alta',d:'Di cada saludo como si lo dijeras en formación, con el grado de alguien real de tu Escuela.'},
+    {t:'Ensaya con alguien',d:'Pídele a un compañero que haga de mando. Tú saludas y él corrige.'}
+  ],
+  tarjetas:[
+    {q:'Saludo al mando',a:'“Buenos días, mi (grado), Dios y Patria.” Por ejemplo: “Buenos días, mi Coronel, Dios y Patria.”'},
+    {q:'Saludo a un uniformado de mayor grado',a:'“Dios y Patria. Buenos días, mi (grado).”'},
+    {q:'Inicio de reuniones, comités y seminarios',a:'“Dios y Patria. Policía Nacional. Buenos días.”'},
+    {q:'Cierre de discursos con otras instituciones o la comunidad',a:'“Trabajamos convencidos del precepto Dios y Patria.”'},
+    {q:'Cuando un oficial reporta al mando, ¿qué incluye?',a:'El saludo con el lema y la cantidad de oficiales, mandos ejecutivos y patrulleros presentes, dispuestos a escuchar.'}
+  ],
+  quiz:[
+    {q:'¿Cómo cierras un discurso con la comunidad?',o:['Buenos días a todos','Trabajamos convencidos del precepto Dios y Patria','Dios y Patria. Policía Nacional','Hasta pronto'],c:1,e:'Ese es el cierre que indica la guía.'},
+    {q:'¿Cómo abres una reunión o comité?',o:['Buenos días, mi Coronel','Dios y Patria. Policía Nacional. Buenos días.','Trabajamos convencidos','Presente'],c:1,e:'Se inicia con el lema y “Policía Nacional”.'},
+    {q:'En el saludo al mando, ¿qué va primero, el buenos días o el lema?',o:['El lema','El buenos días, y al final el lema','Ninguno','Los dos al mismo tiempo'],c:1,e:'Al mando se le dice “Buenos días, mi (grado), Dios y Patria”. A un uniformado de mayor grado se le dice primero el lema.'}
+  ],
+  ordenes:[]
+}
+,{
+  id:'naturaleza-policia', titulo:'Naturaleza y finalidad de la Policía', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La Policía Nacional es un cuerpo armado permanente de naturaleza civil, a cargo de la Nación (Constitución, artículo 218). Su fin primordial es mantener las condiciones para el ejercicio de los derechos y libertades públicas y asegurar que los habitantes convivan en paz. Es un contenido general para empezar; ajústalo con lo que vea tu instructor.',
+  notaTexto:'Artículo 218 de la Constitución Política. Confírmalo con el material de tu clase.',
+  texto:[
+    'La ley organizará el cuerpo de Policía.| La Policía Nacional es un cuerpo armado permanente de naturaleza civil,| a cargo de la Nación,| cuyo fin primordial es el mantenimiento de las condiciones necesarias para el ejercicio de los derechos y libertades públicas,| y para asegurar que los habitantes de Colombia convivan en paz.| La ley determinará su régimen de carrera, prestacional y disciplinario.'
+  ],
+  estrategia:[
+    {t:'Aprende las cuatro palabras clave',d:'Armado, permanente, civil, a cargo de la Nación. Con esas cuatro puedes reconstruir toda la definición.'},
+    {t:'Aprende el fin en una frase',d:'Mantener las condiciones para ejercer los derechos y libertades públicas, y asegurar que los habitantes convivan en paz.'},
+    {t:'Memoriza el artículo 218',d:'Ve a la pestaña Texto: léelo, aprende frase por frase y practica con huecos.'},
+    {t:'Compáralo con la fuerza pública',d:'El artículo 216 dice que la fuerza pública la integran las Fuerzas Militares y la Policía Nacional. Explica en voz alta en qué se diferencian.'},
+    {t:'Explícalo con tus palabras',d:'Graba 30 segundos diciendo qué es la Policía y para qué sirve, sin mirar nada.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué artículo de la Constitución define la Policía Nacional?',a:'El artículo 218.'},
+    {q:'¿Cómo define el artículo 218 a la Policía Nacional?',a:'Como un cuerpo armado permanente de naturaleza civil, a cargo de la Nación.'},
+    {q:'¿Cuál es su fin primordial?',a:'Mantener las condiciones necesarias para el ejercicio de los derechos y libertades públicas, y asegurar que los habitantes de Colombia convivan en paz.'},
+    {q:'¿Qué dice el artículo 216 sobre la fuerza pública?',a:'Que la integran, en forma exclusiva, las Fuerzas Militares y la Policía Nacional.'},
+    {q:'¿Qué determina la ley según el artículo 218?',a:'Su régimen de carrera, prestacional y disciplinario.'},
+    {q:'Principios del servicio público de Policía (Ley 62 de 1993)',a:'Igualdad, imparcialidad, control ciudadano y publicidad.'},
+    {q:'Para dirección y mando, ¿de quién depende la Policía Nacional?',a:'Del Ministro de Defensa Nacional (Ley 62 de 1993, artículo 10).'},
+    {q:'Misión actual de la Policía Nacional',a:'Contribuir al mantenimiento de la convivencia como condición necesaria para el ejercicio de los derechos y libertades públicas, y aportar a la construcción de paz.'}
+  ],
+  quiz:[
+    {q:'Según la Constitución, la Policía Nacional es un cuerpo…',o:['Armado permanente de naturaleza civil','Militar de carácter transitorio','Civil sin armas','Privado a cargo de los municipios'],c:0,e:'Así la define el artículo 218.'},
+    {q:'La Policía Nacional está a cargo de…',o:['Los departamentos','Los alcaldes','La Nación','Las Fuerzas Militares'],c:2,e:'El artículo 218 dice que está a cargo de la Nación.'},
+    {q:'¿Quiénes integran la fuerza pública?',o:['Solo la Policía Nacional','Las Fuerzas Militares y la Policía Nacional','Las Fuerzas Militares y la seguridad privada','La Policía y los alcaldes'],c:1,e:'Lo dice el artículo 216 de la Constitución.'},
+    {q:'¿Cuál de estos es un principio del servicio público de Policía?',o:['Secreto','Imparcialidad','Fuerza','Rapidez'],c:1,e:'La Ley 62 de 1993 menciona igualdad, imparcialidad, control ciudadano y publicidad.'},
+    {q:'Para dirección y mando, la Policía depende del…',o:['Ministro de Defensa Nacional','Ministro del Interior','Fiscal General','Procurador'],c:0,e:'Ley 62 de 1993, artículo 10.'}
+  ],
+  ordenes:[]
+},
+{
+  id:'poder-funcion-actividad', titulo:'Poder, función y actividad de policía', materia:'Conceptualización del Servicio de Policía',
+  resumen:'El Código Nacional de Seguridad y Convivencia Ciudadana (Ley 1801 de 2016) separa tres cosas. El poder de policía es expedir las normas. La función de policía es hacer cumplir esas normas mediante órdenes de las autoridades de policía. La actividad de policía es el trabajo material de los uniformados para preservar la convivencia, y está subordinada al poder y a la función.',
+  notaTexto:'Resumen propio de la Ley 1801 de 2016, artículos 11, 16 y 20. No es el texto literal de la ley.',
+  texto:[
+    'Poder de policía:| expedir las normas de policía.',
+    'Función de policía:| hacer cumplir esas normas| mediante órdenes de las autoridades de policía.',
+    'Actividad de policía:| trabajo material de los uniformados| para preservar la convivencia.'
+  ],
+  estrategia:[
+    {t:'Aprende la frase de las tres P',d:'Poder pone las normas, Función las hace cumplir, Actividad es la acción en la calle.'},
+    {t:'Piensa en un caso real',d:'El Congreso expide una norma (poder). El alcalde ordena algo (función). El patrullero lo hace cumplir en la calle (actividad).'},
+    {t:'Practica con el juego Ordenar',d:'Ordena los tres conceptos de la norma a la calle hasta acertar sin errores.'},
+    {t:'Aprende una diferencia clave',d:'La actividad de policía es material y no jurídica, y está subordinada al poder y a la función.'},
+    {t:'Haz la práctica',d:'En la pestaña Práctica, identifica qué es cada caso. Repite hasta acertar todos.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué es el poder de policía?',a:'La facultad de expedir las normas de policía.'},
+    {q:'¿Qué es la función de policía?',a:'La facultad de hacer cumplir las normas, mediante órdenes de las autoridades de policía.'},
+    {q:'¿Qué es la actividad de policía?',a:'El trabajo material de los uniformados para hacer cumplir las decisiones del poder y la función, con el fin de preservar la convivencia.'},
+    {q:'¿La actividad de policía es jurídica o material?',a:'Es estrictamente material y no jurídica.'},
+    {q:'¿A qué está subordinada la actividad de policía?',a:'Al poder y a la función de policía.'},
+    {q:'¿Quién ejerce el poder subsidiario de policía?',a:'Las asambleas departamentales y el Concejo Distrital de Bogotá (artículo 12).'},
+    {q:'Dato: ¿qué ley expidió el Código Nacional de Seguridad y Convivencia Ciudadana?',a:'La Ley 1801 de 2016.'}
+  ],
+  quiz:[
+    {q:'El Congreso expide una norma de convivencia. ¿Qué es?',o:['Poder de policía','Función de policía','Actividad de policía'],c:0,e:'Expedir normas es poder de policía.'},
+    {q:'Un alcalde ordena cerrar un establecimiento que incumple la norma. ¿Qué es?',o:['Poder de policía','Función de policía','Actividad de policía'],c:1,e:'Hacer cumplir la norma mediante órdenes es función de policía.'},
+    {q:'Un patrullero hace cumplir esa orden en la calle. ¿Qué es?',o:['Poder de policía','Función de policía','Actividad de policía'],c:2,e:'El trabajo material de los uniformados es actividad de policía.'},
+    {q:'La actividad de policía es…',o:['Estrictamente material y no jurídica','Expedir leyes','Juzgar conductas','Dictar reglamentos'],c:0,e:'Su naturaleza es material, no jurídica.'}
+  ],
+  ordenes:[{titulo:'Ordena de la norma a la calle',items:['Poder de policía','Función de policía','Actividad de policía']}]
+},
+{
+  id:'mision-valores', titulo:'Misión, valores y principios', materia:'Identidad y Cultura Institucional',
+  resumen:'La misión de la Policía es contribuir al mantenimiento de la convivencia. Aprende los siete valores y los cuatro principios que publica la Policía Nacional. Los valores están en orden alfabético: Compromiso, Diligencia, Honestidad, Honor policial, Justicia, Respeto y Vocación policial.',
+  notaTexto:'Fuente: página Quiénes somos de policia.gov.co. Confirma con el material de tu instructor.',
+  ganchos:['Valores (siete)','Principios (cuatro)'],
+  texto:[
+    'Compromiso,| Diligencia,| Honestidad,| Honor policial,| Justicia,| Respeto| y Vocación policial.',
+    'Vida,| Dignidad,| Excelencia| y Equidad y coherencia.'
+  ],
+  estrategia:[
+    {t:'Aprende los valores en orden alfabético',d:'Compromiso, Diligencia, Honestidad, Honor policial, Justicia, Respeto, Vocación policial. Siete en total.'},
+    {t:'Aprende los principios con una frase',d:'Vida digna con excelencia y equidad: Vida, Dignidad, Excelencia, Equidad y coherencia.'},
+    {t:'Une cada valor con su idea',d:'En Tarjetas, di en voz alta la idea de cada valor antes de ver la respuesta.'},
+    {t:'Practica con huecos',d:'En la pestaña Texto, usa Huecos hasta decir las dos listas solo con las iniciales.'},
+    {t:'Busca un ejemplo propio',d:'Para cada valor piensa una situación del servicio donde se aplique. Los ejemplos propios se recuerdan mejor.'}
+  ],
+  tarjetas:[
+    {q:'Compromiso',a:'Disposición permanente para comprender y resolver las necesidades de las personas.'},
+    {q:'Diligencia',a:'Cumplir los deberes con atención, prontitud, destreza y eficiencia.'},
+    {q:'Honestidad',a:'Cumplir los deberes con transparencia y rectitud, favoreciendo el interés general.'},
+    {q:'Honor policial',a:'Orgullo por el deber cumplido.'},
+    {q:'Justicia',a:'Actuar con imparcialidad, garantizando los derechos de las personas con equidad, igualdad y sin discriminación.'},
+    {q:'Respeto',a:'Reconocer, valorar y tratar de manera digna a todas las personas.'},
+    {q:'Vocación policial',a:'Asumir la profesión policial como proyecto de vida.'},
+    {q:'Principio: Vida',a:'Orientar el trabajo hacia la protección y defensa de la vida humana.'},
+    {q:'Principio: Dignidad',a:'Actuar con integridad, equidad y honestidad, de forma justa y cortés.'},
+    {q:'Principio: Excelencia',a:'Actuar conforme a las leyes y los reglamentos que orientan el servicio.'},
+    {q:'Principio: Equidad y coherencia',a:'Actuar con coherencia, siendo ecuánime e imparcial.'},
+    {q:'Visión de la Policía Nacional',a:'Al 2030, una institución preparada para responder ante el cambio social a nivel local y global.'}
+  ],
+  quiz:[
+    {q:'“Orgullo por el deber cumplido” describe el valor…',o:['Compromiso','Honor policial','Respeto','Diligencia'],c:1,e:'Es la idea del honor policial.'},
+    {q:'“Asumir la profesión policial como proyecto de vida” es…',o:['Vocación policial','Justicia','Honestidad','Compromiso'],c:0,e:'Esa es la vocación policial.'},
+    {q:'¿Cuál de estos es un principio y no un valor?',o:['Respeto','Honestidad','Vida','Diligencia'],c:2,e:'Los principios son Vida, Dignidad, Excelencia y Equidad y coherencia.'},
+    {q:'Actuar con imparcialidad, igualdad y sin discriminación es…',o:['Justicia','Excelencia','Dignidad','Honor policial'],c:0,e:'Es la definición del valor Justicia.'},
+    {q:'¿Cuántos valores institucionales aparecen en la lista?',o:['Cuatro','Cinco','Siete','Diez'],c:2,e:'Son siete valores y cuatro principios.'}
+  ],
+  ordenes:[{titulo:'Ordena los valores, de la A a la Z',items:['Compromiso','Diligencia','Honestidad','Honor policial','Justicia','Respeto','Vocación policial']}]
+}
+,{
+  id:'que-es-policia', u:'Unidad I', titulo:'Qué es la Policía Nacional', materia:'Conceptualización del Servicio de Policía',
+  notaTexto:'Artículo 218 de la Constitución, como aparece en tu material.',
+  texto:[
+    'Artículo 218:| La Policía Nacional es un cuerpo armado permanente| de naturaleza civil,| a cargo de la Nación,| cuyo fin primordial es el mantenimiento de las condiciones necesarias| para el ejercicio de los derechos y libertades públicas,| y para asegurar que los habitantes de Colombia convivan en paz.',
+    'La ley determinará su régimen de carrera,| prestacional y disciplinario.'
+  ],
+  resumen:'La Policía Nacional es un cuerpo armado permanente de naturaleza civil, a cargo de la Nación (art. 218). Su fin primordial es mantener las condiciones para ejercer los derechos y libertades públicas y asegurar que los habitantes convivan en paz. El servicio es predominantemente preventivo.',
+  estrategia:[
+    {t:'Aprende cuatro palabras clave',d:'Armado, permanente, civil y de la Nación. Con esas cuatro armas la definición.'},
+    {t:'El fin tiene dos partes',d:'Una: condiciones para derechos y libertades públicas. Dos: que los habitantes convivan en paz.'},
+    {t:'Los siete aportes a la sociedad',d:'Seguridad ciudadana, investigar delitos, orden público, prevención y educación, proteger derechos individuales, dar testigos y pruebas a la justicia, y coordinar con otras entidades y la comunidad.'},
+    {t:'Texto en Huecos',d:'Ve a la pestaña Texto y practica el artículo 218 en Huecos al 25 % y al 50 %.'}
+  ],
+  tarjetas:[
+    {q:'Según el art. 218, ¿qué es la Policía Nacional?',a:'Un cuerpo armado permanente de naturaleza civil, a cargo de la Nación.'},
+    {q:'¿Cuál es su fin primordial?',a:'Mantener las condiciones necesarias para ejercer los derechos y libertades públicas y asegurar que los habitantes de Colombia convivan en paz.'},
+    {q:'¿Qué determina la ley sobre la Policía, según el art. 218?',a:'Su régimen de carrera, prestacional y disciplinario.'},
+    {q:'El servicio de policía es predominantemente…',a:'Preventivo.'},
+    {q:'Aportes a la sociedad, primera mitad (3)',a:'Seguridad ciudadana, investigación y resolución de delitos, mantenimiento del orden público.'},
+    {q:'Aportes a la sociedad, segunda mitad (4)',a:'Prevención y educación, protección de los derechos individuales, testigos y pruebas al sistema de justicia, coordinación interinstitucional y con la comunidad.'},
+    {q:'Ley 62 de 1993, art. 1: ¿para qué está instituida la Policía?',a:'Para proteger a todas las personas residentes en Colombia en su vida, honra, bienes, creencias y demás derechos y libertades, y asegurar el cumplimiento de los deberes sociales del Estado y de los particulares.'}
+  ],
+  quiz:[
+    {q:'La Policía Nacional es un cuerpo armado…',o:['Temporal de naturaleza militar','Permanente de naturaleza civil','Permanente de naturaleza militar','Temporal de naturaleza civil'],c:1,e:'Art. 218: cuerpo armado permanente de naturaleza civil.'},
+    {q:'¿A cargo de quién está la Policía Nacional?',o:['Del Ejército','De los departamentos','De la Nación','De los municipios'],c:2,e:'Está a cargo de la Nación.'},
+    {q:'El servicio de policía es predominantemente…',o:['Reactivo','Preventivo','Militar','Judicial'],c:1,e:'Es predominantemente preventivo.'},
+    {q:'¿Cuál NO es uno de los aportes de la Policía a la sociedad?',o:['Seguridad ciudadana','Investigación y resolución de delitos','Administrar justicia con sentencias','Mantenimiento del orden público'],c:2,e:'Administrar justicia es de la rama judicial. La Policía aporta testigos y pruebas.'},
+    {q:'¿Qué regula la ley sobre la Policía en el art. 218?',o:['Su presupuesto y armas','Su carrera, régimen prestacional y disciplinario','Sus uniformes','Su ubicación'],c:1,e:'La ley determina su régimen de carrera, prestacional y disciplinario.'}
+  ]
+}
+,{
+  id:'historia-nacimiento', u:'Unidad I', titulo:'Origen y nacimiento de la Policía', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La palabra policía viene del griego politeia. En Colombia, la Ley 23 de 1890 organizó un cuerpo de policía en Bogotá y se contrató al francés Gilibert. El Decreto 1000 del 5 de noviembre de 1891 organizó la Policía Nacional y es la fecha de su nacimiento.',
+  estrategia:[
+    {t:'Descompón la palabra',d:'POLIS es ciudad o ciudadano. TEIA es gobierno, conjunto de instituciones del Estado. POLITEIA para Platón y Aristóteles era la constitución política y la forma de gobierno.'},
+    {t:'Línea de dos fechas',d:'1890: Ley 23, organiza un cuerpo de policía en Bogotá. 1891: Decreto 1000, nace la Policía Nacional.'},
+    {t:'Dos nombres, dos papeles',d:'Gilibert organizó la policía. Carlos Holguín Mallarino fue el creador de la Policía Nacional.'},
+    {t:'Cuenta la historia en voz alta',d:'El Crimen de la Calle de la Moneda llevó al gobierno a contratar a Gilibert. Cuéntalo en tres frases.'}
+  ],
+  tarjetas:[
+    {q:'POLITEIA: ¿de qué idioma viene y qué significaba?',a:'Del griego. Para Platón y Aristóteles era la constitución política, la forma de gobierno, el Gobierno mismo y la administración del Estado.'},
+    {q:'¿Qué significa POLIS?',a:'Ciudad, ciudadano.'},
+    {q:'¿Qué significa TEIA?',a:'Gobierno, conjunto de instituciones del Estado.'},
+    {q:'¿Qué organizó la Ley 23 de 1890?',a:'Un cuerpo de Policía en Bogotá.'},
+    {q:'¿Qué fue el Crimen de la Calle de la Moneda?',a:'Una dama de la sociedad bogotana fue hallada sin vida y, por el mal manejo del lugar por parte de los policías, no se estableció la causa de la muerte. Fue uno de los hechos que llevaron a contratar a Gilibert.'},
+    {q:'¿Qué decreto crea la Policía Nacional y cuándo?',a:'Decreto 1000 del 5 de noviembre de 1891.'},
+    {q:'¿Qué eliminó el Decreto 1000 de 1891?',a:'La policía departamental, la policía municipal y el cuerpo de serenos.'},
+    {q:'Gilibert y Holguín Mallarino: ¿quién es quién?',a:'Juan María Marcelino Gilibert, organizador de la policía. Carlos Holguín Mallarino, creador de la Policía Nacional.'},
+    {q:'Logros de la primera misión francesa (4)',a:'Primer reglamento de la Policía Nacional, nacionalización, nuevos servicios para la comunidad y primer servicio de transporte.'}
+  ],
+  quiz:[
+    {q:'¿Qué significa TEIA?',o:['Ciudad','Gobierno, conjunto de instituciones del Estado','Ciudadano','Orden público'],c:1,e:'Polis es ciudad. Teia es gobierno.'},
+    {q:'¿Qué decreto es el punto de referencia del nacimiento de la Policía Nacional?',o:['Decreto 1143 de 1916','Ley 23 de 1890','Decreto 1000 de 1891','Decreto 2136 de 1949'],c:2,e:'Decreto 1000 del 5 de noviembre de 1891.'},
+    {q:'¿Quién fue el organizador de la policía, contratado en Francia?',o:['Carlos Holguín','Gilibert','Vucetich','Douglas Gordon'],c:1,e:'Juan María Marcelino Gilibert.'},
+    {q:'La Ley 23 de 1890 organiza…',o:['La Escuela General Santander','Un cuerpo de Policía en Bogotá','La policía judicial','La policía montada'],c:1,e:'Organiza un cuerpo de Policía en Bogotá.'},
+    {q:'¿Cuál NO fue eliminado por el Decreto 1000 de 1891?',o:['La policía departamental','El cuerpo de serenos','La policía municipal','La Policía Nacional'],c:3,e:'El decreto creó la Policía Nacional y eliminó las otras tres.'}
+  ],
+  ordenes:[{titulo:'Ordena de la más antigua a la más reciente',items:['Ley 23 de 1890','Decreto 1000 de 1891','Decreto 1143 de 1916']}]
+}
+,{
+  id:'misiones-extranjeras', u:'Unidad I', titulo:'Misiones extranjeras en la Policía', materia:'Conceptualización del Servicio de Policía',
+  resumen:'Colombia recibió doce misiones de otros países para organizar y modernizar su policía. Aprende el orden por país: Francia, España, Francia, Argentina, España, Chile. Luego Norteamérica, Inglaterra, Chile, Norteamérica, Inglaterra, Norteamérica. Después cada aporte.',
+  estrategia:[
+    {t:'Aprende el orden por país',d:'Primer grupo: Francia, España, Francia, Argentina, España, Chile. Segundo grupo: Norteamérica, Inglaterra, Chile, Norteamérica, Inglaterra, Norteamérica.'},
+    {t:'Un aporte por misión',d:'Francesa: reglamento y antropometría. Española: dactiloscopia. Argentina: sistema de Vucetich. Chilena: policía montada. Norteamericana: policía judicial. Inglesa: estatuto orgánico y jungla.'},
+    {t:'Dos listas, no una',d:'En Ordenar hay dos listas de seis misiones. Domina la primera y luego la segunda.'},
+    {t:'Fechas y nombres al final',d:'Cuando domines el orden y los aportes, agrega los años y los nombres propios con las tarjetas.'}
+  ],
+  tarjetas:[
+    {q:'1.ª Misión Francesa (Ley 23 de 1890)',a:'Gilibert. Primer reglamento, nacionalización, nuevos servicios y primer transporte.'},
+    {q:'1.ª Misión Española, 1916',a:'Decreto 1143 del 3 de julio de 1916. Comandante José Agudo Pintado y Capitán Osuna y Pineda, de la Guardia Civil Española. Dactiloscopia monodactilar, secciones de Boyacá, Cundinamarca y Tolima, curso de identificación, hospital y uniforme unificado.'},
+    {q:'2.ª Misión Francesa, 1920',a:'Ley 74 de 1919. Albert Bringe y George Drout, llegaron el 23 de noviembre de 1920. Antropometría, Distrito Central de Policía.'},
+    {q:'Misión Argentina, 1928',a:'Enrique Medina Artola. Implantó el sistema dactiloscópico de Juan Vucetich, que reemplazó la antropometría francesa.'},
+    {q:'2.ª Misión Española, 1935',a:'Manuel Vela Arambari, técnico en policía científica. Organizó el gabinete central de identificación.'},
+    {q:'1.ª Misión Chilena, 1936',a:'Llegó el 21 de marzo. Carabineros de Chile. Policía rural montada, primera dotación de gases lacrimógenos y escuela técnica de investigación criminal.'},
+    {q:'1.ª Misión Norteamericana, 1939',a:'Edgar K. Thompson, del FBI, llegó el 15 de julio. Dio instrucción a detectives. Murió en un accidente de aviación en Honda, Tolima.'},
+    {q:'Misión Inglesa, 1948',a:'Coronel Douglas Gordon, 14 técnicos. Su trabajo se plasmó en el estatuto orgánico del Decreto 2136 de 1949.'},
+    {q:'2.ª Misión Chilena, 1958',a:'Llegó el 10 de julio. Mayor Jorge Aranda Parra, jefe de la misión. Asesoría a comandos e institutos de formación.'},
+    {q:'2.ª Misión Norteamericana, 1963',a:'Enero de 1963. David Laughlin, jefe. Asesoría en policía judicial y criminalística.'},
+    {q:'2.ª Misión Inglesa, 1989',a:'Octubre de 1989. Apoyo contra el narcotráfico: laboratorios en selva, operaciones fluviales, comunicaciones e instructores de jungla.'},
+    {q:'3.ª Misión Norteamericana',a:'Apoyo en los últimos años: cupos de entrenamiento en Estados Unidos para instruir comandantes frente a la insurgencia.'}
+  ],
+  quiz:[
+    {q:'¿Quién implantó en Colombia el sistema dactiloscópico de Vucetich?',o:['La misión inglesa','La misión argentina','La misión chilena','La misión francesa'],c:1,e:'Enrique Medina Artola, misión argentina de 1928.'},
+    {q:'La misión de 1916 vino de…',o:['Francia','Chile','España, de la Guardia Civil','Inglaterra'],c:2,e:'Primera Misión Española, Guardia Civil Española.'},
+    {q:'¿Qué misión dejó el estatuto orgánico del Decreto 2136 de 1949?',o:['Inglesa','Norteamericana','Chilena','Argentina'],c:0,e:'Misión Inglesa del coronel Douglas Gordon.'},
+    {q:'¿Qué misión se centró en la lucha contra el narcotráfico y la jungla?',o:['Segunda Chilena','Segunda Inglesa','Primera Española','Segunda Francesa'],c:1,e:'Segunda Misión Inglesa, octubre de 1989.'},
+    {q:'¿De qué país eran los carabineros que formaron la policía rural montada?',o:['Argentina','España','Chile','Estados Unidos'],c:2,e:'Primera Misión Chilena, 1936.'},
+    {q:'Edgar K. Thompson, del FBI, pertenecía a la misión…',o:['Inglesa','Norteamericana','Francesa','Española'],c:1,e:'Primera Misión Norteamericana, 1939.'}
+  ],
+  ordenes:[
+    {titulo:'Misiones, parte 1: de la más antigua a la más reciente',items:['Primera Misión Francesa','Primera Misión Española','Segunda Misión Francesa','Misión Argentina','Segunda Misión Española','Primera Misión Chilena']},
+    {titulo:'Misiones, parte 2: de la más antigua a la más reciente',items:['Primera Misión Norteamericana','Misión Inglesa','Segunda Misión Chilena','Segunda Misión Norteamericana','Segunda Misión Inglesa','Tercera Misión Norteamericana']}
+  ]
+}
+,{
+  id:'escuelas-policia-judicial', u:'Unidad I', titulo:'Escuelas y policía judicial', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La Policía fue creando su estructura: Junta Calificadora en 1937, Escuela General Santander en 1937, Decreto 945 de 1940, escuelas de carabineros y de agentes, y en 1966 el Decreto 1667 le dio funciones de policía judicial. En tu material el Decreto 0446 de 1950 aparece en dos escuelas: confírmalo con tu instructor.',
+  estrategia:[
+    {t:'Tres hitos de 1937 a 1940',d:'Resolución 59 de 1937 (Junta Calificadora), 1937 (inicia la Escuela General Santander), Decreto 945 de 1940 (funciones docentes a la escuela).'},
+    {t:'Una escuela, un nombre',d:'General Santander: oficiales, suboficiales y agentes. Gonzalo Jiménez de Quesada: capacitación de agentes. Alfonso López Pumarejo: carabineros.'},
+    {t:'Policía judicial',d:'Decreto 1667 de 1966, Estatuto Orgánico. Funciones: labor preventiva, judicial, educativa y social.'},
+    {t:'Cuidado con el 0446',d:'Tu diapositiva cita el Decreto 0446 de 1950 para la Escuela de Carabineros (Escuela Regional del Oriente) y para la Escuela Gonzalo Jiménez de Quesada. Pregunta cuál usa tu instructor.'}
+  ],
+  tarjetas:[
+    {q:'Resolución 59 del 23 de febrero de 1937',a:'Creó por primera vez la Junta Calificadora de Oficiales y Suboficiales de la Policía.'},
+    {q:'¿Qué comenzó a construirse en 1937 en la Hacienda Muzú?',a:'La Escuela de Cadetes General Santander, para formar oficiales, suboficiales y agentes.'},
+    {q:'Decreto 945 del 15 de mayo de 1940',a:'Confiere funciones de docentes de la Policía Nacional a la Escuela General Santander, fija objetivos y cursos e inicia la instrucción.'},
+    {q:'¿Dónde nació la Escuela Nacional de Carabineros?',a:'Como Escuadrón de Carabineros en Bogotá (carrera 24 con calle 76), luego en el predio La Pequeña Victoria en Suba, y desde el 16 de febrero de 1993 en Facatativá, con el nombre Alfonso López Pumarejo.'},
+    {q:'Escuela Gonzalo Jiménez de Quesada',a:'Decreto 0446 del 14 de febrero de 1950, firmado por Mariano Ospina Pérez. Escuela de capacitación de agentes en el barrio San Cristóbal, Bogotá, con asesoría de la Misión Inglesa.'},
+    {q:'Decreto 1667 de 1966',a:'Estatuto Orgánico de la Policía Nacional. Define las funciones de policía judicial, en el Capítulo II: labor preventiva, judicial, educativa y social.'}
+  ],
+  quiz:[
+    {q:'¿Qué creó la Resolución 59 de 1937?',o:['La Escuela General Santander','La Junta Calificadora de Oficiales y Suboficiales','La policía montada','La policía judicial'],c:1,e:'Por primera vez, la Junta Calificadora.'},
+    {q:'¿Dónde se construyó la Escuela General Santander?',o:['En Suba','En Facatativá','En la Hacienda Muzú','En San Cristóbal'],c:2,e:'En los predios de la Hacienda Muzú.'},
+    {q:'¿Qué decreto da a la Policía funciones de policía judicial?',o:['Decreto 1667 de 1966','Decreto 945 de 1940','Decreto 1000 de 1891','Decreto 2136 de 1949'],c:0,e:'Decreto 1667 de 1966, Estatuto Orgánico.'},
+    {q:'¿Cómo se llama la Escuela Nacional de Carabineros en Facatativá?',o:['Gonzalo Jiménez de Quesada','General Santander','Alfonso López Pumarejo','Prospero Pinzón'],c:2,e:'Escuela Nacional de Carabineros Alfonso López Pumarejo.'}
+  ]
+}
+,{
+  id:'doctrina-policial', u:'Unidad I', titulo:'Doctrina policial y su ciclo', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La doctrina es el conjunto de principios que, aplicado a un medio, genera métodos y procedimientos para alcanzar una finalidad. La doctrina policial es el conjunto de enseñanzas, preceptos éticos, filosóficos, legales y conceptos aceptados por la Policía. Su ciclo tiene cuatro fases: generación y actualización, transferencia, apropiación, evaluación y aplicación.',
+  estrategia:[
+    {t:'Dos definiciones, una idea',d:'Doctrina: principios que generan métodos y procedimientos. Doctrina policial: enseñanzas y preceptos aceptados por la Policía, que fundamentan el servicio y la profesión.'},
+    {t:'Ciclo en cuatro, como un reloj',d:'1 Generación y actualización. 2 Transferencia. 3 Apropiación. 4 Evaluación y aplicación. Ve a Ordenar y repítelo.'},
+    {t:'Ocho fuentes',d:'Agrúpalas: Internacional (pactos y tratados), Nacional (Constitución, ley, jurisprudencia), Propia (historia, principios y valores), Ciencia (ciencias afines) y Práctica (buenas prácticas).'},
+    {t:'Quién hace qué',d:'Planeación dirige y aprueba el ciclo. La revisión jurídica la hace la Secretaría General y es requisito para aprobar.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué es la doctrina?',a:'El conjunto de principios que, aplicado a un medio determinado y teniendo en cuenta sus peculiaridades, genera métodos y procedimientos que norman acciones para alcanzar una finalidad específica.'},
+    {q:'¿Qué es la doctrina policial?',a:'El conjunto de enseñanzas, preceptos éticos, filosóficos, legales y conceptos oficialmente aceptados por la Policía Nacional, en los que se fundamenta el servicio de policía y el ejercicio de la profesión.'},
+    {q:'¿De dónde se deriva la naturaleza de la doctrina?',a:'De la esencia, historia, evolución y responsabilidad constitucional, legal y reglamentaria en convivencia y seguridad ciudadana de la Policía.'},
+    {q:'Fuentes de la doctrina, primeras cuatro',a:'Pactos, tratados y convenciones de derechos humanos ratificados; Constitución; la Ley; jurisprudencia de la Corte Constitucional, Consejo de Estado y Corte Suprema.'},
+    {q:'Fuentes de la doctrina, últimas cuatro',a:'Historia policial; principios y valores institucionales; desarrollos teóricos de ciencias afines (ciencia de policía, administración pública, derecho de policía, filosofía e historia); análisis de buenas prácticas.'},
+    {q:'Las cuatro fases del ciclo de la doctrina',a:'Generación y actualización, transferencia, apropiación, evaluación y aplicación.'},
+    {q:'Fase de transferencia',a:'Difusión por medios internos y externos, instrucción, estrategia de difusión.'},
+    {q:'Fase de apropiación',a:'Cognición, interiorización, recordación, formación, capacitación y entrenamiento, análisis de datos.'},
+    {q:'¿Quién dirige y aprueba el ciclo de la doctrina y quién hace la revisión jurídica?',a:'La Oficina de Planeación dirige y aprueba. La revisión jurídica es de la Secretaría General y es requisito para aprobar.'}
+  ],
+  quiz:[
+    {q:'¿Cuál es la primera fase del ciclo de la doctrina?',o:['Transferencia','Apropiación','Generación y actualización','Evaluación y aplicación'],c:2,e:'Generación y actualización.'},
+    {q:'¿Qué fase incluye formación, capacitación y entrenamiento?',o:['Apropiación','Transferencia','Generación','Evaluación'],c:0,e:'Son parte de la apropiación.'},
+    {q:'¿Quién hace la revisión jurídica de los documentos doctrinales?',o:['Planeación','Control Interno','Secretaría General','Inspección General'],c:2,e:'Secretaría General. Planeación hace la revisión técnica y doctrinal.'},
+    {q:'¿Cuál NO es fuente de la doctrina policial?',o:['La Constitución','La jurisprudencia','Las encuestas de popularidad','Los principios y valores institucionales'],c:2,e:'Las fuentes son ocho y no incluyen encuestas.'},
+    {q:'Difusión por medios internos y externos corresponde a…',o:['Transferencia','Apropiación','Evaluación','Generación'],c:0,e:'Transferencia.'}
+  ],
+  ordenes:[{titulo:'Ordena el ciclo de la doctrina policial',items:['Generación y actualización','Transferencia','Apropiación','Evaluación y aplicación']}]
+}
+,{
+  id:'categorias-documentos', u:'Unidad I', titulo:'Categorías de documentos', materia:'Conceptualización del Servicio de Policía',
+  resumen:'Hay tres categorías: documentos doctrinales (desarrollan una competencia), actos administrativos (operacionalizan la doctrina y registran la planeación y la prestación del servicio) y tipos documentales (registran actuaciones internas). Aprende qué documento va en cada una.',
+  estrategia:[
+    {t:'Tres cajas',d:'Caja 1 Doctrinales. Caja 2 Actos administrativos. Caja 3 Tipos documentales. Cada documento va en una sola caja.'},
+    {t:'Doctrinales: cuatro nombres',d:'Tomo y Modelo registran políticas y lineamientos. Reglamento y Manual generan doctrina.'},
+    {t:'Actos administrativos en tres grupos',d:'Operacionalizan: circular, directiva, instructivo. Planeación del servicio: orden de servicios, misión de trabajo, orden de marcha, orden de operaciones, poligrama. Personal: orden administrativa de personal, orden del día, orden de vacaciones.'},
+    {t:'Juega con las tarjetas',d:'Cada tarjeta nombra un documento y pregunta su categoría. Dilo antes de voltear.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué son los documentos doctrinales?',a:'Documentos que desarrollan una competencia concreta, con base en una regulación y con formato homogéneo. Se expiden por resolución.'},
+    {q:'Tomo y Modelo',a:'Documentos doctrinales: registran políticas y lineamientos institucionales.'},
+    {q:'Reglamento y Manual',a:'Documentos doctrinales: generan doctrina policial.'},
+    {q:'¿Quién expide y publica los documentos doctrinales?',a:'La expedición y publicación es exclusiva del Director General. Cada dos años se revisan técnica, jurídica, operacional y doctrinalmente.'},
+    {q:'Circular, directiva e instructivo',a:'Actos administrativos que operacionalizan la doctrina.'},
+    {q:'Orden de servicios, misión de trabajo, orden de marcha, orden de operaciones y poligrama',a:'Actos administrativos que registran la planeación y la prestación del servicio de policía.'},
+    {q:'Orden administrativa de personal, orden del día y orden de vacaciones',a:'Actos administrativos que regulan situaciones administrativas del personal.'},
+    {q:'Acta, estudio de planeación, concepto de planeación, memoria local y topográfica',a:'Tipos documentales: registran actuaciones internas en desarrollo de la actividad de policía. No guardan jerarquía documental.'},
+    {q:'Libro, cartilla y analecta',a:'Tipos documentales que apoyan la transferencia de la doctrina policial.'},
+    {q:'¿Qué NO pueden hacer los actos administrativos?',a:'No pueden usarse para crear, modificar, sustituir o suprimir procesos, procedimientos, comités, cargos o asignación de funciones.'}
+  ],
+  quiz:[
+    {q:'Una directiva es…',o:['Documento doctrinal','Acto administrativo','Tipo documental','Libro'],c:1,e:'Directiva: acto administrativo que operacionaliza la doctrina.'},
+    {q:'Un manual es…',o:['Acto administrativo','Tipo documental','Documento doctrinal','Orden del día'],c:2,e:'Reglamento y manual generan doctrina.'},
+    {q:'Un acta es…',o:['Tipo documental','Documento doctrinal','Orden de marcha','Circular'],c:0,e:'Tipo documental, sin jerarquía documental.'},
+    {q:'La orden de vacaciones regula…',o:['La planeación del servicio','Situaciones administrativas del personal','La doctrina','La transferencia'],c:1,e:'Es un acto administrativo de personal.'},
+    {q:'¿Quién expide los documentos doctrinales?',o:['El Subdirector','El Director General','Planeación','Cada comandante'],c:1,e:'Exclusivo del Director General.'}
+  ]
+}
+,{
+  id:'estructura-policia', u:'Unidad I', titulo:'Estructura de la Policía Nacional', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La Policía depende del Ministerio de Defensa y, con las Fuerzas Militares, forma la fuerza pública. El Decreto 113 del 25 de enero de 2023 cambió la estructura que traía el Decreto 4222 de 2006. Arriba está la Dirección General, luego la Subdirección General y tres jefaturas nacionales. Tu diapositiva escribe 2022 en una página y 2023 en otra: confirma el año con tu instructor.',
+  estrategia:[
+    {t:'Pirámide en cuatro pisos',d:'Dirección General, Subdirección General, Jefaturas nacionales, Direcciones. Ordénalo en la pestaña Ordenar.'},
+    {t:'Tres jefaturas: 5, 7 y 2',d:'Desarrollo Humano tiene 5 direcciones, Servicio de Policía tiene 7 y Administración de Recursos tiene 2. Son 14 direcciones.'},
+    {t:'Ocho oficinas asesoras',d:'Planeación, Derechos Humanos, Tecnologías de la Información y las Comunicaciones, Control Interno, Relaciones y Cooperación Internacional, Secretaría General, Comunicaciones Estratégicas, Inspección General y Responsabilidad Profesional.'},
+    {t:'Casa por casa',d:'Practica en tarjetas a qué jefatura pertenece cada dirección.'}
+  ],
+  tarjetas:[
+    {q:'¿De quién depende la Policía Nacional y qué forma con las Fuerzas Militares?',a:'Del Ministerio de Defensa Nacional. Con las Fuerzas Militares forma la fuerza pública (art. 216).'},
+    {q:'¿Quién nombra y remueve al Director General?',a:'El Presidente de la República, Comandante Supremo de las Fuerzas Armadas y jefe superior de la Policía (art. 189 de la Constitución).'},
+    {q:'¿Qué decreto adoptó la estructura actual y cuál traía la anterior?',a:'Decreto 113 del 25 de enero de 2023 (tu diapositiva dice 2022 en una página). Antes: Decreto 4222 de 2006.'},
+    {q:'Las tres jefaturas nacionales',a:'Desarrollo Humano, Servicio de Policía y Administración de Recursos.'},
+    {q:'Direcciones de la Jefatura de Desarrollo Humano (5)',a:'Incorporación, Talento Humano, Sanidad, Bienestar Social y Familia, y Educación Policial.'},
+    {q:'Direcciones de la Jefatura del Servicio de Policía (7)',a:'Inteligencia Policial, Carabineros y Protección Ambiental, Antinarcóticos, Tránsito y Transporte, Protección y Servicios Especiales, Antisecuestro y Antiextorsión, Investigación Criminal e Interpol.'},
+    {q:'Direcciones de la Jefatura de Administración de Recursos (2)',a:'Dirección Logística y Financiera, y Dirección de Infraestructura.'},
+    {q:'Oficinas asesoras de la Dirección General (8)',a:'Planeación, Derechos Humanos, Tecnologías de la Información y las Comunicaciones, Control Interno, Relaciones y Cooperación Internacional, Secretaría General, Comunicaciones Estratégicas, Inspección General y Responsabilidad Profesional.'},
+    {q:'¿A qué jefatura pertenece Antinarcóticos?',a:'A la Jefatura Nacional del Servicio de Policía.'},
+    {q:'¿A qué jefatura pertenece Sanidad?',a:'A la Jefatura Nacional de Desarrollo Humano.'}
+  ],
+  quiz:[
+    {q:'¿Cuántas direcciones tiene la Jefatura del Servicio de Policía?',o:['Cinco','Siete','Dos','Nueve'],c:1,e:'Siete.'},
+    {q:'¿Qué dirección pertenece a Administración de Recursos?',o:['Sanidad','Antinarcóticos','Infraestructura','Incorporación'],c:2,e:'Logística y Financiera, e Infraestructura.'},
+    {q:'Educación Policial pertenece a la Jefatura de…',o:['Servicio de Policía','Desarrollo Humano','Administración de Recursos','Dirección General'],c:1,e:'Desarrollo Humano.'},
+    {q:'¿Quién nombra al Director General?',o:['El Ministro de Defensa','El Congreso','El Presidente de la República','El Subdirector'],c:2,e:'El Presidente, según el art. 189.'},
+    {q:'¿Qué decreto reemplazó la estructura del Decreto 4222 de 2006?',o:['Decreto 1000','Decreto 113','Decreto 945','Decreto 1667'],c:1,e:'Decreto 113.'}
+  ],
+  ordenes:[{titulo:'Ordena de arriba hacia abajo',items:['Dirección General','Subdirección General','Jefatura Nacional','Dirección']}]
+}
+,{
+  id:'funciones-dependencias', u:'Unidad I', titulo:'Funciones de cada dependencia', materia:'Conceptualización del Servicio de Policía',
+  resumen:'Cada dependencia tiene una función central. Aprende una frase por dependencia: qué hace y de quién depende. No memorices las listas completas: aprende la idea y el número de funciones.',
+  estrategia:[
+    {t:'Una frase por dependencia',d:'Por ejemplo: Planeación dirige la estrategia y la doctrina. Control Interno evalúa el sistema de control. Usa las tarjetas de dependencia a función.'},
+    {t:'Pregunta al revés',d:'Lee la función y adivina la dependencia. El quiz está hecho así.'},
+    {t:'Palabras clave',d:'Desarrollo Humano: salud, bienestar, educación y personal. Servicio de Policía: planificar y evaluar el servicio. Recursos: financiero, logístico e infraestructura.'},
+    {t:'Una dependencia por sesión',d:'Elige tres dependencias por bloque de 25 minutos.'}
+  ],
+  tarjetas:[
+    {q:'Dirección General',a:'Máxima instancia de decisión: establece políticas, lineamientos y la hoja de ruta para cumplir la misión constitucional. Tiene 16 funciones.'},
+    {q:'Subdirección General',a:'Articula a las jefaturas nacionales para lograr sinergia. Cumple las funciones del Director en ausencias transitorias.'},
+    {q:'Jefatura Nacional de Desarrollo Humano',a:'Orienta y evalúa lo relacionado con salud, bienestar, educación policial, selección y administración de personal, para garantizar la calidad de vida de los funcionarios.'},
+    {q:'Jefatura Nacional del Servicio de Policía',a:'Planifica, dirige, desarrolla, supervisa y evalúa el servicio de policía. Integra prevención y control, investigación criminal y preservación del orden.'},
+    {q:'Jefatura Nacional de Administración de Recursos',a:'Orienta y evalúa la administración financiera, logística y de infraestructura. Tiene 15 funciones.'},
+    {q:'Inspección General y Responsabilidad Profesional',a:'Define los lineamientos de integridad, disciplina y transparencia para fomentar la cultura de la legalidad. Administra el sistema de garantías disciplinarias. Seis funciones.'},
+    {q:'Comisionado de Derechos Humanos',a:'Lidera la política de promoción, respeto, garantía y protección de los derechos humanos y del derecho internacional humanitario. Ocho funciones.'},
+    {q:'Secretaría General',a:'Asesora en interpretación, aplicación y compilación de las disposiciones legales: asuntos jurídicos, contractuales y documentales. Defensa judicial. Seis funciones.'},
+    {q:'Oficina de Planeación',a:'Dirige la estrategia: modernización, transformación institucional, servicio de policía, doctrina, capacidades y recursos y sistema de gestión integral. 22 funciones.'},
+    {q:'Oficina de Tecnologías de la Información y las Comunicaciones',a:'Gestión estratégica de las TIC y transformación digital del servicio de policía. Seis funciones.'},
+    {q:'Oficina de Relaciones y Cooperación Internacional',a:'Coordina las relaciones y la cooperación internacional (Interpol, Europol, ONU, OEA, Ameripol). Siete funciones.'},
+    {q:'Oficina de Comunicaciones Estratégicas',a:'Define la política de comunicación pública y la estrategia de comunicación institucional para construir confianza y credibilidad. Siete funciones.'},
+    {q:'Oficina de Control Interno',a:'Asesora, integra, dinamiza y evalúa el Sistema de Control Interno, con enfoque preventivo. Seis funciones.'}
+  ],
+  quiz:[
+    {q:'¿Quién es la máxima instancia de decisión de la Policía?',o:['Subdirección General','Dirección General','Planeación','Secretaría General'],c:1,e:'Dirección General.'},
+    {q:'¿Qué dependencia articula a las jefaturas y reemplaza al Director en ausencias transitorias?',o:['Control Interno','Inspección General','Subdirección General','Secretaría General'],c:2,e:'Subdirección General.'},
+    {q:'¿Qué dependencia define lineamientos de integridad, disciplina y transparencia?',o:['Inspección General y Responsabilidad Profesional','Control Interno','Comunicaciones Estratégicas','Planeación'],c:0,e:'Inspección General y Responsabilidad Profesional.'},
+    {q:'¿Quién lidera la política de derechos humanos en la Policía?',o:['Secretaría General','Comisionado de Derechos Humanos','Desarrollo Humano','TIC'],c:1,e:'El Comisionado de Derechos Humanos.'},
+    {q:'¿Qué oficina maneja la relación con Interpol, Europol, ONU y OEA?',o:['Relaciones y Cooperación Internacional','Planeación','Comunicaciones Estratégicas','Control Interno'],c:0,e:'Relaciones y Cooperación Internacional.'},
+    {q:'¿Qué jefatura se ocupa de lo financiero, logístico y de infraestructura?',o:['Desarrollo Humano','Servicio de Policía','Administración de Recursos','Subdirección General'],c:2,e:'Administración de Recursos.'}
+  ]
+}
+,{
+  id:'fundamento-constitucional', u:'Unidad II', titulo:'Fundamento constitucional', materia:'Conceptualización del Servicio de Policía',
+  notaTexto:'Artículos 216 y 217 de la Constitución, primeros párrafos, como aparecen en tu material.',
+  texto:[
+    'Artículo 216:| La fuerza pública estará integrada en forma exclusiva| por las fuerzas militares y la Policía Nacional.',
+    'Artículo 217:| La Nación tendrá para su defensa unas Fuerzas Militares permanentes| constituidas por el Ejército, la Armada y la Fuerza Aérea.',
+    'Finalidad de las Fuerzas Militares:| la defensa de la soberanía,| la independencia,| la integridad del territorio nacional| y del orden constitucional.'
+  ],
+  resumen:'El Estado colombiano tiene dos partes: las ramas del poder público (ejecutiva, legislativa y judicial) y los organismos del Estado (de control, electoral y otros). La fuerza pública son las Fuerzas Militares y la Policía Nacional (art. 216).',
+  estrategia:[
+    {t:'Dibuja el árbol',d:'Escribe República de Colombia arriba. Debajo, dos ramas: Ramas del poder público y Organismos del Estado. Cuelga cada parte.'},
+    {t:'Un verbo por rama',d:'Ejecutiva ejecuta. Legislativa hace las leyes. Judicial administra justicia.'},
+    {t:'Organismos de control',d:'Ministerio Público (Procuraduría, Defensoría del Pueblo, personerías), Contraloría General, contralorías territoriales y Auditoría General. No hacen parte de ninguna rama.'},
+    {t:'Artículos 216 al 218',d:'216 fuerza pública. 217 Fuerzas Militares. 218 Policía Nacional. Repite el número y su idea.'}
+  ],
+  tarjetas:[
+    {q:'¿En qué dos partes se organiza el Estado colombiano?',a:'Ramas del poder público y organismos del Estado.'},
+    {q:'Las tres ramas del poder público',a:'Ejecutiva, legislativa y judicial.'},
+    {q:'¿Quiénes forman el Gobierno Nacional (rama ejecutiva)?',a:'El Presidente de la República, los ministros del despacho y los directores de departamentos administrativos.'},
+    {q:'Rama legislativa: ¿qué le corresponde y cómo está formada?',a:'Formular las leyes, controlar al Gobierno y reformar la Constitución. Congreso bicameral: Senado (cámara alta) y Cámara de Representantes (cámara baja).'},
+    {q:'Rama judicial: ¿qué le corresponde?',a:'Administrar justicia y solucionar conflictos y controversias. Se pronuncia en sentencias, fallos o autos.'},
+    {q:'Organismos de control',a:'Ministerio Público (Procuraduría, Defensoría del Pueblo, personerías), Contraloría General de la República, contralorías territoriales y Auditoría General. No pertenecen a las ramas del poder público.'},
+    {q:'Procuraduría, Defensoría del Pueblo y Contraloría: ¿qué hace cada una?',a:'Procuraduría: máximo organismo del Ministerio Público. Defensoría: promoción, ejercicio y divulgación de los derechos humanos. Contraloría: control fiscal.'},
+    {q:'Organización electoral',a:'Registraduría Nacional del Estado Civil (registra la vida civil, identifica y organiza elecciones) y Consejo Nacional Electoral.'},
+    {q:'Artículo 123',a:'Son servidores públicos los miembros de las corporaciones públicas, los empleados y trabajadores del Estado. Están al servicio del Estado y de la comunidad.'},
+    {q:'Artículo 216',a:'La fuerza pública está integrada en forma exclusiva por las fuerzas militares y la Policía Nacional.'},
+    {q:'Artículo 217',a:'Fuerzas Militares permanentes: Ejército, Armada y Fuerza Aérea. Finalidad: defensa de la soberanía, la independencia, la integridad del territorio y el orden constitucional.'}
+  ],
+  quiz:[
+    {q:'¿Cuál NO es una rama del poder público?',o:['Ejecutiva','Legislativa','Electoral','Judicial'],c:2,e:'La organización electoral es un organismo del Estado, no una rama.'},
+    {q:'¿Quién integra la fuerza pública?',o:['Solo el Ejército','Fuerzas Militares y Policía Nacional','Policía y Fiscalía','Fuerzas Militares y Procuraduría'],c:1,e:'Art. 216.'},
+    {q:'¿Qué órgano forma parte del Ministerio Público?',o:['Contraloría General','Defensoría del Pueblo','Registraduría','Banco de la República'],c:1,e:'Ministerio Público: Procuraduría, Defensoría y personerías.'},
+    {q:'El Congreso es bicameral porque tiene…',o:['Dos presidentes','Senado y Cámara de Representantes','Dos cortes','Dos ramas'],c:1,e:'Senado y Cámara de Representantes.'},
+    {q:'¿Qué artículo define la fuerza pública?',o:['123','216','217','218'],c:1,e:'Art. 216.'}
+  ]
+}
+,{
+  id:'leyes-policia', u:'Unidad II', titulo:'Leyes que rigen a la Policía', materia:'Conceptualización del Servicio de Policía',
+  notaTexto:'Ley 62 de 1993, artículos 1 y 2, como aparecen en tu material.',
+  texto:[
+    'Ley 62 de 1993, artículo 1, Finalidad:| La Policía Nacional,| como parte integrante de las autoridades de la República| y como cuerpo armado permanente de naturaleza civil,| a cargo de la Nación,| está instituida para proteger a todas las personas residentes en Colombia,| en su vida, honra, bienes, creencias| y demás derechos y libertades| y para asegurar el cumplimiento de los deberes sociales del Estado y de los particulares.',
+    'Artículo 2, Principios:| Igualdad,| imparcialidad,| control ciudadano| y publicidad.',
+    'Es de carácter eminentemente| comunitario,| preventivo,| educativo,| ecológico,| solidario| y de apoyo judicial.'
+  ],
+  resumen:'Tres normas para tener claras: la Ley 62 de 1993 (Estatuto del cuerpo de Policía), la Ley 1801 de 2016 (Código Nacional de Seguridad y Convivencia Ciudadana) y el Código de Conducta para funcionarios encargados de hacer cumplir la ley (ONU, 1979).',
+  estrategia:[
+    {t:'Ley 62: cuatro principios',d:'Igualdad, imparcialidad, control ciudadano y publicidad. Ve a Ordenar para fijarlos.'},
+    {t:'Ley 62: seis caracteres',d:'Comunitario, preventivo, educativo, ecológico, solidario y de apoyo judicial.'},
+    {t:'Ley 1801: dos artículos clave',d:'Art. 149: medios de policía. Art. 173: objeto de las medidas correctivas.'},
+    {t:'Código de conducta ONU: ocho artículos',d:'Cumple tus deberes, respeta la dignidad humana, usa la fuerza solo si es estrictamente necesario, guarda confidencialidad, no tortura, protege la salud, no corrupción, respeta la ley y el código.'}
+  ],
+  tarjetas:[
+    {q:'Ley 62 del 12 de agosto de 1993, art. 2: principios',a:'Igualdad, imparcialidad, control ciudadano y publicidad.'},
+    {q:'Ley 62, art. 2: carácter del servicio',a:'Eminentemente comunitario, preventivo, educativo, ecológico, solidario y de apoyo judicial.'},
+    {q:'Ley 62, art. 8: obligatoriedad de intervenir',a:'El personal uniformado, cualquiera que sea su especialidad o circunstancia, tiene la obligación de intervenir ante los casos de policía.'},
+    {q:'Ley 62, art. 19: funciones generales',a:'Proteger a las personas residentes en Colombia, garantizar el ejercicio de las libertades públicas y los derechos, y prestar el auxilio que requiere la ejecución de las leyes y providencias judiciales y administrativas.'},
+    {q:'¿Qué es la Ley 1801 de 2016?',a:'El Código Nacional de Seguridad y Convivencia Ciudadana: instrumento para corregir y prevenir comportamientos que afectan la sana convivencia.'},
+    {q:'Ley 1801, art. 149: medios de policía',a:'Instrumentos jurídicos con que cuentan las autoridades para cumplir la función y actividad de policía y para imponer las medidas correctivas.'},
+    {q:'Ley 1801, art. 173: objeto de las medidas correctivas',a:'Disuadir, prevenir, superar, resarcir, procurar, educar, proteger o restablecer la convivencia.'},
+    {q:'Código de conducta ONU: ¿cuándo y cómo se adoptó?',a:'Por la Asamblea General en su resolución 34/169 del 17 de diciembre de 1979. Tiene ocho artículos.'},
+    {q:'Código de conducta ONU: arts. 1, 2 y 3',a:'1 cumplir los deberes, 2 respetar la dignidad humana y los derechos humanos, 3 usar la fuerza solo cuando sea estrictamente necesario.'},
+    {q:'Código de conducta ONU: arts. 4 al 8',a:'4 confidencialidad, 5 prohibido infligir o tolerar tortura, 6 proteger la salud de los detenidos, 7 no cometer actos de corrupción, 8 respetar la ley y el código y oponerse a su violación.'},
+    {q:'Código de Ética Policial',a:'Documento de referencia para gestionar la ética en el día a día. Principios, valores y directrices del Código del Buen Gobierno. Fortalecido por la Resolución 05293 del 4 de diciembre de 2008.'}
+  ],
+  quiz:[
+    {q:'¿Cuál NO es principio de la Ley 62, art. 2?',o:['Igualdad','Imparcialidad','Publicidad','Obediencia'],c:3,e:'Igualdad, imparcialidad, control ciudadano y publicidad.'},
+    {q:'La Ley 1801 de 2016 es…',o:['El Estatuto disciplinario','El Código Nacional de Seguridad y Convivencia Ciudadana','El Código de Ética','La ley de carrera'],c:1,e:'Código Nacional de Seguridad y Convivencia Ciudadana.'},
+    {q:'La obligación de intervenir ante los casos de policía está en…',o:['Ley 62, art. 8','Ley 62, art. 1','Ley 1801, art. 173','Código de Ética'],c:0,e:'Ley 62, art. 8.'},
+    {q:'¿Qué artículo del Código de conducta ONU habla de no cometer corrupción?',o:['Art. 3','Art. 5','Art. 7','Art. 8'],c:2,e:'Art. 7.'},
+    {q:'Las medidas correctivas tienen por objeto…',o:['Castigar y encarcelar','Disuadir, prevenir, educar y restablecer la convivencia','Cobrar impuestos','Sancionar solo a menores'],c:1,e:'Ley 1801, art. 173.'}
+  ],
+  ordenes:[
+    {titulo:'Ordena los principios de la Ley 62 (art. 2)',items:['Igualdad','Imparcialidad','Control ciudadano','Publicidad']},
+    {titulo:'Ordena el carácter del servicio (art. 2)',items:['Comunitario','Preventivo','Educativo','Ecológico','Solidario','De apoyo judicial']}
+  ]
+}
+,{
+  id:'reglamento-servicio', u:'Unidad II', titulo:'Reglamento del servicio de policía', materia:'Conceptualización del Servicio de Policía',
+  notaTexto:'Ocho características del servicio de policía, como aparecen en tu material.',
+  texto:[
+    'Características del servicio:| público,| obligatorio,| monopolizado,| primario,| directo,| permanente,| inmediato| e indeclinable.',
+    'Naturaleza:| predominantemente preventivo,| continuo e ininterrumpido.',
+    'Carácter:| civil y profesional.'
+  ],
+  resumen:'El reglamento fija criterios para prestar el servicio con base en la doctrina, a nivel estratégico, táctico y operacional. El servicio es predominantemente preventivo, de carácter civil y profesional, y tiene ocho características. El patrullaje tiene seis tipos.',
+  estrategia:[
+    {t:'Ocho características, una frase',d:'Público, Obligatorio, Monopolizado, Primario, Directo, Permanente, Inmediato, Indeclinable. Escríbelo con las iniciales: POMPDPII y dilo en voz alta.'},
+    {t:'Ocho documentos reglamentarios',d:'Tomos, reglamentos, manuales, modelos, circulares, instructivos, directivas, órdenes de servicio.'},
+    {t:'Seis patrullajes',d:'A pie, a caballo, en vehículo, en bicicleta, aéreo, fluvial y marítimo. Imagina cada uno con su medio de transporte.'},
+    {t:'Cuatro fines',d:'Derechos y libertades, convivencia pacífica, orden público, auxilio a leyes y providencias.'}
+  ],
+  tarjetas:[
+    {q:'Objeto del reglamento',a:'Fijar criterios y documentar la prestación eficiente del servicio de policía con base en el marco doctrinario, a nivel estratégico, táctico y operacional.'},
+    {q:'Los ocho documentos reglamentarios',a:'Tomos, reglamentos, manuales, modelos, circulares, instructivos, directivas y órdenes de servicio.'},
+    {q:'Fines del servicio (4)',a:'Mantener las condiciones para derechos y libertades públicas; mantener la convivencia pacífica; preservar y restablecer el orden público cuando es turbado; prestar el auxilio que requiere la ejecución de las leyes y providencias judiciales y administrativas.'},
+    {q:'Naturaleza del servicio',a:'Predominantemente preventivo. Se presta de manera continua e ininterrumpida.'},
+    {q:'Carácter del servicio',a:'Civil y profesional. Se manifiesta en el mando, personal, dirección, estructura, cultura, estrategias, planes, equipamiento y dotación.'},
+    {q:'Servicio público y obligatorio',a:'Público: satisface necesidades esenciales para la vida en comunidad. Obligatorio: el Estado está obligado a prestarlo.'},
+    {q:'Servicio monopolizado y primario',a:'Monopolizado: solo lo presta el Estado. Primario: satisface necesidades esenciales para la vida social.'},
+    {q:'Servicio directo y permanente',a:'Directo: indelegable en su función y prestación. Permanente: no se puede suspender.'},
+    {q:'Servicio inmediato e indeclinable',a:'Inmediato: se presta al instante ante la perturbación del orden. Indeclinable: no se puede rehusar ni retardar.'},
+    {q:'¿Qué es el patrullaje?',a:'Actividad del servicio de policía en la vigilancia urbana y rural, con medios de locomoción específicos, para acciones preventivas, disuasivas y de control, asegurando la convivencia y seguridad ciudadana.'},
+    {q:'Los seis tipos de patrullaje',a:'A pie, a caballo, en vehículo, en bicicleta, aéreo, fluvial y marítimo.'}
+  ],
+  quiz:[
+    {q:'¿Cuál NO es característica del servicio de policía?',o:['Monopolizado','Indeclinable','Delegable','Permanente'],c:2,e:'Es directo: indelegable.'},
+    {q:'Indeclinable significa…',o:['Que no se puede rehusar ni retardar','Que solo lo presta el Estado','Que no se puede delegar','Que es voluntario'],c:0,e:'No se puede rehusar ni retardar.'},
+    {q:'El servicio de policía es predominantemente…',o:['Represivo','Preventivo','Militar','Privado'],c:1,e:'Preventivo.'},
+    {q:'¿Cuántos tipos de patrullaje trae tu material?',o:['Cuatro','Cinco','Seis','Ocho'],c:2,e:'A pie, a caballo, vehículo, bicicleta, aéreo, fluvial y marítimo.'},
+    {q:'Monopolizado significa…',o:['Que se presta solo por el Estado','Que se puede suspender','Que es inmediato','Que satisface necesidades esenciales'],c:0,e:'Se presta exclusivamente por el Estado.'}
+  ],
+  ordenes:[{titulo:'Ordena las ocho características',items:['Público','Obligatorio','Monopolizado','Primario','Directo','Permanente','Inmediato','Indeclinable']}]
+}
+,{
+  id:'guarnicion-servicios', u:'Unidad II', titulo:'Guarnición y servicios', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La guarnición es el conjunto de funcionarios asignados a una unidad policial para ejercer el servicio dentro de una jurisdicción. Cada servicio lo presta un grado determinado: oficial general de semana, oficial de inspección, de guarnición, de semana y de servicio, y el mando ejecutivo.',
+  estrategia:[
+    {t:'Una escalera de grados',d:'Generales (oficial general de semana), Mayor y Teniente Coronel (inspección), Capitán y superiores (guarnición), Capitán y Mayor (semana), subalternos (servicio), Intendente o suboficial (mando ejecutivo).'},
+    {t:'Guardia de prevención',d:'Comandante de guardia, relevante y centinela. Quien es cada uno depende del grado: aprende de arriba hacia abajo.'},
+    {t:'Tres definiciones cortas',d:'Jurisdicción: área geográfica asignada. Guarnición: funcionarios asignados. Servicio de guarnición y control: parámetros para las unidades.'},
+    {t:'Usa tarjetas con grados',d:'Cada tarjeta pregunta qué grado presta un servicio. Responde antes de voltear.'}
+  ],
+  tarjetas:[
+    {q:'Objetivo del reglamento de guarnición y control',a:'Establecer los parámetros para ejercer servicios de guarnición y control en las unidades policiales del país, incluso para quienes los ejercen en comisiones en el exterior.'},
+    {q:'Jurisdicción',a:'Área geográfica asignada a una unidad de policía para efectos de responsabilidad y control, para lograr mayor efectividad en el servicio.'},
+    {q:'Guarnición',a:'Conjunto de funcionarios asignados a una unidad policial para ejercer actividades del servicio de policía, dentro de una jurisdicción.'},
+    {q:'Jefaturas y Direcciones (tipo de unidad policial)',a:'Unidades del orden estratégico, encargadas de direccionar, comandar, planificar, desarrollar, supervisar y evaluar el servicio de policía.'},
+    {q:'Regiones de Policía',a:'Unidad policial desconcentrada, que lidera, articula y controla la gestión del servicio en las policías metropolitanas y departamentos de policía.'},
+    {q:'Oficial general de semana',a:'Señores generales que laboran en la guarnición Bogotá.'},
+    {q:'Oficial de inspección',a:'En el grado de Mayor y Teniente Coronel.'},
+    {q:'Oficial de guarnición',a:'En el grado de Capitán y oficiales superiores.'},
+    {q:'Oficial de semana',a:'En el grado de Capitán y Mayor.'},
+    {q:'Oficial de servicio',a:'En los grados de oficial subalterno.'},
+    {q:'Mando ejecutivo o suboficial de servicio',a:'A partir de Intendente o suboficiales.'},
+    {q:'Comandante de guardia de prevención y seguridad de instalaciones',a:'Suboficial o nivel ejecutivo: Subintendente o Intendente.'},
+    {q:'Relevante y centinela de la guardia',a:'Relevante: suboficial o miembro del nivel ejecutivo. Centinela: Patrullero, Agente, Patrullero de Policía o Auxiliar de Policía.'},
+    {q:'Oficial de vigilancia y policía de control',a:'Oficial de vigilancia: oficial subalterno. Policía de control: oficiales de la Policía Metropolitana.'},
+    {q:'Libros de los servicios (4)',a:'Libro de población, libro de servicios, minuta y libro de control de vehículos.'}
+  ],
+  quiz:[
+    {q:'¿Quién presta el servicio de oficial de inspección?',o:['Subalternos','Mayor y Teniente Coronel','Intendentes','Generales'],c:1,e:'Mayor y Teniente Coronel.'},
+    {q:'El oficial general de semana…',o:['Es un Capitán','Son señores generales en la guarnición Bogotá','Es un Subintendente','Es un Patrullero'],c:1,e:'Señores generales en la guarnición Bogotá.'},
+    {q:'El comandante de guardia de prevención es…',o:['Patrullero','Subintendente o Intendente','Mayor','Auxiliar de policía'],c:1,e:'Suboficial o nivel ejecutivo: Subintendente o Intendente.'},
+    {q:'¿Quién puede ser centinela de la guardia?',o:['Un Coronel','Un Patrullero, Agente o Auxiliar de Policía','Un Mayor','Un Intendente Jefe'],c:1,e:'Grados de la base.'},
+    {q:'La jurisdicción es…',o:['El conjunto de funcionarios','El área geográfica asignada a una unidad','El libro de población','La guardia'],c:1,e:'Jurisdicción: área; guarnición: funcionarios.'}
+  ],
+  ordenes:[{titulo:'Servicios por grado, de más alto a más bajo',items:['Oficial general de semana','Oficial de inspección','Oficial de guarnición','Oficial de servicio','Mando ejecutivo o suboficial de servicio']}]
+}
+,{
+  id:'alistamiento-alarmas', u:'Unidad II', titulo:'Alistamiento, alarmas y santo y seña', materia:'Conceptualización del Servicio de Policía',
+  resumen:'El alistamiento es el grado de disponibilidad del personal en las unidades. El primer grado es el 100 %, el segundo el 50 % y el tercero el 25 %. Las alarmas se practican por lo menos cada trimestre. El santo, seña y contraseña se reparte con carácter reservado.',
+  estrategia:[
+    {t:'100, 50, 25',d:'Primer grado 100 %. Segundo grado 50 %. Tercer grado 25 %. Los grados bajan cuando el porcentaje baja.'},
+    {t:'Tres alarmas',d:'De entrenamiento y verificación, por ataque a la instalación policial, y en caso de siniestro.'},
+    {t:'Reservado y sobre cerrado',d:'El santo, seña y contraseña se comunica en sobre cerrado.'},
+    {t:'Cada trimestre',d:'Las alarmas de entrenamiento se practican al menos una vez cada tres meses, de día o de noche.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué es el alistamiento?',a:'Acto por el cual el personal uniformado se mantiene en determinado grado de disponibilidad dentro de las unidades o instalaciones policiales.'},
+    {q:'Alistamiento de primer grado',a:'La totalidad del personal (100 %) permanece disponible en las instalaciones, con capacidad de cumplir de forma inmediata cualquier misión.'},
+    {q:'Alistamiento de segundo grado',a:'Disponibilidad del 50 % del personal en las instalaciones para actuar en las situaciones del primer grado.'},
+    {q:'Alistamiento de tercer grado',a:'Disponibilidad del 25 % del personal en las instalaciones para actuar en las situaciones del primer grado.'},
+    {q:'¿Quién puede disponer el alistamiento?',a:'El Director General, directores, oficinas asesoras, Inspección General, comandantes de región, de policías metropolitanas y de departamentos de policía, como medida preventiva.'},
+    {q:'Santo, seña y contraseña',a:'Combinación de palabras que se reparte con carácter reservado entre el personal de su jurisdicción para resguardar instalaciones y evitar atentados durante una actividad especial.'},
+    {q:'¿Cómo se comunica el santo, seña y contraseña?',a:'En sobre cerrado a las autoridades militares que deban conocerlo y a las unidades con servicio de guardia de prevención y seguridad de instalaciones.'},
+    {q:'Las tres clases de alarma',a:'De entrenamiento y verificación, por ataque a la instalación policial, y en caso de siniestro.'},
+    {q:'¿Cada cuánto se practican las alarmas de entrenamiento?',a:'Por lo menos una vez trimestralmente, de día o de noche y en diferentes circunstancias de disponibilidad.'},
+    {q:'Relación entre la Policía y las Fuerzas Militares',a:'Se instruye sobre normas de cortesía policial y se actúa en coordinación conforme a las normas legales y los procesos institucionales.'}
+  ],
+  quiz:[
+    {q:'¿Qué porcentaje de personal exige el alistamiento de primer grado?',o:['25 %','50 %','75 %','100 %'],c:3,e:'100 %.'},
+    {q:'¿Qué porcentaje exige el tercer grado?',o:['25 %','50 %','100 %','10 %'],c:0,e:'25 %.'},
+    {q:'¿Cada cuánto se practican las alarmas de entrenamiento?',o:['Cada semana','Cada mes','Por lo menos cada trimestre','Una vez al año'],c:2,e:'Por lo menos una vez trimestralmente.'},
+    {q:'El santo, seña y contraseña se comunica…',o:['Por radio abierto','En sobre cerrado','En redes sociales','A todo el público'],c:1,e:'En sobre cerrado, con carácter reservado.'}
+  ],
+  ordenes:[{titulo:'Ordena el alistamiento, de mayor a menor disponibilidad',items:['Primer grado: 100 %','Segundo grado: 50 %','Tercer grado: 25 %']}]
+}
+,{
+  id:'procedimientos-motivos', u:'Unidad II', titulo:'Procedimientos y motivos de policía', materia:'Conceptualización del Servicio de Policía',
+  resumen:'Todo policía debe intervenir ante los motivos de policía (Ley 62 de 1993). Los motivos de policía son los comportamientos que favorecen o afectan la convivencia y el orden. Los procesos y formatos se consultan en la SVE, por el Mapa de Procesos de la Resolución 1090 de 2023.',
+  estrategia:[
+    {t:'Dos ideas clave',d:'1 Todos los policías están obligados a intervenir. 2 El uso de la fuerza menos letal es un medio de policía con estándares de derechos humanos.'},
+    {t:'Cuatro tipos de proceso',d:'Gerenciales, misionales, de soporte, y de evaluación y mejora.'},
+    {t:'Ruta de la información',d:'PoliRed, sistemas de información, SVE (Suite Visión Empresarial), descargar proceso o procedimiento y diligenciar el formato.'},
+    {t:'Lee los ejemplos de motivos',d:'Repásalos como una lista corta con las tarjetas.'}
+  ],
+  tarjetas:[
+    {q:'¿Qué establece la Ley 62 de 1993 sobre los motivos de policía?',a:'La obligatoriedad de todos los policías de intervenir frente a ellos, conforme a la misionalidad.'},
+    {q:'Motivos de policía',a:'Comportamientos positivos o negativos que favorecen o afectan la convivencia pacífica y el orden justo, y que apoyan o alteran la seguridad, tranquilidad, moralidad y el ecosistema público.'},
+    {q:'Ejemplos de motivos de policía (Ley 1801)',a:'Hurtos, manifestación pública, huelga, perturbación del transporte público, obstrucción de vías, asonadas, erradicación de cultivos ilícitos, explotación ilícita de yacimientos mineros, riñas colectivas, motines en cárceles, usurpación de inmuebles o tierras.'},
+    {q:'Uso de la fuerza menos letal',a:'Medio de policía consagrado en la ley, que se cumple bajo estrictos estándares de protección de los derechos humanos de participantes, terceros, miembros de la Policía y otras autoridades.'},
+    {q:'Sistema de Gestión Integral: cuatro tipos de proceso',a:'Gerenciales, misionales, de soporte, y de evaluación y mejora.'},
+    {q:'Mapa de Procesos Institucional',a:'Resolución 1090 del 31 de marzo de 2023. Define cómo la Institución identifica sus grandes actividades y resultados esperados.'},
+    {q:'¿Dónde se consultan procesos y procedimientos?',a:'En PoliRed, por la SVE (Suite Visión Empresarial), buscando por código o por palabra clave y descargando el proceso o el procedimiento.'},
+    {q:'¿Cómo se diligencian los formatos institucionales?',a:'Se descargan en la SVE y se diligencian según los parámetros de cada formato y de cada procedimiento policial.'}
+  ],
+  quiz:[
+    {q:'¿Quiénes están obligados a intervenir ante los motivos de policía?',o:['Solo los patrulleros','Solo los oficiales','Todo el personal uniformado','Solo la policía judicial'],c:2,e:'Ley 62, obligatoriedad de intervenir.'},
+    {q:'¿Cuál NO es un tipo de proceso del Sistema de Gestión Integral?',o:['Gerenciales','Misionales','Financieros','De soporte'],c:2,e:'Gerenciales, misionales, de soporte y de evaluación y mejora.'},
+    {q:'¿Qué resolución adoptó el Mapa de Procesos?',o:['Resolución 1090 de 2023','Resolución 05293 de 2008','Resolución 34/169','Resolución 59 de 1937'],c:0,e:'Resolución 1090 del 31 de marzo de 2023.'},
+    {q:'¿Dónde se descargan los formatos y procedimientos?',o:['En WhatsApp','En la SVE','En la Contraloría','En el Congreso'],c:1,e:'En la SVE, Suite Visión Empresarial.'}
+  ]
+}
+,{
+  id:'proteccion-comunidad', u:'Unidad III', titulo:'Protección y apoyo a la comunidad', materia:'Conceptualización del Servicio de Policía',
+  resumen:'La Policía protege y apoya a la comunidad: garantiza tranquilidad y seguridad, mantiene la convivencia y educa al ciudadano. Aprende los conceptos clave: ciudadanía, riesgo social, convivencia (Ley 1801, art. 5), seguridad pública y privada, y seguridad ciudadana.',
+  estrategia:[
+    {t:'Cinco conceptos, una frase cada uno',d:'Ciudadanía: pertenecer y ser reconocido, con deberes y derechos. Riesgo social: posibilidad de daño por causa social. Convivencia: interacción pacífica, respetuosa y armónica. Seguridad pública: el Estado la garantiza. Seguridad privada: la prestan empresas.'},
+    {t:'Finalidades de la convivencia',d:'Aprende las seis ideas: derechos, deberes, respeto por la diferencia, resolución pacífica, convergencia de intereses y valores sociales.'},
+    {t:'Deberes y derechos',d:'Derechos: Título II, arts. 11 al 95 de la Constitución. Hay tres generaciones.'},
+    {t:'Explica cada concepto en voz alta',d:'Como si se lo explicaras a un vecino. Si te trabas, vuelve a la tarjeta.'}
+  ],
+  tarjetas:[
+    {q:'Funciones de protección y apoyo a la comunidad',a:'Garantizar tranquilidad y seguridad, mantener condiciones para derechos y libertades, mantener la convivencia pacífica, preservar el orden público, prestar auxilio a las leyes y providencias, campañas de prevención del consumo de drogas, seguridad y apoyo en el campo.'},
+    {q:'Educación ciudadana',a:'Formación informal en convivencia para prevenir delitos, conflictos y comportamientos contrarios a la convivencia, generando transformación social en barrios, sectores o cuadras.'},
+    {q:'Ciudadanía: ser ciudadano significa…',a:'Poseer un sentimiento de pertenencia a una comunidad política y obtener reconocimiento de ella. Implica deberes y derechos.'},
+    {q:'Riesgo social',a:'Posibilidad de que una persona sufra un daño con origen en una causa social. Depende de las condiciones del entorno.'},
+    {q:'Convivencia (Ley 1801, art. 5)',a:'Interacción pacífica, respetuosa y armónica entre las personas, con los bienes y con el ambiente, en el marco del ordenamiento jurídico.'},
+    {q:'Finalidades de la convivencia (art. 7)',a:'Derechos garantizados, cumplimiento de deberes, respeto por las diferencias, resolución pacífica de desacuerdos, convergencia de intereses personales y generales, prevalencia de valores sociales.'},
+    {q:'Seguridad privada vs. seguridad pública',a:'Privada: la prestan empresas para proteger bienes e inmuebles que contrataron. Pública: los ciudadanos conviven en armonía y el Estado es garante y máximo responsable.'},
+    {q:'Seguridad ciudadana',a:'Condiciones estables y sostenibles que permiten expresarse, movilizarse y desarrollarse sin afectar la vida, el patrimonio y la integridad. Es corresponsabilidad Estado-ciudadanía.'},
+    {q:'Comportamientos contrarios a la convivencia',a:'Acciones que vulneran el ejercicio de los derechos y deberes ciudadanos en su vida, honra y bienes, según la Constitución, las leyes y el Código de Policía y Convivencia.'},
+    {q:'Derechos de los ciudadanos',a:'Título II, arts. 11 al 95. Derechos de participación, derechos de segunda generación (económicos, sociales y culturales) y de tercera generación (de los pueblos: paz y medio ambiente sano).'}
+  ],
+  quiz:[
+    {q:'La convivencia es…',o:['Solo ausencia de delitos','La interacción pacífica, respetuosa y armónica entre las personas, los bienes y el ambiente','El trabajo de la Fiscalía','Un derecho exclusivo del Estado'],c:1,e:'Ley 1801, art. 5.'},
+    {q:'¿Quién es el garante de la seguridad pública?',o:['Las empresas privadas','El Estado','Cada ciudadano','Los vigilantes'],c:1,e:'El Estado.'},
+    {q:'El riesgo social tiene origen en…',o:['La naturaleza solamente','Una causa social, por las condiciones del entorno','La Policía','El clima'],c:1,e:'Una causa social.'},
+    {q:'Los derechos de segunda generación son…',o:['Civiles y políticos','Económicos, sociales y culturales','De los pueblos','Solo la participación'],c:1,e:'Segunda generación: económicos, sociales y culturales.'},
+    {q:'La educación ciudadana es…',o:['Un curso formal universitario','Formación informal en convivencia para prevenir delitos y conflictos','Un examen','Una sanción'],c:1,e:'Formación informal en convivencia.'}
+  ]
+}
+,{
+  id:'prevencion-investigacion', u:'Unidad III', titulo:'Prevención del delito, conflicto y mediación', materia:'Conceptualización del Servicio de Policía',
+  resumen:'Prevenir el delito es reducir la probabilidad de que empiece o continúe. Hay tres formas de prevención: primaria, secundaria y terciaria. Investigar es recolectar pruebas y establecer la responsabilidad. La mediación policial es un medio de policía preventivo, con pasos que debes saber en orden.',
+  estrategia:[
+    {t:'Tres niveles de prevención',d:'Primaria, secundaria y terciaria. Primero evitas que empiece, luego actúas sobre el riesgo y al final evitas que se repita.'},
+    {t:'Cinco rasgos del diálogo',d:'Escucha activa, respeto, empatía, sinceridad y autenticidad, búsqueda de soluciones. ESRPB: tú inventa tu frase.'},
+    {t:'Ocho pasos de la mediación',d:'Aprende el orden en la pestaña Ordenar. Cada paso lleva a la siguiente decisión.'},
+    {t:'Tipos de conflicto',d:'Interpersonales, intrapersonales, religiosos, políticos y de grupo. Piensa un ejemplo de cada uno.'}
+  ],
+  tarjetas:[
+    {q:'Delito',a:'Acción típica, antijurídica, imputable, culpable, sometida a una sanción penal. Infracción del derecho penal: acción u omisión tipificada y penada por la ley.'},
+    {q:'¿Para qué sirve la prevención del delito?',a:'Para reducir las probabilidades de inicio y continuación de carreras delictivas y estructurar entornos que dificulten la comisión del delito. Hay tres formas: primaria, secundaria y terciaria.'},
+    {q:'Factores que promueven el delito (ejemplos)',a:'Delincuencia organizada transnacional, trata de personas, tráfico de migrantes, seguridad digital, ciberdelincuencia y grupos armados al margen de la ley.'},
+    {q:'Investigación del delito',a:'Recolectar pruebas y establecer la ocurrencia de un delito y la responsabilidad de los autores o partícipes.'},
+    {q:'Conflicto',a:'Pelea, disputa o discrepancia entre dos o más personas con intereses u opiniones que no pueden desarrollarse al mismo tiempo.'},
+    {q:'Tipos de conflicto',a:'Interpersonales, intrapersonales, religiosos, políticos y de grupo.'},
+    {q:'Diálogo',a:'Conversación respetuosa y constructiva entre dos o más personas que intercambian ideas, opiniones y puntos de vista. Herramienta para resolver conflictos.'},
+    {q:'Características del diálogo para resolver conflictos',a:'Escucha activa, respeto, empatía, sinceridad y autenticidad, y búsqueda de soluciones.'},
+    {q:'Mediación policial',a:'Medio de policía preventivo: un mediador neutral e imparcial facilita la comunicación entre las partes para llegar a un acuerdo aceptable. Permite detener la escalada de los conflictos.'},
+    {q:'Pasos de la mediación policial (1 al 4)',a:'1 Preparación y planificación. 2 Evaluación de la situación. 3 Invitación y consentimiento de las partes. 4 Sesión de mediación.'},
+    {q:'Pasos de la mediación policial (5 al 8)',a:'5 Negociación y búsqueda de soluciones. 6 Acuerdo y compromiso. 7 Seguimiento y evaluación. 8 Cierre.'}
+  ],
+  quiz:[
+    {q:'¿Cuáles son las formas de prevención del delito?',o:['Primaria, secundaria y terciaria','Pública y privada','Inmediata y mediata','Penal y civil'],c:0,e:'Primaria, secundaria y terciaria.'},
+    {q:'¿Quién facilita la comunicación en la mediación policial?',o:['Un juez','Un mediador neutral e imparcial','El fiscal','Un abogado de una parte'],c:1,e:'El mediador policial.'},
+    {q:'¿Cuál NO es característica del diálogo?',o:['Escucha activa','Empatía','Imponer una posición','Respeto'],c:2,e:'Se buscan soluciones, no imponer.'},
+    {q:'¿Qué paso va antes de la sesión de mediación?',o:['Cierre','Invitación y consentimiento de las partes','Seguimiento','Acuerdo'],c:1,e:'Paso 3.'},
+    {q:'Un conflicto interno entre deseos o emociones de una persona es…',o:['Interpersonal','Intrapersonal','De grupo','Político'],c:1,e:'Intrapersonal.'}
+  ],
+  ordenes:[{titulo:'Ordena los ocho pasos de la mediación policial',items:['Preparación y planificación','Evaluación de la situación','Invitación y consentimiento de las partes','Sesión de mediación','Negociación y búsqueda de soluciones','Acuerdo y compromiso','Seguimiento y evaluación','Cierre']}]
+}
+,{
+  id:'vida-orden-publico', u:'Unidad III', titulo:'Protección de la vida y orden público', materia:'Conceptualización del Servicio de Policía',
+  resumen:'Proteger la vida y el respeto a la dignidad humana es un principio fundamental del Código de Policía (Ley 1801, art. 8). La Unidad de Diálogo y Mantenimiento del Orden (UNDMO) atiende manifestaciones públicas y pacíficas, protestas y huelgas, y restablece el orden ante disturbios.',
+  estrategia:[
+    {t:'Dos ideas de protección',d:'La vida y la dignidad humana (art. 8). Y la protección a dignatarios e instalaciones con riesgo comprobado.'},
+    {t:'UNDMO en una frase',d:'Dependencia de la Subjefatura Nacional del Servicio de Policía: atiende reuniones, manifestaciones, protestas y huelgas; interviene en motines, disturbios y asonadas.'},
+    {t:'Nueve funciones, cuatro ideas',d:'Direccionar, coordinar con unidades, orientar en derechos humanos y evaluar. Las demás las asigna la ley.'},
+    {t:'Primero el derecho',d:'La UNDMO atiende el derecho a la huelga, a las reuniones y a las manifestaciones. Después interviene si hay alteración del orden.'}
+  ],
+  tarjetas:[
+    {q:'Ley 1801, art. 8: principios fundamentales (protección de la vida)',a:'La protección de la vida y el respeto a la dignidad humana; la protección y el respeto a los derechos humanos.'},
+    {q:'Protección a dignatarios e instalaciones',a:'Dependencia de la Subdirección de Protección: lidera el servicio de protección a personas e instalaciones con riesgo comprobado, mediante un estudio de seguridad y grado de amenaza.'},
+    {q:'¿Qué es la UNDMO?',a:'Unidad de Diálogo y Mantenimiento del Orden, dependencia de la Subjefatura Nacional del Servicio de Policía.'},
+    {q:'¿Qué atiende la UNDMO?',a:'Reuniones, manifestaciones públicas y pacíficas, protestas y huelgas. Interviene ante motines, disturbios, asonadas u otra actividad violenta derivada de la aglomeración de personas.'},
+    {q:'¿Para qué actúa la UNDMO?',a:'Para restablecer los derechos y libertades públicas y mantener o restablecer las condiciones de orden público, seguridad y convivencia.'},
+    {q:'Funciones de la UNDMO (1 al 4)',a:'Direccionar la planeación de las actividades de diálogo; coordinar capacidades para atender alteraciones del orden; asesorar sobre manejo y control de multitudes; orientar el control de disturbios, motines y asonadas.'},
+    {q:'Funciones de la UNDMO (5 al 9)',a:'Orientar en derechos humanos; evaluar actividades; coordinar interinstitucionalmente (diálogo, mediación, uso de la fuerza y DDHH); presentar necesidades de material y medios; las demás asignadas por la ley.'}
+  ],
+  quiz:[
+    {q:'¿Qué artículo de la Ley 1801 incluye el principio de protección de la vida?',o:['Art. 5','Art. 8','Art. 149','Art. 173'],c:1,e:'Art. 8.'},
+    {q:'La UNDMO depende de…',o:['La Subjefatura Nacional del Servicio de Policía','La Fiscalía','La Secretaría General','El Congreso'],c:0,e:'Subjefatura Nacional del Servicio de Policía.'},
+    {q:'¿Qué atiende la UNDMO?',o:['Delitos informáticos','Manifestaciones públicas y pacíficas, protestas y huelgas','Tránsito','Antinarcóticos'],c:1,e:'Manifestaciones, protestas, huelgas y disturbios.'},
+    {q:'La protección a dignatarios se hace a personas e instalaciones con…',o:['Cualquier nivel de riesgo','Riesgo comprobado mediante estudio de seguridad','Fama pública','Autorización del Congreso'],c:1,e:'Riesgo comprobado con estudio de seguridad.'}
+  ]
+}
+,{
+  id:'himno-policia', titulo:'Himno de la Policía Nacional', materia:'Identidad y Cultura Institucional', pegar:true,
+  notaTexto:'La letra es la que pegaste de tu material de la escuela.',
+  texto:[],
+  resumen:'El Himno de la Policía Nacional se entona en ceremonias y actos oficiales de la institución. Pega la letra de tu material y apréndela por estrofas.',
+  estrategia:[
+    {t:'Pega la letra de tu material',d:'Cópiala del PDF o del cuaderno de tu escuela y pégala en el cuadro de arriba. Así aprendes la versión exacta que te piden. Se guarda solo en tu celular.'},
+    {t:'Léela una vez completa y en voz alta',d:'Fíjate en cuántas estrofas tiene y cuál es el coro, si lo tiene.'},
+    {t:'Aprende una estrofa por bloque',d:'Usa la pestaña Texto: Frase por frase. Cuando la sepas, pasa a la siguiente y une las dos.'},
+    {t:'Cántala o dila con ritmo',d:'Un himno se fija mejor con la melodía. Escúchalo con la letra a la vista y repítelo en voz baja.'},
+    {t:'Termina con Huecos y repasa',d:'Haz Huecos sin pistas y marca el repaso para volver a los 1, 3, 7 y 21 días.'}
+  ],
+  tarjetas:[
+    {q:'¿Cuántas estrofas tiene y cuál es el coro?',a:'Cuéntalas en tu letra y escríbelas en tu cuaderno. Es lo primero que te pueden preguntar.'},
+    {q:'¿Con qué palabras empieza cada estrofa?',a:'Aprende solo la primera frase de cada estrofa. Con eso arrancas toda la letra.'},
+    {q:'¿Quién lo canta y en qué momentos?',a:'Pregúntalo a tu instructor: en ceremonias, formaciones y actos oficiales se entona de pie y en posición de atención.'}
+  ],
+  quiz:[
+    {q:'Para memorizar un himno largo, ¿qué conviene hacer primero?',o:['Leerlo todo de golpe','Aprenderlo estrofa por estrofa','Solo escucharlo una vez','Aprender solo el coro'],c:1,e:'Dividir en estrofas cabe en un bloque corto y se une al final.'},
+    {q:'Después de aprender una estrofa, ¿qué sigue?',o:['Pasar a otra sin repasar','Unirla con la anterior y repetir','Dejarlo para otro mes','Cambiar la letra'],c:1,e:'Unir las estrofas evita olvidar las primeras al aprender las últimas.'}
+  ]
+},{
+  id:'himno-carabineros', titulo:'Himno de los Carabineros', materia:'Identidad y Cultura Institucional', pegar:true,
+  notaTexto:'La letra es la que pegaste de tu material de la escuela.',
+  texto:[],
+  resumen:'Himno de la especialidad de Carabineros de la Policía Nacional. Pega la letra de tu material y apréndela por estrofas.',
+  estrategia:[
+    {t:'Pega la letra de tu material',d:'Cópiala del PDF o del cuaderno de tu escuela y pégala en el cuadro de arriba. Así aprendes la versión exacta que te piden. Se guarda solo en tu celular.'},
+    {t:'Léela una vez completa y en voz alta',d:'Fíjate en cuántas estrofas tiene y cuál es el coro, si lo tiene.'},
+    {t:'Aprende una estrofa por bloque',d:'Usa la pestaña Texto: Frase por frase. Cuando la sepas, pasa a la siguiente y une las dos.'},
+    {t:'Cántala o dila con ritmo',d:'Un himno se fija mejor con la melodía. Escúchalo con la letra a la vista y repítelo en voz baja.'},
+    {t:'Termina con Huecos y repasa',d:'Haz Huecos sin pistas y marca el repaso para volver a los 1, 3, 7 y 21 días.'}
+  ],
+  tarjetas:[
+    {q:'¿Cuántas estrofas tiene y cuál es el coro?',a:'Cuéntalas en tu letra y escríbelas en tu cuaderno. Es lo primero que te pueden preguntar.'},
+    {q:'¿Con qué palabras empieza cada estrofa?',a:'Aprende solo la primera frase de cada estrofa. Con eso arrancas toda la letra.'},
+    {q:'¿Quién lo canta y en qué momentos?',a:'Pregúntalo a tu instructor: en ceremonias, formaciones y actos oficiales se entona de pie y en posición de atención.'}
+  ],
+  quiz:[
+    {q:'Para memorizar un himno largo, ¿qué conviene hacer primero?',o:['Leerlo todo de golpe','Aprenderlo estrofa por estrofa','Solo escucharlo una vez','Aprender solo el coro'],c:1,e:'Dividir en estrofas cabe en un bloque corto y se une al final.'},
+    {q:'Después de aprender una estrofa, ¿qué sigue?',o:['Pasar a otra sin repasar','Unirla con la anterior y repetir','Dejarlo para otro mes','Cambiar la letra'],c:1,e:'Unir las estrofas evita olvidar las primeras al aprender las últimas.'}
+  ]
+}
+/*__NUEVOS_TEMAS__*/
+];
+
+/* ===== Cómo se estudia cada tema: entender, memorizar o ambos ===== */
+const ENT={
+ 'naturaleza-policia':{tipo:'entender',entender:{
+  idea:'La Policía existe para que las personas puedan ejercer sus derechos y vivir en paz.',
+  simple:'Es un cuerpo armado, siempre activo, pero de naturaleza civil: no es un ejército. Su trabajo principal no es perseguir sino crear las condiciones para que la gente trabaje, se mueva, opine y conviva sin miedo.',
+  ejemplo:'Un patrullero que conversa con los comerciantes de una cuadra y organiza una ronda comunitaria está previniendo. Llegar después de un robo ya es atender un hecho consumado.',
+  ojo:'Armado no significa militar. Civil habla de su naturaleza, no de si porta armas.',
+  claves:['Es un cuerpo armado, permanente y civil','Está a cargo de la Nación','Su fin: condiciones para derechos y libertades, y convivir en paz','Su servicio es predominantemente preventivo']}},
+ 'poder-funcion-actividad':{tipo:'entender',entender:{
+  idea:'Quien manda dicta la norma, quien ordena la aplica y el uniformado la ejecuta en la calle.',
+  simple:'Poder de policía: se expiden las normas de convivencia. Función de policía: las autoridades dan órdenes para que se cumplan. Actividad de policía: el trabajo material de los uniformados. Cada nivel depende del anterior.',
+  ejemplo:'Una norma dice que no se puede hacer ruido excesivo de noche (poder). La autoridad ordena atender las quejas (función). El patrullero llega, habla con los vecinos y aplica la medida (actividad).',
+  ojo:'La actividad está subordinada al poder y a la función: un uniformado no inventa normas.',
+  claves:['Poder: expedir las normas','Función: hacerlas cumplir con órdenes','Actividad: trabajo material del uniformado','La actividad depende del poder y la función']}},
+ 'que-es-policia':{tipo:'mixto',entender:{
+  idea:'La Policía existe para que puedas ejercer tus derechos y vivir en paz, y por eso previene antes de castigar.',
+  simple:'Es un cuerpo con armas, siempre disponible, pero civil y a cargo de la Nación. Su trabajo principal es crear las condiciones para que la gente trabaje, se movilice y opine sin miedo.',
+  ejemplo:'Un policía que habla con los comerciantes y organiza una ronda comunitaria previene. Llegar después de un robo ya es atender un delito.',
+  ojo:'Armado no significa militar. Civil se refiere a su naturaleza.',
+  claves:['Armado y permanente','Civil, a cargo de la Nación','Fin: condiciones para derechos y libertades, y paz','Servicio preventivo']}},
+ 'historia-nacimiento':{tipo:'entender',entender:{
+  idea:'La policía moderna nace de una necesidad: ordenar la ciudad y proteger a las personas.',
+  simple:'La palabra viene del griego politeia, el gobierno de la ciudad. En 1890 una ley ordenó crear un cuerpo de policía en Bogotá, porque el crimen de la Calle de la Moneda mostró que los policías no sabían manejar la escena. Se contrató al francés Gilibert. En 1891 un decreto creó la Policía Nacional y eliminó las policías locales dispersas.',
+  ejemplo:'Imagina un colegio donde cada salón tiene sus propias reglas. Llega un director que unifica las normas y contrata a un experto. Eso hizo el Decreto 1000 de 1891 con las policías.',
+  ojo:'Dos fechas distintas. 1890 es la ley que autoriza. 1891 es el decreto que crea la Policía Nacional.',
+  claves:['Politeia: gobierno de la ciudad','Ley 23 de 1890 y por qué se dictó','Decreto 1000 de 1891: nacimiento de la Policía Nacional','Gilibert organizó y Holguín Mallarino creó']}},
+ 'doctrina-policial':{tipo:'mixto',entender:{
+  idea:'La doctrina es la forma de pensar y de actuar de la Policía, y se renueva en un ciclo.',
+  simple:'Es el conjunto de ideas y reglas aceptadas que explican por qué y cómo se presta el servicio. No es una ley: se construye con la Constitución, la ley, la historia y las buenas prácticas, y se actualiza.',
+  ejemplo:'Cambia una norma. Planeación actualiza el manual (generación). Se difunde (transferencia). Los policías se capacitan (apropiación). Se mide si se aplica bien (evaluación).',
+  ojo:'Planeación dirige el ciclo y la Secretaría General hace la revisión jurídica.',
+  claves:['Qué es doctrina y doctrina policial','Que se construye de varias fuentes','Las cuatro fases del ciclo en orden','Planeación dirige, Secretaría General revisa lo jurídico']}},
+ 'categorias-documentos':{tipo:'entender',entender:{
+  idea:'Los documentos se clasifican por lo que hacen: orientan, ejecutan o dejan constancia.',
+  simple:'Doctrinales: dicen cómo se hace (reglamento, manual, tomo, modelo). Actos administrativos: ponen en marcha o programan (circular, orden de servicios). Tipos documentales: dejan constancia (acta, memoria local).',
+  ejemplo:'Un manual explica cómo hacer una captura (doctrinal). La orden de servicios dice quién patrulla mañana (acto administrativo). El acta deja constancia de una reunión (tipo documental).',
+  ojo:'Los actos administrativos no se usan para crear ni suprimir procesos, cargos o comités.',
+  claves:['Doctrinales: generan doctrina','Actos administrativos: operacionalizan y programan','Tipos documentales: registran actuaciones','Un ejemplo de cada categoría']}},
+ 'estructura-policia':{tipo:'entender',entender:{
+  idea:'La Policía se organiza como una pirámide: mando arriba, tres áreas grandes en el medio.',
+  simple:'La Dirección General manda. La Subdirección articula. Tres jefaturas reparten el trabajo: personas (Desarrollo Humano), calle (Servicio de Policía) y recursos (Administración de Recursos). Las oficinas asesoras apoyan al Director.',
+  ejemplo:'Reclutar y formar policías es de Desarrollo Humano. Patrullar o investigar es del Servicio de Policía. Comprar patrullas y construir estaciones es de Administración de Recursos.',
+  ojo:'Confirma con tu instructor si el Decreto 113 es de 2022 o de 2023: tu material dice ambos.',
+  claves:['Orden: Dirección General, Subdirección, jefaturas, direcciones','Las tres jefaturas y a qué se dedica cada una','Hay 5, 7 y 2 direcciones','Las oficinas asesoras apoyan a la Dirección General']}},
+ 'funciones-dependencias':{tipo:'entender',entender:{
+  idea:'Cada dependencia responde una pregunta: quién decide, quién planea, quién cuida a las personas, quién cuida la calle y quién controla.',
+  simple:'Dirección General decide. Subdirección articula. Planeación diseña la estrategia. Inspección General vigila integridad y disciplina. Control Interno evalúa el sistema de control. Derechos Humanos lidera esa política. Secretaría General asesora en lo jurídico. TIC maneja la tecnología. Relaciones Internacionales coordina la cooperación. Comunicaciones maneja la comunicación pública.',
+  ejemplo:'Un policía denuncia maltrato de su superior: Inspección General. Se necesita un convenio con la policía de otro país: Relaciones y Cooperación Internacional. Se moderniza el sistema de denuncias en línea: TIC.',
+  ojo:'No memorices las listas completas de funciones: aprende la idea central de cada dependencia.',
+  claves:['La función central de cada jefatura','Qué hace Planeación','Qué hace Inspección General','Qué hace Relaciones y Cooperación Internacional']}},
+ 'fundamento-constitucional':{tipo:'mixto',entender:{
+  idea:'El poder se reparte en tres ramas para que nadie lo tenga todo, y la Policía hace parte de la fuerza pública.',
+  simple:'El Estado tiene ramas del poder público y organismos del Estado. El Congreso hace la ley, el Gobierno la ejecuta y los jueces la aplican a cada caso. Otros organismos controlan sin pertenecer a ninguna rama. La fuerza pública son las Fuerzas Militares y la Policía.',
+  ejemplo:'Congreso aprueba una ley (legislativa). El Presidente y los ministros la ejecutan (ejecutiva). Un juez la aplica a un caso concreto (judicial). La Procuraduría revisa que los funcionarios cumplan (control).',
+  ojo:'La Procuraduría y la Contraloría controlan, pero no son una rama del poder público.',
+  claves:['Las tres ramas y su función','Qué son los organismos de control','Qué dice el art. 216','Dónde encaja la Policía']}},
+ 'leyes-policia':{tipo:'mixto',entender:{
+  idea:'Tres normas, tres preguntas: qué es la Policía, qué conductas se corrigen y cómo debe comportarse el policía.',
+  simple:'La Ley 62 de 1993 dice qué es la Policía, sus principios y que debe intervenir. La Ley 1801 de 2016 es el Código de Convivencia: corrige comportamientos y usa medios de policía y medidas correctivas. El Código de conducta de la ONU limita y guía al funcionario: dignidad, fuerza solo si es necesaria, no tortura ni corrupción.',
+  ejemplo:'Hay una riña en la calle. La Ley 62 te obliga a intervenir. La Ley 1801 te da el medio y la medida correctiva. El Código de la ONU te recuerda que la fuerza solo se usa si es estrictamente necesaria.',
+  ojo:'Las medidas correctivas educan y restablecen la convivencia; no son una pena penal.',
+  claves:['Qué regula la Ley 62','Qué es la Ley 1801 y su finalidad','Los principios de la Ley 62','Dos reglas del Código de conducta de la ONU']}},
+ 'reglamento-servicio':{tipo:'mixto',entender:{
+  idea:'El servicio de policía es del Estado y no se puede suspender, rehusar ni delegar.',
+  simple:'Público: satisface una necesidad esencial. Obligatorio: el Estado debe prestarlo. Monopolizado: solo lo presta el Estado. Primario: es básico para la vida social. Directo: no se delega. Permanente: no se suspende. Inmediato: actúa al instante. Indeclinable: no se rehúsa ni se retarda.',
+  ejemplo:'Una empresa de vigilancia privada cuida un edificio, pero no reemplaza el servicio de policía: por eso el servicio es directo y monopolizado.',
+  ojo:'Seguridad privada no es servicio de policía.',
+  claves:['El servicio es predominantemente preventivo','Cuatro características con su significado','Qué es el patrullaje','Un ejemplo de patrullaje']}},
+ 'guarnicion-servicios':{tipo:'entender',entender:{
+  idea:'Los servicios de guarnición reparten la responsabilidad según el grado para que siempre haya alguien al mando y vigilando.',
+  simple:'La guarnición son los funcionarios de una unidad, y la jurisdicción es el área que atienden. Los servicios del día los prestan distintos grados: a mayor grado, más supervisión; a menor grado, más ejecución.',
+  ejemplo:'En una estación el oficial de servicio atiende el día, el comandante de guardia dirige la seguridad de la entrada y el centinela vigila el acceso.',
+  ojo:'Fíjate en la escalera de grados: general, oficial superior, subalterno, nivel ejecutivo, base.',
+  claves:['Diferencia entre jurisdicción y guarnición','Qué grado presta cada servicio en general','Quién forma la guardia de prevención','Para qué sirven los libros']}},
+ 'alistamiento-alarmas':{tipo:'entender',entender:{
+  idea:'El alistamiento mide qué tan lista está una unidad para actuar y las alarmas comprueban que lo esté.',
+  simple:'Primer grado: todo el personal disponible en la unidad. Segundo grado: la mitad. Tercer grado: una cuarta parte. Las alarmas son simulacros que verifican la reacción y se practican al menos cada trimestre.',
+  ejemplo:'Se espera una manifestación grande: se ordena primer grado y todo el personal permanece listo. Si el riesgo baja, se pasa a segundo y luego a tercer grado.',
+  ojo:'Los porcentajes se refieren al personal disponible en las instalaciones.',
+  claves:['Qué es el alistamiento','Los tres grados y su porcentaje','Para qué sirven las alarmas','Qué es el santo, seña y contraseña']}},
+ 'procedimientos-motivos':{tipo:'entender',entender:{
+  idea:'Un motivo de policía es cualquier situación que exige intervenir; el procedimiento es el paso a paso institucional.',
+  simple:'Todo uniformado debe intervenir ante los motivos de policía. Para hacerlo bien existen procesos y procedimientos que se consultan en la SVE, y formatos que se diligencian según cada procedimiento.',
+  ejemplo:'Ves una riña colectiva: es un motivo de policía y debes intervenir. Después descargas el procedimiento en la SVE y diligencias el formato.',
+  ojo:'El uso de la fuerza menos letal es un medio de policía y exige proteger los derechos humanos.',
+  claves:['Qué es un motivo de policía','Que todo uniformado debe intervenir','Los cuatro tipos de proceso','Dónde se consultan los procedimientos']}},
+ 'proteccion-comunidad':{tipo:'entender',entender:{
+  idea:'La Policía no solo reacciona: educa y acompaña para que la comunidad se cuide.',
+  simple:'Garantiza tranquilidad y seguridad, mantiene la convivencia y educa. La convivencia es la interacción pacífica, respetuosa y armónica con las personas, los bienes y el ambiente. La seguridad ciudadana se construye entre el Estado y la ciudadanía.',
+  ejemplo:'Reunir a los vecinos para acordar cómo cuidar la cuadra es educación ciudadana y seguridad ciudadana al mismo tiempo.',
+  ojo:'Seguridad pública es responsabilidad del Estado. Seguridad privada la prestan empresas contratadas.',
+  claves:['Qué es convivencia','Diferencia entre seguridad pública y privada','Qué es seguridad ciudadana','Qué es el riesgo social']}},
+ 'prevencion-investigacion':{tipo:'entender',entender:{
+  idea:'Primero se evita que el conflicto escale; si hay delito, se investiga con pruebas.',
+  simple:'Prevenir es reducir las probabilidades de que un delito empiece o continúe. El diálogo y la mediación resuelven conflictos antes de que escalen. Investigar es reunir pruebas y establecer quién es responsable.',
+  ejemplo:'Dos vecinos discuten por el ruido: se hace mediación policial, no una captura. Si hubo lesiones, se inicia la investigación.',
+  ojo:'La mediación es voluntaria y el mediador es neutral e imparcial.',
+  claves:['Qué es prevenir y sus tres niveles','Qué es un conflicto y un ejemplo','Qué caracteriza el diálogo','Para qué sirve la mediación policial']}},
+ 'vida-orden-publico':{tipo:'entender',entender:{
+  idea:'Primero se protege la vida y la dignidad; luego se restablece el orden, dialogando antes de usar la fuerza.',
+  simple:'La protección de la vida y el respeto a la dignidad humana son principios del Código de Policía. La UNDMO atiende reuniones, manifestaciones, protestas y huelgas, y actúa si hay disturbios o asonadas para restablecer derechos y libertades.',
+  ejemplo:'En una marcha pacífica la UNDMO acompaña y dialoga. Si hay disturbios, interviene para restablecer el orden con respeto de los derechos humanos.',
+  ojo:'Manifestarse pacíficamente es un derecho. La unidad lo atiende, no lo reprime.',
+  claves:['Qué dice el art. 8 de la Ley 1801','Qué atiende la UNDMO','Cuándo interviene la UNDMO','Para qué se protege a dignatarios']}}
+};
+TEMAS.forEach(t=>{const e=ENT[t.id];if(e)Object.assign(t,e)});
+</script>
+
+<script>
+/* ================= Utilidades y estado ================= */
+const LS_KEY='centro-estudio-v1';
+let S={cards:{},repaso:{},blocks:{},notes:[],quiz:{},xp:0,dias:{},logros:{},hechos:{},once:{},jefe:0,nrep:0};
+try{const r=localStorage.getItem(LS_KEY);if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
+function letraATexto(raw){return String(raw||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.replace(/([,;:])\s+/g,'$1| ')).slice(0,200)}
+function hidrata(){TEMAS.forEach(t=>{if(t.pegar){t.texto=letraATexto(S.letras&&S.letras[t.id])}})}
+hidrata();
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const hoy=()=>iso(new Date());
+function suma(f,n){const [y,m,d]=f.split('-').map(Number);return iso(new Date(y,m-1,d+n))}
+function bonito(f){const [y,m,d]=f.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'})}
+function mezcla(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let toastT;function aviso(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',3500)}
+const INTERVALOS=[1,3,7,21];
+function dominio(t){const p=S.cards[t.id]||{};const n=t.tarjetas.filter((_,k)=>p[k]===1).length;return t.tarjetas.length?Math.round(100*n/t.tarjetas.length):0}
+function toca(t){const r=S.repaso[t.id];return !!r&&r.next<=hoy()}
+/* ================= Juego: XP, niveles, logros, jefe ================= */
+const RANGOS=['Patrullero','Subintendente','Intendente','Intendente Jefe','Subcomisario','Comisario','Subteniente','Teniente','Capitán','Mayor','Teniente Coronel','Coronel','Brigadier General','Mayor General','General'];
+const cumXP=n=>30*n*(n-1);
+function nivelDe(xp){let n=1;while(n<RANGOS.length&&xp>=cumXP(n+1))n++;return n}
+
+/* ================= Insignias (dibujos de estudio) ================= */
+const JERARQUIA=RANGOS.slice().reverse();
+const INS={
+ 'General':{g:'gen',n:3},'Mayor General':{g:'gen',n:2},'Brigadier General':{g:'gen',n:1},
+ 'Coronel':{g:'sup',n:3},'Teniente Coronel':{g:'sup',n:2},'Mayor':{g:'sup',n:1},
+ 'Capitán':{g:'sub',n:3},'Teniente':{g:'sub',n:2},'Subteniente':{g:'sub',n:1},
+ 'Comisario':{g:'com',n:2},'Subcomisario':{g:'com',n:1},
+ 'Intendente Jefe':{g:'int',n:3},'Intendente':{g:'int',n:2},'Subintendente':{g:'int',n:1},
+ 'Patrullero':{g:'pat',n:0}
+};
+const INSG={
+ gen:{t:'Oficiales generales',d:'soles plateados, con borde dorado grueso'},
+ sup:{t:'Oficiales superiores',d:'soles dorados'},
+ sub:{t:'Oficiales subalternos',d:'estrellas doradas'},
+ com:{t:'Nivel ejecutivo',d:'estrellas plateadas sobre pala verde'},
+ int:{t:'Nivel ejecutivo',d:'barras doradas sobre pala verde'},
+ pat:{t:'Patrullero',d:'pala lisa, sin símbolos'}
+};
+const INS_GRUPOS=[
+ ['Oficiales generales',['General','Mayor General','Brigadier General']],
+ ['Oficiales superiores',['Coronel','Teniente Coronel','Mayor']],
+ ['Oficiales subalternos',['Capitán','Teniente','Subteniente']],
+ ['Nivel ejecutivo',['Comisario','Subcomisario','Intendente Jefe','Intendente','Subintendente']],
+ ['Por debajo',['Patrullero']]
+];
+function estrellaPts(cx,cy,R){const a=[];for(let i=0;i<10;i++){const r=i%2?R*0.42:R,g=-Math.PI/2+i*Math.PI/5;a.push((cx+r*Math.cos(g)).toFixed(1)+','+(cy+r*Math.sin(g)).toFixed(1))}return a.join(' ')}
+function solSvg(cx,cy,R,col){let o='';for(let i=0;i<12;i++){const g=i*Math.PI/6;o+='<line x1="'+(cx+R*0.62*Math.cos(g)).toFixed(1)+'" y1="'+(cy+R*0.62*Math.sin(g)).toFixed(1)+'" x2="'+(cx+R*Math.cos(g)).toFixed(1)+'" y2="'+(cy+R*Math.sin(g)).toFixed(1)+'" stroke="'+col+'" stroke-width="2.4" stroke-linecap="round"/>'}return o+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(R*0.48).toFixed(1)+'" fill="'+col+'"/>'}
+function insig(nombre,w,oculta){
+  const d=INS[nombre];if(!d)return '';
+  const verde=d.g==='com'||d.g==='int',oro='#f0c64a',plata='#e3e8ee';
+  const fondo=verde?'#14442f':(d.g==='pat'?'#3b4350':'#1c2742');
+  const borde=d.g==='gen'?oro:'#8a7a45',bw=d.g==='gen'?4:1.5;
+  let o='<svg class="insig" width="'+w+'" height="'+Math.round(w*0.54)+'" viewBox="0 0 120 65" role="img" aria-label="'+(oculta?'Insignia de rango':'Insignia de '+esc(nombre))+'"><rect x="3" y="3" width="114" height="59" rx="9" fill="'+fondo+'" stroke="'+borde+'" stroke-width="'+bw+'"/>';
+  const n=d.n;
+  if(d.g==='sub'||d.g==='com'){const c=d.g==='sub'?oro:plata;for(let i=0;i<n;i++){const cx=60+(i-(n-1)/2)*34;o+='<polygon points="'+estrellaPts(cx,33,15)+'" fill="'+c+'" stroke="#00000055" stroke-width="1"/>'}}
+  else if(d.g==='sup'||d.g==='gen'){const c=d.g==='sup'?oro:plata;for(let i=0;i<n;i++){o+=solSvg(60+(i-(n-1)/2)*34,33,14,c)}}
+  else if(d.g==='int'){const h=8,gp=7,tot=n*h+(n-1)*gp,y0=32.5-tot/2;for(let i=0;i<n;i++)o+='<rect x="22" y="'+(y0+i*(h+gp)).toFixed(1)+'" width="76" height="'+h+'" rx="2" fill="'+oro+'"/>'}
+  else o+='<line x1="40" y1="32.5" x2="80" y2="32.5" stroke="#8d97a6" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>';
+  return o+'</svg>';
+}
+function piezas(nombre){const d=INS[nombre];if(!d)return '';if(d.g==='pat')return 'Pala lisa, sin símbolos.';const u={gen:['sol plateado','soles plateados'],sup:['sol dorado','soles dorados'],sub:['estrella dorada','estrellas doradas'],com:['estrella plateada','estrellas plateadas'],int:['barra dorada','barras doradas']}[d.g];return d.n+' '+(d.n===1?u[0]:u[1])+'.'}
+function pistaIns(nombre){
+  const i=JERARQUIA.indexOf(nombre),g=INS[nombre];
+  let t=nombre+': '+piezas(nombre);
+  if(i>0)t+=' Está debajo de '+JERARQUIA[i-1]+'.';
+  if(i<JERARQUIA.length-1)t+=' Encima de '+JERARQUIA[i+1]+'.';
+  return t;
+}
+const AVISO_INS='Son dibujos de estudio hechos para practicar la lógica: cuántas piezas y de qué tipo. No son la imagen oficial. Compáralos con el Reglamento de uniformes e insignias (Resolución 3372 de 2009) o con el material de tu escuela.';
+function escudo(n,px){return '<svg width="'+px+'" height="'+Math.round(px*1.125)+'" viewBox="0 0 64 72" role="img" aria-label="Nivel '+n+'"><path d="M32 3 L58 12 V36 C58 52 46 63 32 69 C18 63 6 52 6 36 V12 Z" fill="var(--green)" stroke="var(--gold)" stroke-width="4" stroke-linejoin="round"/><text x="32" y="44" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="30" fill="var(--green-ink)">'+n+'</text></svg>'}
+function marcaDia(){S.dias[hoy()]=1}
+function racha(){let n=0,f=hoy();if(!S.dias[f])f=suma(f,-1);while(S.dias[f]){n++;f=suma(f,-1)}return n}
+const totBloques=()=>Object.values(S.blocks).reduce((a,b)=>a+b,0);
+const maestro=t=>dominio(t)===100&&(S.quiz[t.id]||0)===t.quiz.length;
+const LOGROS=[
+ {id:'b1',n:'Primer bloque',d:'Completa un bloque de estudio.',ok:()=>totBloques()>=1},
+ {id:'b10',n:'Constante',d:'Completa 10 bloques de estudio.',ok:()=>totBloques()>=10},
+ {id:'r3',n:'Racha de 3 días',d:'Estudia 3 días seguidos.',ok:()=>racha()>=3},
+ {id:'r7',n:'Racha de 7 días',d:'Estudia 7 días seguidos.',ok:()=>racha()>=7},
+ {id:'t1',n:'Tema dominado',d:'Domina las tarjetas y acierta todo el quiz de un tema.',ok:()=>TEMAS.some(maestro)},
+ {id:'ini',n:'Memoria de acero',d:'Di un texto completo con solo las iniciales.',ok:()=>Object.keys(S.once).some(k=>k.indexOf('hu:')===0&&k.slice(-4)===':ini')},
+ {id:'ord',n:'Sin errores',d:'Ordena una lista sin fallar.',ok:()=>Object.keys(S.once).some(k=>k.indexOf('or:')===0&&k.slice(-2)===':0')},
+ {id:'rep',n:'Memoria espaciada',d:'Completa 3 repasos.',ok:()=>(S.nrep||0)>=3},
+ {id:'dia',n:'Día completo',d:'Marca todas las tareas de un día de la semana.',ok:()=>SEMANA.dias.some(d=>d.estudio.length&&d.estudio.every(s=>S.hechos[d.f+s.h]))},
+ {id:'jefe',n:'Jefe vencido',d:'Gana una batalla del jefe.',ok:()=>(S.jefe||0)>=1},
+ {id:'ojo',n:'Ojo de águila',d:'Reconoce 10 de 10 insignias en el juego.',ok:()=>!!S.once['ins:perfecto']},
+ {id:'nv5',n:'Subcomisario',d:'Llega al nivel 5.',ok:()=>nivelDe(S.xp)>=5}
+];
+const XPF=0.4; /* menos XP: cada premio vale el 40% */
+function dar(xp,razon){
+  if(xp<=0)return;
+  xp=Math.max(1,Math.round(xp*XPF));
+  const antes=nivelDe(S.xp);S.xp+=xp;marcaDia();save();
+  const ahora=nivelDe(S.xp);pintaHud();
+  aviso('+'+xp+' XP · '+razon);
+  if(ahora>antes)setTimeout(()=>subeNivel(ahora),700);
+  setTimeout(revisaLogros,1000);
+}
+function una(clave,xp,razon){if(S.once[clave])return false;S.once[clave]=1;dar(xp,razon);return true}
+function revisaLogros(){
+  let i=0;
+  LOGROS.forEach(l=>{if(!S.logros[l.id]&&l.ok()){S.logros[l.id]=hoy();save();setTimeout(()=>aviso('Logro desbloqueado: '+l.n),1800*i++)}});
+}
+function subeNivel(n){
+  const m=$('#modal');
+  m.innerHTML='<div class="mcard" role="dialog" aria-modal="true" aria-label="Subiste de nivel"><div class="small">Subiste de nivel</div>'+escudo(n,120)+'<h2>'+esc(RANGOS[n-1])+'</h2><div style="margin:6px 0">'+insig(RANGOS[n-1],120)+'</div><p style="margin:0">Nivel '+n+' de '+RANGOS.length+'</p><button class="btn fill" id="mok">Seguir</button></div>';
+  m.style.display='grid';$('#mok').onclick=()=>{m.style.display='none'};$('#mok').focus();
+}
+function pintaHud(){
+  const n=nivelDe(S.xp),max=n>=RANGOS.length,base=cumXP(n),sig=cumXP(n+1);
+  $('#chipBloques').textContent='Nv '+n;
+  $('#xpFill').style.width=(max?100:100*(S.xp-base)/(sig-base))+'%';
+  $('#xpTxt').textContent=max?S.xp+' XP · nivel máximo':(S.xp-base)+' de '+(sig-base)+' XP para ser '+RANGOS[n];
+}
+function pintaBloques(){pintaHud()}
+function cardPj(){
+  const n=nivelDe(S.xp),max=n>=RANGOS.length,base=cumXP(n),sig=cumXP(n+1);
+  const pct=max?100:Math.round(100*(S.xp-base)/(sig-base));
+  const r=racha(),lg=Object.keys(S.logros).length;
+  return '<section class="card pj2"><div class="esc">'+escudo(n,52)+'</div><div style="min-width:0;flex:1"><div class="rk"><h2>'+esc(RANGOS[n-1])+'</h2>'+insig(RANGOS[n-1],64)+'</div><div class="small">Nivel '+n+' de '+RANGOS.length+' · '+S.xp+' XP · racha '+r+' '+(r===1?'día':'días')+'</div><div class="bar" style="margin:6px 0 2px"><span style="width:'+pct+'%"></span></div></div></section>';
+}
+function gridLogros(){
+  return '<div class="grid lg">'+LOGROS.map(l=>{const f=S.logros[l.id];return '<div class="logro'+(f?' on':'')+'"><b>'+esc(l.n)+'</b><div class="small">'+esc(l.d)+'</div><div class="small">'+(f?'Desbloqueado el '+esc(bonito(f)):'Bloqueado')+'</div></div>'}).join('')+'</div>';
+}
+function verJefe(){
+  pararVoz();
+  const pool=[];TEMAS.forEach(t=>t.quiz.forEach(q=>pool.push({t:t.titulo,q:q})));
+  const qs=mezcla(pool).slice(0,Math.min(10,pool.length));
+  let n=0,ok=0,vidas=3,resp=false;
+  app.innerHTML='<button class="btn sm back" id="volver">Volver</button><h2 style="font-size:32px">Batalla del jefe</h2><p class="lead">Responde '+qs.length+' preguntas de todos tus temas. Tienes 3 vidas: cada error te quita una. Si vences al jefe ganas un buen premio de XP.</p><div id="bj" style="margin-top:12px"></div>';
+  $('#volver').onclick=()=>{location.hash=''};
+  const bj=$('#bj');
+  function fin(gana){
+    if(gana){S.jefe=(S.jefe||0)+1;save();dar(60,'jefe vencido')}else if(ok>0)dar(ok*3,'batalla del jefe');
+    bj.innerHTML='<section class="card"><h3 style="font-size:28px">'+(gana?'Jefe vencido':'Derrotado esta vez')+'</h3><p>Acertaste '+ok+' de '+qs.length+'. '+(gana?'Excelente. Vuelve mañana para otro round.':'Repasa las tarjetas de lo que fallaste e inténtalo otra vez.')+'</p><div class="row"><button class="btn fill" id="otra">Otra batalla</button><button class="btn" id="home">Volver</button></div></section>';
+    $('#otra').onclick=verJefe;$('#home').onclick=()=>{location.hash=''};
+  }
+  function pinta(){
+    if(n>=qs.length){fin(true);return}
+    const it=qs[n],q=it.q,idx=mezcla(q.o.map((_,k)=>k));resp=false;
+    const hp=100*(qs.length-ok)/qs.length;
+    bj.innerHTML='<div class="row" style="margin-bottom:8px"><span class="tag">Vidas: '+vidas+'</span><span class="tag">Pregunta '+(n+1)+' de '+qs.length+'</span></div><div class="small">Salud del jefe</div><div class="bar" aria-hidden="true" style="margin:4px 0 12px"><span style="width:'+hp+'%;background:var(--bad)"></span></div><section class="card"><div class="small">'+esc(it.t)+'</div><h3 style="font-size:24px;margin:6px 0 4px;line-height:1.25">'+esc(q.q)+'</h3><div>'+idx.map(k=>'<button class="opt" data-k="'+k+'">'+esc(q.o[k])+'</button>').join('')+'</div><div id="fb"></div></section>';
+    bj.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(resp)return;resp=true;const k=+b.dataset.k;
+      bj.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.k===q.c)x.classList.add('ok')});
+      if(k===q.c)ok++;else{b.classList.add('bad');vidas--}
+      $('#fb').innerHTML='<div class="fb"><b>'+(k===q.c?'Golpe certero.':'Fallaste y pierdes una vida.')+'</b> '+esc(q.e)+'</div><button class="btn fill" id="sig" style="margin-top:10px">'+((vidas<=0||n+1>=qs.length)?'Ver resultado':'Siguiente')+'</button>';
+      $('#sig').onclick=()=>{n++;if(vidas<=0)fin(false);else pinta()};
+    });
+  }
+  pinta();
+}
+
+
+/* ================= Voz ================= */
+let hablando=false;
+function leer(texto,btn){
+  try{
+    if(!('speechSynthesis' in window)||!speechSynthesis.getVoices){aviso('La voz no funciona en esta ventana. Abre la página en tu navegador, o usa “Seleccionar para escuchar” de Android.');return}
+    if(hablando){speechSynthesis.cancel();hablando=false;if(btn)btn.textContent='Escuchar';return}
+    const u=new SpeechSynthesisUtterance(texto);u.lang='es-CO';u.rate=.95;
+    u.onend=u.onerror=()=>{hablando=false;if(btn)btn.textContent='Escuchar'};
+    hablando=true;if(btn)btn.textContent='Detener';speechSynthesis.speak(u);
+  }catch(e){aviso('No se pudo activar la voz en este navegador.')}
+}
+function pararVoz(){try{if(hablando){speechSynthesis.cancel();hablando=false}}catch(e){}}
+
+/* ================= Temporizador ================= */
+const T={modo:'estudio',dur:1500,rest:1500,run:false,fin:0,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function pintaT(){
+  $('#tTime').textContent=fmt(Math.max(0,Math.ceil(T.rest)));
+  $('#tModo').textContent=T.modo==='estudio'?'Estudio':'Pausa';
+  $('#tFill').style.width=(100*(1-T.rest/T.dur))+'%';
+  $('#tGo').textContent=T.run?'Pausar':(T.rest<T.dur?'Seguir':'Iniciar');
+  [['m10',600,'estudio'],['m25',1500,'estudio'],['m5',300,'pausa']].forEach(([id,d,m])=>$('#'+id).setAttribute('aria-pressed',String(T.dur===d&&T.modo===m)));
+}
+function ponT(dur,modo){clearInterval(T.id);T.run=false;T.dur=dur;T.rest=dur;T.modo=modo;pintaT()}
+function tick(){
+  T.rest=(T.fin-Date.now())/1000;
+  if(T.rest<=0){
+    clearInterval(T.id);T.run=false;T.rest=0;
+    try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+    if(T.modo==='estudio'){
+      S.blocks[hoy()]=(S.blocks[hoy()]||0)+1;save();pintaBloques();
+      dar(T.dur>=1500?50:20,'bloque terminado. Pausa de 5 minutos');ponT(300,'pausa');
+    }else{aviso('Pausa terminada. ¿Otro bloque?');ponT(1500,'estudio')}
+    return;
+  }
+  pintaT();
+}
+$('#tGo').onclick=()=>{
+  if(T.run){clearInterval(T.id);T.run=false;pintaT();return}
+  T.fin=Date.now()+T.rest*1000;T.run=true;T.id=setInterval(tick,250);pintaT();
+};
+$('#tReset').onclick=()=>ponT(T.dur,T.modo);
+$('#m10').onclick=()=>ponT(600,'estudio');
+$('#m25').onclick=()=>ponT(1500,'estudio');
+$('#m5').onclick=()=>ponT(300,'pausa');
+
+/* ================= Vistas ================= */
+const app=$('#app');
+let tabActual='plan';
+
+function verInicio(){
+  pararVoz();
+  const due=TEMAS.filter(toca);
+  const ultM=TEMAS[TEMAS.length-1].materia;
+  const sigT=due[0]||TEMAS.find(t=>t.materia===ultM&&!S.repaso[t.id])||TEMAS.find(t=>!S.repaso[t.id])||TEMAS[0];
+  const ult=SEMANA.dias[SEMANA.dias.length-1].f;
+  const tituloSem=hoy()<=ult?'Esta semana':'Semana anterior';
+  const lg=Object.keys(S.logros).length;
+  app.innerHTML=`
+  ${cardPj()}
+  <section class="card sig" style="margin-top:12px">
+    <div class="small">${due.length?`Hoy toca repasar ${due.length} ${due.length===1?'tema':'temas'}`:'Tu siguiente paso'}</div>
+    <h3 style="font-size:24px;margin:2px 0 8px">${esc(sigT.titulo)}</h3>
+    <button class="btn fill" id="sigBtn">${due.length?'Repasar':(S.repaso[sigT.id]?'Abrir':'Empezar')}</button>
+  </section>
+  <section class="sec"><h2>Mis temas</h2><div id="lista"></div></section>
+  <details class="fold"><summary>Batalla del jefe</summary><div class="in"><p class="lead" style="margin-top:0">Diez preguntas de todos tus temas y tres vidas. Si ganas, recibes XP extra.</p><button class="btn fill" id="jefeBtn" style="margin-top:10px">Pelear</button></div></details>
+  <details class="fold"><summary>${tituloSem}</summary><div class="in"><p class="small" style="margin-top:0">${esc(SEMANA.titulo)}. Toca una tarea para abrir el tema.</p><div class="grid" id="semana"></div></div></details>
+  <details class="fold"><summary>Logros · ${lg} de ${LOGROS.length}</summary><div class="in">${gridLogros()}</div></details>
+  <details class="fold"><summary>Pendientes</summary><div class="in">
+    <p class="small" style="margin-top:0">Si en pleno bloque se te cruza una idea, anótala aquí y sigue. La revisas en la pausa.</p>
+    <div class="row"><input class="meta" id="nota" type="text" maxlength="120" placeholder="Escribe la idea y toca Agregar" aria-label="Nueva nota"><button class="btn fill" id="addNota" style="flex:0 0 auto">Agregar</button></div>
+    <div id="notas"></div></div></details>
+  <p class="small" style="margin-top:22px">¿Te falta un tema? Díselo a Claude en el chat y lo agrega con su estrategia, tarjetas y práctica.</p>`;
+  const lista=$('#lista');
+  const mats=[...new Set(TEMAS.map(t=>t.materia))];
+  mats.forEach(m=>{
+    const ts=TEMAS.filter(t=>t.materia===m);
+    const hechos=ts.filter(t=>S.repaso[t.id]).length;
+    const det=document.createElement('details');det.className='mat';
+    det.open=ts.indexOf(sigT)>=0||ts.some(toca);
+    det.innerHTML=`<summary><span>${esc(m)}</span><span class="small">${hechos} de ${ts.length}</span></summary>`;
+    let ultU='';
+    ts.forEach((t,i)=>{
+      if(t.u&&t.u!==ultU){ultU=t.u;const h=document.createElement('div');h.className='small';h.style.cssText='margin:10px 2px 0;font-weight:700';h.textContent=t.u;det.appendChild(h)}
+      const r=S.repaso[t.id],d=dominio(t);
+      const b=document.createElement('button');
+      b.className='fila'+(toca(t)?' due':'');b.style.setProperty('--p',d+'%');
+      const estado=toca(t)?'Toca repasar hoy':(r?'Próximo repaso: '+bonito(r.next):'Sin empezar');
+      b.innerHTML=`<span class="ft"><b>${esc(t.titulo)}</b><span class="small">${esc(estado)}${maestro(t)?' · Dominado':''}</span><span class="small" style="font-weight:700">${etiquetaTipo(t)}</span></span><span class="pc">${d}%</span>`;
+      b.onclick=()=>{tabActual='plan';location.hash='t-'+t.id};
+      det.appendChild(b);
+    });
+    lista.appendChild(det);
+  });
+  pintaNotas();
+  pintaSemana();
+  $('#sigBtn').onclick=()=>{tabActual='plan';location.hash='t-'+sigT.id};
+  const jb=$('#jefeBtn');if(jb)jb.onclick=()=>{location.hash='jefe'};
+  $('#addNota').onclick=agregaNota;
+  $('#nota').addEventListener('keydown',e=>{if(e.key==='Enter')agregaNota()});
+}
+/* ================= Horario de la semana ================= */
+const SEMANA={titulo:'Semana 50, del 7 al 13 de diciembre de 2026 · Compañía Gilibert, curso 011',dias:[
+ {n:'Lunes 7',f:'2026-12-07',clases:['07:45 a 12:00 · Conceptualización del Servicio de Policía (SI Anibal Ramos)','13:30 a 16:30 · Identidad y Cultura Institucional (IJ Alarcon Chacón)'],estudio:[
+   {h:'07:00 a 07:45',t:'oracion-patria',tab:'texto',x:'Aprende la Oración Patria frase por frase'},
+   {h:'16:30 a 17:15',t:'oracion-patria',tab:'texto',x:'Practica en Huecos al 25 % y al 50 %'},
+   {h:'17:45 a 18:30',t:'mision-valores',tab:'tarjetas',x:'Tarjetas de valores y principios'}]},
+ {n:'Martes 8',f:'2026-12-08',clases:[],nota:'El horario no trae actividades este día. Si quieres, un bloque corto de repaso.',estudio:[
+   {h:'Opcional, 25 min',t:'oracion-patria',tab:'texto',x:'Repaso del día 1: dila de memoria en Huecos'}]},
+ {n:'Miércoles 9',f:'2026-12-09',clases:['07:45 a 12:00 · Conceptualización del Servicio de Policía (SI Anibal Ramos)','13:30 a 16:30 · Identidad y Cultura Institucional (IJ Alarcon Chacón)'],estudio:[
+   {h:'07:00 a 07:45',t:'oracion-policia',tab:'texto',x:'Aprende la Oración del Policía'},
+   {h:'16:30 a 17:15',t:'codigo-etica',tab:'texto',x:'Párrafos 1 y 2, frase por frase'},
+   {h:'17:45 a 18:30',t:'oracion-patria',tab:'texto',x:'Repaso del día 3: Huecos al 50 %'}]},
+ {n:'Jueves 10',f:'2026-12-10',clases:['07:45 a 10:45 · Identidad y Cultura Institucional (IJ Alarcon Chacón)','13:30 a 17:15 · Conceptualización del Servicio de Policía (SI Anibal Ramos)'],estudio:[
+   {h:'07:00 a 07:45',t:'codigo-etica',tab:'texto',x:'Párrafos 3 y 4, frase por frase'},
+   {h:'11:15 a 12:00',t:'rangos',tab:'orden',x:'Ordena los rangos y repasa'},
+   {h:'17:45 a 18:30',t:'autoridades',tab:'tarjetas',x:'Tarjetas de cargos y nombres'}]},
+ {n:'Viernes 11',f:'2026-12-11',clases:['07:45 a 12:00 · Conceptualización del Servicio de Policía (SI Anibal Ramos)','13:30 a 16:30 · Identidad y Cultura Institucional (IJ Alarcon Chacón)'],estudio:[
+   {h:'07:00 a 07:45',t:'saludo-dios-patria',tab:'texto',x:'Aprende los cuatro saludos'},
+   {h:'16:30 a 17:15',t:'mision-valores',tab:'texto',x:'Huecos de valores y principios'},
+   {h:'17:45 a 18:30',t:'codigo-etica',tab:'quiz',x:'Práctica del Código de Ética'}]},
+ {n:'Sábado 12',f:'2026-12-12',clases:['Todo el día · Estudio independiente de Conceptualización del Servicio de Policía'],estudio:[
+   {h:'Mañana',t:'naturaleza-policia',tab:'texto',x:'Plan y texto del artículo 218'},
+   {h:'Media mañana',t:'naturaleza-policia',tab:'tarjetas',x:'Tarjetas y práctica'},
+   {h:'Tarde',t:'poder-funcion-actividad',tab:'plan',x:'Plan y tarjetas'},
+   {h:'Media tarde',t:'poder-funcion-actividad',tab:'orden',x:'Ordenar y práctica'},
+   {h:'Cierre',t:'codigo-etica',tab:'texto',x:'Repaso con Huecos al 75 %'}]},
+ {n:'Domingo 13',f:'2026-12-13',clases:[],nota:'Actividades de bienestar. Descansa; si quieres, un repaso de 10 minutos.',estudio:[
+   {h:'Opcional, 10 min',t:'rangos',tab:'tarjetas',x:'Repaso corto de rangos'}]}
+]};
+function pintaSemana(){
+  const c=$('#semana');if(!c)return;
+  const hf=hoy();let abre=SEMANA.dias.findIndex(d=>d.f===hf);if(abre<0)abre=0;
+  SEMANA.dias.forEach((d,i)=>{
+    const det=document.createElement('details');det.className='dia card';if(i===abre)det.open=true;
+    det.innerHTML=`<summary><b>${esc(d.n)}</b>${d.f===hf?' <span class="tag gold">Hoy</span>':''} <span class="tag cnt"></span></summary>
+      ${d.clases.length?`<div class="cl"><div class="small">Clases</div>${d.clases.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
+      ${d.nota?`<p class="small">${esc(d.nota)}</p>`:''}
+      <div class="small" style="margin-top:10px">Estudio independiente</div>`;
+    const cuenta=()=>{const n=d.estudio.filter(x=>S.hechos[d.f+x.h]).length;const e=det.querySelector('.cnt');if(e)e.textContent=n+' de '+d.estudio.length};
+    cuenta();
+    d.estudio.forEach(s=>{
+      const tm=TEMAS.find(x=>x.id===s.t);if(!tm)return;
+      const w=document.createElement('div');w.className='slotw';
+      const b=document.createElement('button');b.className='slot';
+      b.innerHTML=`<span class="hh">${esc(s.h)}</span><span><b>${esc(tm.titulo)}</b><br>${esc(s.x)}</span>`;
+      b.onclick=()=>{tabActual=s.tab;location.hash='t-'+tm.id};
+      const key=d.f+s.h,hb=document.createElement('button');hb.className='hecho';
+      hb.setAttribute('aria-pressed',String(!!S.hechos[key]));hb.textContent=S.hechos[key]?'Hecho':'Marcar';
+      hb.onclick=()=>{
+        if(S.hechos[key]){delete S.hechos[key];save();hb.setAttribute('aria-pressed','false');hb.textContent='Marcar';cuenta();return}
+        S.hechos[key]=1;save();hb.setAttribute('aria-pressed','true');hb.textContent='Hecho';cuenta();
+        una('slot:'+key,20,'tarea cumplida');
+        if(d.estudio.every(x=>S.hechos[d.f+x.h]))una('dia:'+d.f,30,'día completo');
+      };
+      w.appendChild(b);w.appendChild(hb);det.appendChild(w);
+    });
+    c.appendChild(det);
+  });
+}
+function agregaNota(){const i=$('#nota'),v=i.value.trim();if(!v)return;S.notes.unshift({t:v});save();i.value='';pintaNotas()}
+function pintaNotas(){
+  const c=$('#notas');if(!c)return;c.innerHTML='';
+  if(!S.notes.length){c.innerHTML='<p class="small">Todavía no hay notas.</p>';return}
+  S.notes.forEach((n,i)=>{
+    const d=document.createElement('div');d.className='note';
+    d.innerHTML=`<span>${esc(n.t)}</span><button class="btn sm" aria-label="Quitar nota">Listo</button>`;
+    d.querySelector('button').onclick=()=>{S.notes.splice(i,1);save();pintaNotas()};
+    c.appendChild(d);
+  });
+}
+
+function verTema(t){
+  pararVoz();
+  const r=S.repaso[t.id];
+  app.innerHTML=`
+  <button class="btn sm back" id="volver">Volver a mis temas</button>
+  <h2 style="font-size:32px">${esc(t.titulo)}</h2>
+  <p class="lead">${esc(t.materia)}</p>
+  <section class="card" style="margin-top:14px" id="repasoBox"></section>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel"></div>`;
+  $('#volver').onclick=()=>{location.hash=''};
+  pintaRepaso(t);
+  const tabs=[['plan','Plan']];
+  if(t.entender)tabs.push(['entender','Entender']);
+  if(t.tipo!=='entender'&&t.texto&&t.texto.length)tabs.push(['texto','Texto']);
+  tabs.push(['tarjetas','Tarjetas'],['quiz','Práctica']);
+  if(t.ordenes&&t.ordenes.length)tabs.push(['orden','Ordenar']);
+  if(t.insignias)tabs.push(['insig','Insignias']);
+  const tb=$('#tabs');
+  if(!tabs.some(x=>x[0]===tabActual))tabActual='plan';
+  tabs.forEach(([k,n])=>{
+    const b=document.createElement('button');b.className='btn';b.textContent=n;b.setAttribute('role','tab');
+    b.setAttribute('aria-pressed',String(tabActual===k));
+    b.onclick=()=>{tabActual=k;pararVoz();[...tb.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pintaTab(t)};
+    tb.appendChild(b);
+  });
+  if(!tabs.some(x=>x[0]===tabActual))tabActual='plan';
+  pintaTab(t);
+}
+function pintaRepaso(t){
+  const box=$('#repasoBox'),r=S.repaso[t.id];
+  let html='<h3 style="font-size:22px">Repaso espaciado</h3>';
+  if(!r){
+    html+='<p class="lead">Cuando termines de estudiar este tema hoy, márcalo. Te aviso cuándo repasarlo: a 1, 3, 7 y 21 días.</p><button class="btn fill" id="rb">Estudié este tema hoy</button>';
+  }else if(r.next<=hoy()){
+    html+=`<p class="lead">Hoy toca repasar. Llevas ${r.stage} ${r.stage===1?'repaso':'repasos'}.</p><button class="btn fill" id="rb">Hice mi repaso de hoy</button>`;
+  }else{
+    html+=`<p class="lead">Llevas ${r.stage} ${r.stage===1?'repaso':'repasos'}. Tu próximo repaso es el ${esc(bonito(r.next))}.</p>`;
+  }
+  box.innerHTML=html;
+  const rb=$('#rb');
+  if(rb)rb.onclick=()=>{
+    const esPrimero=!S.repaso[t.id];if(esPrimero)S.repaso[t.id]={stage:0,next:suma(hoy(),INTERVALOS[0])};
+    else{const s=S.repaso[t.id].stage+1;S.repaso[t.id]={stage:s,next:suma(hoy(),INTERVALOS[Math.min(s,INTERVALOS.length-1)])}}
+    save();pintaRepaso(t);if(esPrimero)una('st:'+t.id,15,'tema estudiado');else{S.nrep=(S.nrep||0)+1;dar(30,'repaso hecho')}
+  };
+}
+function pintaTab(t){
+  const p=$('#panel');
+  if(tabActual==='plan')return panelPlan(t,p);
+  if(tabActual==='entender')return panelEntender(t,p);
+  if(tabActual==='texto')return panelTexto(t,p);
+  if(tabActual==='tarjetas')return panelTarjetas(t,p);
+  if(tabActual==='quiz')return panelQuiz(t,p);
+  if(tabActual==='orden')return panelOrden(t,p);
+  if(tabActual==='insig')return panelInsig(t,p);
+}
+
+function panelPlan(t,p){
+  p.innerHTML=(t.pegar?`<section class="card" style="margin-bottom:12px"><h3 style="font-size:20px">${(t.texto&&t.texto.length)?'Tu letra guardada':'Pega aquí la letra'}</h3><p class="small">Cópiala de tu material de la escuela, una línea por verso. Se guarda solo en este celular.</p><textarea id="letra" rows="7" style="width:100%;font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit" placeholder="Pega la letra…"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="gletra">Guardar letra</button></div><p class="small" id="mletra"></p></section>`:'')+`<section class="card">
+    <h3 style="font-size:22px">Resumen</h3>
+    <p>${esc(t.resumen)}</p>
+    <button class="btn" id="oir">Escuchar</button>
+  </section>
+  <section class="sec" style="margin-top:16px"><h2 style="font-size:24px">Tu estrategia paso a paso</h2>
+    <ol class="steps">${t.estrategia.map(s=>`<li><div><b>${esc(s.t)}</b>${esc(s.d)}</div></li>`).join('')}</ol>
+  </section>
+  <p class="small">Cada paso cabe en un bloque corto. Pon el temporizador de arriba y empieza por el primero.</p>
+  ${t.entender?'<p class="card" style="margin-top:12px">'+(t.tipo==='entender'?'Este tema <b>no es para memorizar de memoria</b>: es para entenderlo. Empieza por la pestaña <b>Entender</b> y al final explícalo con tus palabras.':'Este tema tiene dos partes. Entiéndelo primero en la pestaña <b>Entender</b>; después memoriza solo el texto clave en la pestaña <b>Texto</b>.')+'</p>':''}
+  ${t.texto&&t.tipo!=='entender'?'<p class="card" style="margin-top:12px">Para memorizar el texto usa la pestaña <b>Texto</b>: lo lees completo, lo aprendes frase por frase y lo practicas con huecos hasta decirlo solo con las iniciales.</p>':''}`;
+  if(t.pegar){const ta=$('#letra');ta.value=(S.letras&&S.letras[t.id])||'';
+    $('#gletra').onclick=()=>{S.letras=S.letras||{};S.letras[t.id]=ta.value;hidrata();save();
+      if(t.texto.length){tabActual='texto';verTema(t)}else{$('#mletra').textContent='Pega la letra para guardarla.'}}}
+  $('#oir').onclick=e=>leer(t.resumen+'. '+t.estrategia.map((s,i)=>'Paso '+(i+1)+'. '+s.t+'. '+s.d).join(' '),e.target);
+}
+
+
+function etiquetaTipo(t){return t.tipo==='entender'?'Entender':(t.tipo==='mixto'?'Entender y memorizar':'Memorizar')}
+/* ---------- Pestaña Entender: explicar, no repetir ---------- */
+function panelEntender(t,p){
+  const e=t.entender;S.expl=S.expl||{};S.claves=S.claves||{};
+  const marc=S.claves[t.id]=S.claves[t.id]||[];
+  const bloque=(tt,x)=>`<section class="card" style="margin-top:12px"><h3 style="font-size:20px">${tt}</h3><p>${esc(x)}</p></section>`;
+  p.innerHTML=`<section class="card"><h3 style="font-size:22px">La idea en una frase</h3><p style="font-size:19px"><b>${esc(e.idea)}</b></p><button class="btn" id="oirE">Escuchar</button></section>
+  ${bloque('En palabras simples',e.simple)}${bloque('Ejemplo real',e.ejemplo)}${bloque('Ojo con',e.ojo)}
+  <section class="card" style="margin-top:12px"><h3 style="font-size:20px">Explícalo tú</h3>
+    <p class="small">Cierra los ojos un momento y escribe como si se lo explicaras a un compañero. Sin copiar.</p>
+    <textarea id="expl" rows="4" style="width:100%;font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:inherit" placeholder="Con mis palabras…"></textarea></section>
+  <section class="card" style="margin-top:12px"><h3 style="font-size:20px">¿Tu explicación cubrió estas ideas?</h3>
+    <div id="clv">${e.claves.map((c,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-i="${i}" ${marc[i]?'checked':''} style="width:22px;height:22px"> <span>${esc(c)}</span></label>`).join('')}</div>
+    <p class="small" id="clm"></p></section>`;
+  const ta=$('#expl');ta.value=S.expl[t.id]||'';
+  ta.oninput=()=>{S.expl[t.id]=ta.value;save()};
+  const est=()=>{const n=e.claves.filter((_,i)=>marc[i]).length;$('#clm').textContent=n+' de '+e.claves.length+' ideas'+(n===e.claves.length?' · ¡Lo explicas tú solo!':'')};
+  p.querySelectorAll('#clv input').forEach(c=>c.onchange=()=>{marc[+c.dataset.i]=c.checked;save();est();
+    if(e.claves.every((_,i)=>marc[i])&&(S.expl[t.id]||'').trim().length>=20)una('ex:'+t.id,20,'explicado con tus palabras');
+    else if(e.claves.every((_,i)=>marc[i]))$('#clm').textContent+=' (escribe tu explicación arriba para ganar XP)'});
+  est();
+  $('#oirE').onclick=ev=>leer(e.idea+'. '+e.simple+'. Ejemplo. '+e.ejemplo+'. Ojo. '+e.ojo,ev.target);
+}
+
+/* ---------- Pestaña Texto: leer, frase por frase, huecos ---------- */
+function frasesDe(t){return t.texto.map(p=>p.split('|').map(s=>s.trim()).filter(Boolean))}
+function palabras(f){return f.split(/\s+/).filter(Boolean).map(w=>{const m=w.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u);return{a:m[1],w:m[2],z:m[3]}})}
+function semilla(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function azar(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+
+function panelTexto(t,p){
+  const P=frasesDe(t),F=[].concat(...P);
+  S.texto=S.texto||{};
+  let sub='leer',uno=true,tam=20;
+  function pinta(){
+    pararVoz();
+    p.innerHTML=`<div class="row" style="margin-bottom:12px">
+      <button class="btn sm" data-s="leer" aria-pressed="${sub==='leer'}">1. Leer</button>
+      <button class="btn sm" data-s="pasos" aria-pressed="${sub==='pasos'}">2. Frase por frase</button>
+      <button class="btn sm" data-s="huecos" aria-pressed="${sub==='huecos'}">3. Huecos</button></div><div id="sub"></div>`;
+    p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sub=b.dataset.s;pinta()});
+    const el=$('#sub');
+    if(sub==='leer')subLeer(el);else if(sub==='pasos')subPasos(el);else subHuecos(el);
+  }
+  function subLeer(el){
+    el.innerHTML=`<div class="row" style="margin-bottom:10px">
+      <button class="btn sm" id="uno" aria-pressed="${uno}">Una frase por línea</button>
+      <button class="btn sm" id="mas">Letra más grande</button>
+      <button class="btn sm" id="men">Letra más pequeña</button>
+      <button class="btn sm" id="oirt">Escuchar</button></div>
+      <section class="card txt" style="font-size:${tam}px">${P.map((par,i)=>`<p>${t.ganchos&&t.ganchos[i]?`<span class="gancho">${i+1}. ${esc(t.ganchos[i])}</span>`:''}${par.map(f=>`<span class="fr${uno?' blk':''}">${esc(f)} </span>`).join('')}</p>`).join('')}</section>
+      ${t.notaTexto?`<p class="small">${esc(t.notaTexto)}</p>`:''}
+      <p class="small">Léelo una vez completo y en voz alta. Luego pasa a “Frase por frase”.</p>`;
+    $('#uno').onclick=()=>{uno=!uno;subLeer(el)};
+    $('#mas').onclick=()=>{tam=Math.min(32,tam+3);subLeer(el)};
+    $('#men').onclick=()=>{tam=Math.max(16,tam-3);subLeer(el)};
+    $('#oirt').onclick=e=>leer(P.map(par=>par.join(' ')).join(' '),e.target);
+  }
+  function subPasos(el){
+    let k=(S.texto[t.id]&&S.texto[t.id].k)||0,fase='aprende',ver=false;
+    if(k>=F.length)k=0;
+    function g(){S.texto[t.id]={k:k};save()}
+    function dib(){
+      if(k>=F.length){
+        el.innerHTML=`<section class="card"><h3 style="font-size:24px">Terminaste el texto</h3><p>Ahora practica en “Huecos”, de menos a más, hasta decirlo solo con las iniciales.</p><button class="btn fill" id="ini">Empezar de nuevo</button></section>`;
+        una('fp:'+t.id,40,'texto aprendido');$('#ini').onclick=()=>{k=0;fase='aprende';ver=false;g();dib()};return;
+      }
+      const cab=`<div class="small">Frase ${k+1} de ${F.length}</div><div class="bar" aria-hidden="true" style="margin:6px 0 12px"><span style="width:${100*k/F.length}%"></span></div>`;
+      let cu='';
+      if(fase==='aprende')cu=`<div class="q big">${esc(F[k])}</div><p class="small" style="margin:0">Léela en voz alta tres veces.</p><button class="btn fill" id="a1">Ya la repetí</button>`;
+      else if(fase==='dila')cu=ver?`<div class="a big">${esc(F[k])}</div><div class="row"><button class="btn" id="mal">Aún no</button><button class="btn fill" id="bien">La dije bien</button></div>`
+                                  :`<div class="q">Tápala y dila de memoria.</div><button class="btn fill" id="ver">Ver para comprobar</button>`;
+      else cu=ver?`<div class="a big">${F.slice(0,k+1).map(esc).join(' ')}</div><div class="row"><button class="btn" id="mal">Aún no</button><button class="btn fill" id="bien">La dije bien</button></div>`
+                 :`<div class="q">Ahora di juntas las frases 1 a ${k+1}, sin mirar.</div><button class="btn fill" id="ver">Ver para comprobar</button>`;
+      el.innerHTML=`<section class="card flash">${cab}${cu}</section>
+        <p class="small">Cada frase tiene tres pasos: aprenderla, decirla tú y unirla con las anteriores.</p>
+        <button class="btn sm" id="otra">Empezar desde la primera</button>`;
+      const b=id=>$('#'+id);
+      if(b('a1'))b('a1').onclick=()=>{fase='dila';ver=false;dib()};
+      if(b('ver'))b('ver').onclick=()=>{ver=true;dib()};
+      if(b('mal'))b('mal').onclick=()=>{if(fase==='dila')fase='aprende';ver=false;dib()};
+      if(b('bien'))b('bien').onclick=()=>{
+        ver=false;
+        if(fase==='dila'&&k>0){fase='junta'}
+        else{k++;fase='aprende';g()}
+        dib();
+      };
+      b('otra').onclick=()=>{k=0;fase='aprende';ver=false;g();dib()};
+    }
+    dib();
+  }
+  function subHuecos(el){
+    let niv=.25;const rev=new Set();
+    const rnd=azar(semilla(t.id));
+    const Q=P.map(par=>par.map(f=>palabras(f).map(o=>{o.r=rnd()+(o.w.length<=3?.35:0);return o})));
+    const NIV=[[.25,'25 %'],[.5,'50 %'],[.75,'75 %'],['ini','Iniciales']];
+    function dib(){
+      let gi=0,hid=0;
+      const cuerpo=Q.map(par=>'<p>'+par.map(fr=>fr.map(o=>{
+        const key=gi++;const oc=o.w&&(niv==='ini'||o.r<niv);
+        if(!oc)return esc(o.a+o.w+o.z);
+        hid++;
+        if(rev.has(key))return esc(o.a)+'<span class="rev">'+esc(o.w)+'</span>'+esc(o.z);
+        return esc(o.a)+'<button class="hole" data-k="'+key+'" style="min-width:'+Math.max(2,o.w.length)+'ch">'+(niv==='ini'?esc(o.w[0]):'&nbsp;')+'</button>'+esc(o.z);
+      }).join(' ')).join(' ')+'</p>').join('');
+      el.innerHTML=`<div class="row" style="margin-bottom:10px">${NIV.map(([v,n])=>`<button class="btn sm" data-n="${v}" aria-pressed="${niv===v}">${n}</button>`).join('')}</div>
+      <p class="small" style="margin:0 0 8px">Di el texto en voz alta. Toca un hueco solo si no recuerdas la palabra. Revelaste ${rev.size} de ${hid} palabras ocultas.</p>
+      <section class="card txt" style="font-size:20px">${cuerpo}</section>
+      <div class="row" style="margin-top:10px"><button class="btn sm" id="oc">Ocultar de nuevo</button><button class="btn sm" id="mt">Mostrar todo</button><button class="btn sm fill" id="okh">Lo dije completo</button></div>
+      <p class="small">Sube de nivel cuando puedas decir todo sin tocar ningún hueco.</p>`;
+      el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const v=b.dataset.n;niv=v==='ini'?'ini':parseFloat(v);rev.clear();dib()});
+      el.querySelectorAll('.hole').forEach(b=>b.onclick=()=>{rev.add(+b.dataset.k);dib()});
+      $('#oc').onclick=()=>{rev.clear();dib()};
+      $('#okh').onclick=()=>{if(rev.size>0){aviso('Para ganar XP, dilo completo sin tocar ningún hueco.');return}una('hu:'+t.id+':'+niv,niv==='ini'?60:30,'nivel de huecos superado')||aviso('Ya ganaste el XP de este nivel.')};
+      $('#mt').onclick=()=>{let g=0;Q.forEach(par=>par.forEach(fr=>fr.forEach(o=>{if(o.w&&(niv==='ini'||o.r<niv))rev.add(g);g++})));dib()};
+    }
+    dib();
+  }
+  pinta();
+}
+
+function panelTarjetas(t,p){
+  const prog=S.cards[t.id]||(S.cards[t.id]={});
+  let modo='pend',cola=[],i=0,visto=false,fin=false;
+  function arma(){cola=t.tarjetas.map((_,k)=>k).filter(k=>modo==='todas'||prog[k]!==1);i=0;visto=false;fin=false}
+  function pinta(){
+    pararVoz();
+    const d=dominio(t);
+    let html=`<div class="row" style="margin-bottom:10px"><button class="btn sm" id="mp" aria-pressed="${modo==='pend'}">Solo pendientes</button><button class="btn sm" id="mt" aria-pressed="${modo==='todas'}">Todas</button></div>
+    <div class="bar" aria-hidden="true" style="margin-bottom:10px"><span style="width:${d}%"></span></div>
+    <p class="small" style="margin:0 0 10px">Dominio: ${d}% (${t.tarjetas.filter((_,k)=>prog[k]===1).length} de ${t.tarjetas.length} tarjetas)</p>`;
+    if(!cola.length){
+      html+=`<section class="card"><h3 style="font-size:24px">Dominas todas las tarjetas</h3><p>Repásalas otra vez a los pocos días para que no se olviden.</p><button class="btn fill" id="otra">Repasar todas</button></section>`;
+    }else if(fin){
+      html+=`<section class="card"><h3 style="font-size:24px">Vuelta terminada</h3><p>Te quedan ${t.tarjetas.filter((_,k)=>prog[k]!==1).length} por dominar.</p><button class="btn fill" id="otra">Otra vuelta</button></section>`;
+    }else{
+      const c=t.tarjetas[cola[i]];
+      html+=`<section class="card flash"><div class="small">Tarjeta ${i+1} de ${cola.length}</div>
+      <div class="q">${esc(c.q)}</div>
+      ${visto?`<div class="a">${esc(c.a)}</div><div class="row"><button class="btn" id="no">Repasar de nuevo</button><button class="btn fill" id="si">La sabía</button></div>`
+             :`<div class="row"><button class="btn fill" id="ver">Ver respuesta</button><button class="btn" id="oirc">Escuchar</button></div>`}
+      </section>`;
+    }
+    p.innerHTML=html;
+    $('#mp').onclick=()=>{modo='pend';arma();pinta()};
+    $('#mt').onclick=()=>{modo='todas';arma();pinta()};
+    const o=$('#otra');if(o)o.onclick=()=>{if(!cola.length)modo='todas';arma();pinta()};
+    const ver=$('#ver');if(ver)ver.onclick=()=>{visto=true;pinta()};
+    const oc=$('#oirc');if(oc)oc.onclick=e=>{const c=t.tarjetas[cola[i]];leer(c.q+'. '+c.a,e.target)};
+    const si=$('#si');if(si)si.onclick=()=>marca(1);
+    const no=$('#no');if(no)no.onclick=()=>marca(0);
+  }
+  function marca(v){const k0=cola[i],antes=prog[k0];prog[k0]=v;save();if(v===1&&antes!==1)dar(5,'tarjeta dominada');i++;visto=false;if(i>=cola.length)fin=true;pinta()}
+  arma();pinta();
+}
+
+function panelQuiz(t,p){
+  let qs=mezcla(t.quiz),n=0,ok=0,resp=false;
+  function pinta(){
+    if(n>=qs.length){
+      const antes=S.quiz[t.id]||0;const mejor=Math.max(antes,ok);S.quiz[t.id]=mejor;save();if(ok>antes)dar((ok-antes)*10,'práctica');if(ok===qs.length)una('qp:'+t.id,25,'práctica perfecta');
+      p.innerHTML=`<section class="card"><h3 style="font-size:26px">Acertaste ${ok} de ${qs.length}</h3>
+      <p>Tu mejor resultado: ${mejor} de ${qs.length}.</p>
+      <p>${ok===qs.length?'Perfecto. Repítelo mañana para fijarlo.':'Repasa las tarjetas de lo que fallaste y vuelve a intentarlo.'}</p>
+      <button class="btn fill" id="rep">Intentar de nuevo</button></section>`;
+      $('#rep').onclick=()=>{qs=mezcla(t.quiz);n=0;ok=0;resp=false;pinta()};
+      return;
+    }
+    const q=qs[n];const idx=mezcla(q.o.map((_,k)=>k));resp=false;
+    p.innerHTML=`<section class="card"><div class="small">Pregunta ${n+1} de ${qs.length}</div>
+      <h3 style="font-size:24px;margin:6px 0 4px;line-height:1.25">${esc(q.q)}</h3>
+      <div id="ops">${idx.map(k=>`<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join('')}</div>
+      <div id="fb"></div></section>`;
+    p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(resp)return;resp=true;const k=+b.dataset.k;
+      p.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.k===q.c)x.classList.add('ok')});
+      if(k===q.c)ok++;else b.classList.add('bad');
+      $('#fb').innerHTML=`<div class="fb"><b>${k===q.c?'Correcto.':'No es esa.'}</b> ${esc(q.e)}</div><button class="btn fill" id="sig" style="margin-top:10px">${n+1<qs.length?'Siguiente':'Ver resultado'}</button>`;
+      $('#sig').onclick=()=>{n++;pinta()};
+    });
+  }
+  pinta();
+}
+
+function panelOrden(t,p){
+  p.innerHTML='';
+  t.ordenes.forEach((o,oi)=>{
+    const sec=document.createElement('section');sec.className='card';sec.style.marginBottom='14px';
+    let sig=0,fallos=0,barajado=mezcla(o.items);
+    function pinta(){
+      const listo=sig>=o.items.length;
+      sec.innerHTML=`<h3 style="font-size:22px">${esc(o.titulo)}</h3>
+      <p class="small" style="margin:4px 0">Toca los elementos en orden, del primero al último.</p>
+      <ol class="slots">${o.items.slice(0,sig).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+      ${listo?`<div class="fb"><b>Listo.</b> ${fallos?`Tuviste ${fallos} ${fallos===1?'error':'errores'}. Inténtalo otra vez sin fallar.`:'Sin errores.'}</div>`
+             :`<div class="chips">${barajado.map(x=>`<button class="pick" ${o.items.indexOf(x)<sig?'disabled':''}>${esc(x)}</button>`).join('')}</div><div id="msg" class="small" aria-live="polite"></div>`}
+      <button class="btn sm" id="rr" style="margin-top:8px">Reiniciar</button>`;
+      sec.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{
+        if(b.textContent===o.items[sig]){sig++;if(sig>=o.items.length)una('or:'+t.id+':'+oi+(fallos?':f':':0'),fallos?10:25,fallos?'lista ordenada':'orden perfecto');pinta()}else{fallos++;const m=sec.querySelector('#msg');if(m)m.textContent='Ese no es el siguiente. Piensa de nuevo.'}
+      });
+      sec.querySelector('#rr').onclick=()=>{sig=0;fallos=0;barajado=mezcla(o.items);pinta()};
+    }
+    pinta();p.appendChild(sec);
+  });
+}
+
+let insModo='ver';
+function panelInsig(t,p){
+  S.ins=S.ins||{vistos:{},best:0};
+  p.innerHTML='<div class="seg2" id="isg"></div><div id="isb"></div>';
+  [['ver','Explorar'],['adiv','Adivinar'],['esc','Escalera']].forEach(([k,n])=>{
+    const b=document.createElement('button');b.className='btn sm';b.textContent=n;b.setAttribute('aria-pressed',String(insModo===k));
+    b.onclick=()=>{insModo=k;panelInsig(t,p)};$('#isg').appendChild(b);
+  });
+  const box=$('#isb');
+  if(insModo==='ver')insVer(box);else if(insModo==='adiv')insJuego(box);else insEsc(box);
+}
+function insVer(box){
+  let sel=null,prueba=false;
+  function pinta(){
+    const vistos=S.ins.vistos,nv=Object.keys(vistos).length;
+    const det=sel?`<section class="card" style="margin-bottom:12px"><div class="big">${insig(sel,230)}<h3 style="font-size:28px">${prueba&&!vistos['!'+sel]?'¿Qué rango es?':esc(sel)}</h3>
+      ${prueba&&!vistos['!'+sel]?'<button class="btn fill" id="rev">Ver respuesta</button>':`<p style="margin:0">${esc(INSG[INS[sel].g].t)}</p><p class="small" style="margin:0">${esc(pistaIns(sel))}</p>`}</div></section>`
+      :'<section class="card" style="margin-bottom:12px"><p class="lead" style="margin:0">Toca una insignia para verla grande. Fíjate en la pieza (estrella, sol o barra) y en cuántas hay.</p></section>';
+    box.innerHTML=det+`<div class="row" style="margin-bottom:6px"><button class="btn sm" id="pr" aria-pressed="${prueba}">${prueba?'Modo prueba: activado':'Modo prueba: tapar nombres'}</button><span class="small" style="align-self:center">Has visto ${nv} de ${JERARQUIA.length}</span></div>
+    <div class="card" style="margin:8px 0;padding:10px 12px"><b>Truco:</b> <span class="small">estrellas doradas son subalternos, soles dorados son superiores, soles plateados son generales. En nivel ejecutivo, barras son intendentes y estrellas plateadas son comisarios. Más piezas, más alto el rango dentro de su grupo.</span></div>`+
+    INS_GRUPOS.map(([tt,lista])=>`<h3 style="font-size:20px;margin:12px 0 0">${esc(tt)}</h3><div class="ig">${lista.map(nm=>`<button class="ic" data-n="${esc(nm)}" aria-pressed="${sel===nm}">${insig(nm,104,prueba)}${prueba?'<span>¿?</span>':'<span>'+esc(nm)+'</span>'}</button>`).join('')}</div>`).join('')+
+    `<p class="small">${esc(AVISO_INS)}</p>`;
+    box.querySelectorAll('.ic').forEach(b=>b.onclick=()=>{sel=b.dataset.n;if(!prueba)S.ins.vistos[sel]=1;save();if(Object.keys(S.ins.vistos).filter(k=>k[0]!=='!').length>=JERARQUIA.length)una('ins:todos',20,'insignias exploradas');pinta()});
+    $('#pr').onclick=()=>{prueba=!prueba;sel=null;pinta()};
+    const rv=$('#rev');if(rv)rv.onclick=()=>{S.ins.vistos['!'+sel]=1;S.ins.vistos[sel]=1;save();pinta()};
+  }
+  pinta();
+}
+function opcionesIns(nm){
+  const i=JERARQUIA.indexOf(nm);
+  const cerca=JERARQUIA.filter((x,k)=>k!==i&&Math.abs(k-i)<=3),lejos=JERARQUIA.filter((x,k)=>k!==i&&Math.abs(k-i)>3);
+  return mezcla([nm].concat(mezcla(cerca).concat(mezcla(lejos)).slice(0,3)));
+}
+function insJuego(box){
+  const N=10,orden=mezcla(JERARQUIA).slice(0,N);
+  let n=0,ok=0,seg=0,resp=false;
+  function pinta(){
+    if(n>=N){
+      const antes=S.ins.best||0;
+      if(ok>antes){S.ins.best=ok;save();dar((ok-antes)*10,'insignias reconocidas')}
+      if(ok===N)una('ins:perfecto',25,'ojo de águila');
+      box.innerHTML=`<section class="card"><h3 style="font-size:26px">Acertaste ${ok} de ${N}</h3><p>Tu mejor resultado: ${Math.max(antes,ok)} de ${N}.</p><p>${ok===N?'Perfecto. Tienes ojo de águila.':'Vuelve a la pestaña Explorar con el modo prueba y repite.'}</p><button class="btn fill" id="de">Jugar otra vez</button></section>`;
+      $('#de').onclick=()=>insJuego(box);return;
+    }
+    const nm=orden[n],tipo=n%2===0,ops=opcionesIns(nm);resp=false;
+    box.innerHTML=`<section class="card"><div class="small">Insignia ${n+1} de ${N} · Aciertos seguidos: ${seg}</div>
+      ${tipo?`<div class="big">${insig(nm,220,true)}<h3 style="font-size:24px">¿Qué rango es?</h3></div><div id="ops">${ops.map(o=>`<button class="opt" data-n="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
+            :`<h3 style="font-size:24px;margin:8px 0">Toca la insignia de: ${esc(nm)}</h3><div class="ig" id="ops" style="grid-template-columns:1fr 1fr">${ops.map(o=>`<button class="ic" data-n="${esc(o)}">${insig(o,130,true)}</button>`).join('')}</div>`}
+      <div id="fb"></div></section>`;
+    box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{
+      if(resp)return;resp=true;const bien=b.dataset.n===nm;
+      box.querySelectorAll('[data-n]').forEach(x=>{if(x.dataset.n===nm)x.classList.add('ok')});
+      if(bien){ok++;seg++;if(seg===5)aviso('5 seguidas. Vas muy bien')}else{b.classList.add('bad');seg=0}
+      $('#fb').innerHTML=`<div class="fb"><b>${bien?'Correcto.':'No es esa.'}</b> ${esc(pistaIns(nm))}</div><button class="btn fill" id="sg" style="margin-top:10px">${n+1<N?'Siguiente':'Ver resultado'}</button>`;
+      $('#sg').onclick=()=>{n++;pinta()};
+    });
+  }
+  pinta();
+}
+function insEsc(box){
+  const SETS=[['of','Oficiales',JERARQUIA.slice(0,9)],['ne','Nivel ejecutivo',JERARQUIA.slice(9,14)],['to','Todos',JERARQUIA]];
+  let cual=SETS[0],sig=0,fallos=0,baraja=mezcla(cual[2]),msg='';
+  function pinta(){
+    const items=cual[2],listo=sig>=items.length;
+    box.innerHTML=`<div class="seg2">${SETS.map(x=>`<button class="btn sm" data-s="${x[0]}" aria-pressed="${x===cual}">${x[1]}</button>`).join('')}</div>
+    <section class="card"><h3 style="font-size:22px">Ordena las insignias de mayor a menor</h3><p class="small" style="margin:4px 0">Toca la insignia más alta primero, luego la siguiente.</p>
+    <div class="escal">${items.slice(0,sig).map((x,k)=>`<div class="ic ok">${insig(x,76)}<span>${k+1}. ${esc(x)}</span></div>`).join('')}</div>
+    ${listo?`<div class="fb"><b>Listo.</b> ${fallos?`Tuviste ${fallos} ${fallos===1?'error':'errores'}. Inténtalo sin fallar.`:'Sin errores.'}</div>`
+          :`<div class="escal">${baraja.map(x=>`<button class="ic" data-n="${esc(x)}" ${items.indexOf(x)<sig?'disabled':''}>${insig(x,76,true)}</button>`).join('')}</div><div class="small" aria-live="polite">${esc(msg)}</div>`}
+    <button class="btn sm" id="er" style="margin-top:8px">Reiniciar</button></section>`;
+    box.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cual=SETS.find(x=>x[0]===b.dataset.s);sig=0;fallos=0;msg='';baraja=mezcla(cual[2]);pinta()});
+    box.querySelectorAll('button.ic').forEach(b=>b.onclick=()=>{
+      if(b.dataset.n===items[sig]){sig++;msg='';if(sig>=items.length)una('ie:'+cual[0]+(fallos?':f':':0'),fallos?10:25,fallos?'insignias ordenadas':'orden perfecto de insignias');pinta()}
+      else{fallos++;msg='Esa no sigue. Fíjate en cuántas piezas tiene y de qué tipo.';pinta()}
+    });
+    $('#er').onclick=()=>{sig=0;fallos=0;msg='';baraja=mezcla(cual[2]);pinta()};
+  }
+  pinta();
+}
+
+function route(){
+  const h=location.hash;
+  const t=TEMAS.find(x=>h==='#t-'+x.id);
+  if(h==='#jefe')verJefe();else if(t)verTema(t);else verInicio();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+pintaBloques();pintaT();route();
+</script>
+</body>
+</html>
