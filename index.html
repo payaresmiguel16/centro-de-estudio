@@ -253,6 +253,28 @@ textarea.meta{min-height:70px;resize:vertical}
 .tbar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
 .tbar span{display:block;height:100%;background:var(--ok);width:0}
 .mascota{flex:0 0 auto}
+.slide{display:grid;gap:6px}
+.sltop{display:flex;justify-content:center;margin-bottom:6px}
+.esc{max-width:100%;height:auto;display:block}
+.slt{font-size:26px}
+.sld{font-size:19px;line-height:1.6;margin:4px 0 6px}
+.lista{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.lista li{background:var(--soft);border-left:5px solid var(--uc,var(--green));border-radius:12px;padding:9px 12px;font-size:17px;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin:8px 0}
+.numb{background:var(--surface);border:2px solid var(--uc,var(--green));border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 4px 0 color-mix(in srgb,var(--uc,var(--green)) 40%,transparent)}
+.numb b{display:block;font-size:30px;line-height:1.1;color:var(--uc,var(--green))}
+.numb span{font-size:13px;color:var(--muted);font-weight:600}
+.cols{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.colb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;min-width:58px}
+.colb i{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.insl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:8px 0}
+.insl div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;text-align:center}
+.ilq{display:flex;justify-content:center;margin:-4px 0 10px}
+.insbig{display:flex;justify-content:center;padding:6px 0}
+.vfb{flex-direction:column;justify-content:center;min-height:96px}
+.vfb:first-child svg{color:var(--ok)}.vfb:last-child svg{color:var(--bad)}
+.pie .msg .mascota{margin-top:-30px}
+
 .perfil{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--surface)}
@@ -1869,6 +1891,136 @@ const ENT={
   claves:['Qué dice el art. 8 de la Ley 1801','Qué atiende la UNDMO','Cuándo interviene la UNDMO','Para qué se protege a dignatarios']}}
 };
 TEMAS.forEach(t=>{const e=ENT[t.id];if(e)Object.assign(t,e)});
+
+/* ===== Explicaciones paso a paso (pantallas "Aprende" antes de practicar) =====
+   Cada pantalla: t (título), d (texto corto), ico, y opcional: lista[], num[[cifra,texto]], col[[nombre,#color]], ins[rangos] */
+const APR={
+ 'rd-doctrina':[
+  {t:'¿Qué es la doctrina?',ico:'libro',d:'Es el conjunto de principios que te dicen cómo actuar para lograr un fin. Es como el “manual de juego” de la Policía.'},
+  {t:'La doctrina policial',ico:'escudo',d:'Son las enseñanzas, valores, leyes y conceptos que la Policía acepta oficialmente. Sobre ella se construye todo el servicio de policía.'},
+  {t:'¿Qué norma la regula?',ico:'sello',d:'La Resolución 1528 del 15 de mayo de 2024. Reemplazó a la Resolución 01785 de 2019.',num:[['1528','número de la resolución'],['2024','año']]},
+  {t:'Manda sobre las demás',ico:'balanza',d:'Si otro acto administrativo choca con este reglamento, gana el Reglamento de Doctrina. Y lo cumple todo el personal, también los estudiantes.'},
+  {t:'Las 8 fuentes',ico:'red',d:'De dónde sale la doctrina, de lo más alto a lo más práctico:',lista:['Tratados de derechos humanos','Constitución Política','La ley','Jurisprudencia','Historia policial','Principios y valores','Ciencias afines','Buenas prácticas']}
+ ],
+ 'rd-ciclo':[
+  {t:'La doctrina es un ciclo',ico:'ciclo',d:'No se escribe una vez y ya. Da vueltas: se crea, se enseña, se aprende, se usa y se mide. Luego se mejora.'},
+  {t:'Los 4 pasos',ico:'ciclo',d:'Piensa en una receta de cocina:',lista:['1. Generación o actualización: se escribe la receta','2. Transferencia: se enseña','3. Apropiación: se aprende de verdad','4. Aplicación y evaluación: se cocina y se prueba']},
+  {t:'¿Quién hace qué?',ico:'usuario',d:'Planeación dirige el ciclo. Secretaría General revisa lo jurídico. Solo el Director General aprueba. El suboficial de Comando garantiza que se enseñe en su unidad.'},
+  {t:'Números para recordar',ico:'reloj',d:'Los documentos doctrinales se revisan cada 2 años. La apropiación se informa cada 6 meses al Centro de Pensamiento y Doctrina.',num:[['2','años: revisión'],['6','meses: informe']]},
+  {t:'Ejemplo',ico:'lupa',d:'Si muchas quejas muestran que un procedimiento falla, eso se mide en la evaluación. Con eso se actualiza la doctrina y el ciclo vuelve a empezar.'}
+ ],
+ 'rd-documentos':[
+  {t:'Dos parejas de documentos',ico:'doc',d:'Unos guardan la política (el rumbo). Otros generan doctrina (el cómo).',lista:['Política: tomo y modelo','Doctrina: reglamento y manual']},
+  {t:'Reglamento frente a manual',ico:'libroA',d:'El reglamento lo cumple toda la institución. El manual solo quienes trabajan en ese tema. Ejemplo: un manual de tránsito es para la gente de tránsito.'},
+  {t:'Cómo se expiden',ico:'sello',d:'Todos salen por resolución y solo los firma el Director General. Se revisan cada 2 años.'},
+  {t:'El modelo tiene 3 criterios',ico:'red',d:'Para construir un modelo:',lista:['Participación','Integración','No duplicidad']},
+  {t:'9 criterios para escribir',ico:'doc',d:'Así se redacta un documento doctrinal:',lista:['Coherencia','Exactitud','Claridad','Objetividad','Brevedad','Énfasis','Terminología','Oportunidad','Seguridad jurídica']}
+ ],
+ 'rd-actos':[
+  {t:'¿Qué es un acto administrativo?',ico:'sello',d:'Es una decisión de la administración que produce efectos jurídicos: crea, cambia o acaba derechos. Ejemplo: una orden que te da vacaciones.'},
+  {t:'Son 14 y tienen jerarquía',ico:'red',d:'Arriba la resolución. Abajo el memorando. Apréndelos en cuatro grupos.',lista:['Mandan: resolución, circular, directiva, instructivo','Planean: orden de servicios, misión de trabajo, orden de marcha, orden de operaciones','Personal: orden administrativa de personal, orden del día, orden de vacaciones','Comunican: comunicación oficial, poligrama, memorando']},
+  {t:'Las 3 formas de la resolución',ico:'doc',d:'Cambia la última palabra según el caso:',lista:['Comuníquese y cúmplase: para socializar','Publíquese y cúmplase: temas generales','Notifíquese y cúmplase: caso particular, permite defensa']},
+  {t:'Circular y directiva',ico:'libro',d:'La circular solo la expide el Director General y no tiene fecha de fin. La directiva expresa el pensamiento del mando; si es transitoria dura hasta 12 meses.',num:[['12','meses máximo de una directiva transitoria']]},
+  {t:'Ojo con estos',ico:'lupa',d:'La misión de trabajo es obligatoria para inteligencia. El poligrama sirve para servicios inmediatos. La orden del día sale todos los días, de lunes a domingo.'}
+ ],
+ 'rd-tipos':[
+  {t:'Tipos documentales',ico:'carpeta',d:'No tienen jerarquía. Son formatos para registrar o para enseñar.'},
+  {t:'Los que registran',ico:'doc',d:'Guardan lo que pasa adentro:',lista:['Acta: la memoria de una reunión','Estudio de planeación: análisis con soluciones','Concepto de planeación: lo firma Planeación','Memoria local y topográfica: la radiografía de la jurisdicción']},
+  {t:'Los que enseñan',ico:'libroA',d:'Ayudan a transferir la doctrina de forma amena:',lista:['Libro','Cartilla: corta y muy gráfica','Analecta: reflexión académica, con ISSN']},
+  {t:'Jurisdicción',ico:'mapa',d:'La jurisdicción policial es el área asignada a una unidad. La jurisdicción habitual es donde tú trabajas normalmente.'},
+  {t:'¿Quién hace las normas de policía?',ico:'balanza',d:'El Congreso legisla. El Presidente reglamenta. Gobernadores y alcaldes solo reglamentan lo de asambleas y concejos.'}
+ ],
+ 'rs-servicio':[
+  {t:'¿Para qué existe el servicio?',ico:'escudo',d:'Tiene 4 fines. Recuérdalos con una palabra cada uno:',lista:['Derechos y libertades','Convivencia pacífica','Orden público','Auxilio a la justicia']},
+  {t:'Naturaleza: preventivo',ico:'lupa',d:'El servicio es sobre todo PREVENTIVO. Actúa antes de que pase el delito, sobre sus causas. Además es continuo: nunca se detiene.'},
+  {t:'Carácter: civil y profesional',ico:'usuario',d:'La Policía no es un ejército. Es civil y profesional. Eso se ve en su mando, su gente, su cultura y su forma de trabajar.'},
+  {t:'Ejemplo',ico:'mapa',d:'Un patrullero que recorre su cuadrante y habla con la comunidad está previniendo. Eso es el corazón del servicio.'}
+ ],
+ 'gc-conceptos':[
+  {t:'El reglamento',ico:'sello',d:'El Reglamento del servicio de guarnición y control es la Resolución 0242 de 2023. Reemplazó a la 3514 de 2009.',num:[['0242','resolución'],['2023','año']]},
+  {t:'Terreno o gente',ico:'mapa',d:'Jurisdicción es el TERRENO: el área. Guarnición es la GENTE: los funcionarios que trabajan en esa área.'},
+  {t:'Una buena orden',ico:'check',d:'Toda orden debe ser:',lista:['Legítima','Lógica','Oportuna','Clara','Precisa']},
+  {t:'Truco',ico:'estrella',d:'“Las Lindas Ollas Cocinan Papas”: Legítima, Lógica, Oportuna, Clara, Precisa.'},
+  {t:'Ley 2196 de 2022',ico:'balanza',d:'Tres artículos seguidos:',lista:['Artículo 32: la orden','Artículo 33: la orden ilegítima','Artículo 34: el conducto regular']}
+ ],
+ 'gc-unidades':[
+  {t:'El país en regiones',ico:'mapa',d:'La Policía divide el país en regiones. Cada una tiene una ciudad sede.',lista:['R1 Bogotá','R2 Neiva','R3 Pereira','R4 Popayán','R5 Cúcuta','R6 Medellín','R7 Villavicencio','R8 Cartagena']},
+  {t:'Las unidades',ico:'casa',d:'Dentro de cada jurisdicción:',lista:['Estación: la unidad básica del municipio','Subestación: centros poblados rurales','CAI: zona urbana','Puesto de policía: zona rural, cuida la infraestructura productiva']},
+  {t:'El CAI en números',ico:'red',d:'Tiene categorías A, B y C.',num:[['5','funcionarios mínimo'],['2','cuadrantes mínimo']]}
+ ],
+ 'gc-servicios':[
+  {t:'Servicios con brazalete',ico:'brazalete',d:'Cada servicio de guarnición se reconoce por un brazalete con sus iniciales.',lista:['OI: Oficial de Inspección','OG: Oficial de Guarnición','OS: Oficial de Servicio','SS: Suboficial de Servicio','CG: Comandante de Guardia','RG: Relevante','PC: Policía de Control']},
+  {t:'¿Qué grado presta cada uno?',ico:'usuario',d:'De mayor a menor:',lista:['Inspección: Mayor o Teniente Coronel','Guarnición: Capitán en adelante','Semana: Capitán o Mayor','Servicio: oficial subalterno','Centinela: patrullero o auxiliar']},
+  {t:'Horarios',ico:'reloj',d:'Inspección y guarnición: 24 horas. Comandante de guardia: 8 horas. Policía de control: de 07:00 a 00:00.',num:[['24 h','inspección y guarnición'],['8 h','comandante de guardia']]},
+  {t:'Policía de control',ico:'gorra',d:'Presta servicio en la MEBOG. Usa uniforme No. 4, brazalete PC y casco blanco.'},
+  {t:'Regla de oro',ico:'sello',d:'No se pueden crear servicios nuevos. Los servicios se nombran por acto administrativo.'}
+ ],
+ 'gc-escuelas':[
+  {t:'Arma el brazalete',ico:'brazalete',d:'Dos letras. La primera es quién lo presta. La segunda es el servicio.',lista:['A: alférez · C: cadete · E: estudiante','E: de escuela · S: de servicio · F: fiscal · A: de aula']},
+  {t:'Ejemplos',ico:'check',d:'Así se combinan:',lista:['ES: estudiante de servicio','CF: cadete fiscal (comedor)','AA: alférez de aula']},
+  {t:'Imaginaria y brigadier',ico:'reloj',d:'La imaginaria dura 2 horas en la noche. El brigadier es un estudiante con mando; se reconoce por sus líneas, de 1 a 4.'},
+  {t:'La corneta marca el día',ico:'corneta',d:'Los toques de la vida diaria:',lista:['Diana: despertar','Reunión','Recogida','Silencio: 15 minutos después de la recogida','Alarma general y alarma por siniestro']}
+ ],
+ 'gc-alistamiento':[
+  {t:'Libros de la guardia',ico:'libroA',d:'Ahí queda todo registrado:',lista:['Libro de población','Minuta','Control de vehículos']},
+  {t:'Santo, seña y contraseña',ico:'sello',d:'Son 3 palabras para reconocerse. Llegan en sobre cerrado, por seguridad.'},
+  {t:'Alistamiento: la mitad de la mitad',ico:'alarma',d:'Cuánto personal se queda listo en la unidad:',num:[['100%','primer grado'],['50%','segundo grado'],['25%','tercer grado']]},
+  {t:'Ojo',ico:'x',d:'En primer grado todos pernoctan en la unidad. En ningún grado se consume alcohol.'},
+  {t:'Las alarmas',ico:'alarma',d:'Hay 3 tipos y se practican mínimo cada trimestre:',lista:['Entrenamiento y verificación','Ataque a la instalación','Siniestro']}
+ ],
+ 'un-generalidades':[
+  {t:'El reglamento',ico:'sello',d:'El Reglamento de uniformes, insignias, condecoraciones y distintivos es la Resolución 3372 de 2009.',num:[['3372','resolución'],['2009','año']]},
+  {t:'Revisión frente al espejo',ico:'usuario',d:'De arriba abajo:',lista:['Cubrecabezas: siempre puesto','Patillas: máximo 1 cm bajo la línea del ojo','Bigote: desde Capitán, Intendente o Sargento Segundo','Placa y tarjetero en su lugar']},
+  {t:'Presentación de las uniformadas',ico:'usuario',d:'Cabello recogido en moño. Máximo un arete por oreja. La falda cubre la rodilla.'}
+ ],
+ 'un-clases':[
+  {t:'Los uniformes tienen número',ico:'gorra',d:'Del más elegante al más práctico:',lista:['1 Gala','2 Social','3 Formal (3A clima cálido)','4 Asistencia (4A manga corta)','5 Fatiga','6 Vuelo','7 ESMAD','8 Académico']},
+  {t:'La letra A',ico:'estrella',d:'La A es una variante. 3A es el formal para clima cálido. 4A es asistencia de manga corta.'},
+  {t:'Cubrecabezas',ico:'gorra',d:'Kepis, chacó, beisbolera, camboyana, pava, sombrero de carabinero y casco de presentación. Boina negra: COPES. Boina verde: GOES.',col:[['COPES','#1b1b1b'],['GOES','#2f6b2f']]}
+ ],
+ 'un-presillas':[
+  {t:'La presilla dice tu especialidad',ico:'cordon',d:'Es un cordón. Su color muestra dónde trabajas.',col:[['Tránsito','#0f9d58'],['Tránsito','#d7e021'],['Antinarcóticos','#f5c400'],['Antinarcóticos','#1e7b34'],['Auxiliares','#d62828'],['Auxiliares','#f5c400']]},
+  {t:'Más presillas',ico:'cordon',d:'Fíjate en la combinación:',lista:['Plana mayor, carabineros, guía canino: amarilla','DIJIN: blanca y azul claro','DIPOL: blanca y azul oscuro','Antisecuestro: azul con banda amarilla','Protección: blanca y verde','Fuerza disponible: blanca con franja negra','Guardias: blanca con franja roja','Aérea: azul y blanca']},
+  {t:'Colores de las compañías',ico:'estrella',d:'En las escuelas cada compañía tiene un color:',col:[['1','#d62828'],['2','#1e9e4a'],['3','#2E5BFF'],['4','#f28c28'],['5','#f4f4f4'],['6','#f5c400'],['7','#8a8f98']]}
+ ],
+ 'un-insignias':[
+  {t:'Oficiales generales',ico:'estrella',d:'Estrellas de diez puntas. Tres, dos o una.',ins:['General','Mayor General','Brigadier General']},
+  {t:'Oficiales superiores',ico:'estrella',d:'Barras con ramas de laurel. El laurel es la pista.',ins:['Coronel','Teniente Coronel','Mayor']},
+  {t:'Oficiales subalternos',ico:'estrella',d:'Barras solas, sin laurel.',ins:['Capitán','Teniente','Subteniente']},
+  {t:'Nivel ejecutivo',ico:'estrella',d:'Estrella y barras. Desde Intendente Jefe se agregan ángulos arriba.',ins:['Patrullero','Subintendente','Intendente','Intendente Jefe','Subcomisario','Comisario']},
+  {t:'Ojo',ico:'lupa',d:'Son dibujos de estudio según la descripción del reglamento. Compáralos con las insignias reales de tu escuela.'}
+ ],
+ 'un-condecoraciones':[
+  {t:'Tres formas de llevarlas',ico:'medalla',d:'Depende del uniforme:',num:[['9','joyas máximo, uniforme 1'],['4×6','filas de réplicas, uniforme 2'],['24','veneras máximo, uniformes 3 y 3A']]},
+  {t:'Orden de precedencia',ico:'trofeo',d:'Las primeras cuatro:',lista:['Estrella de la Policía','Cruz al Mérito Policial','Medalla de Servicios (15 a 35 años)','Medalla General Santander']},
+  {t:'Distintivos',ico:'estrella',d:'Muestran mando, cursos o reconocimientos. Máximo 4 en el pecho. Mando: bastón, espada y cordón. Mención Honorífica: 3 años sin correctivos.'}
+ ],
+ 'bl-generalidades':[
+  {t:'Bienestar laboral',ico:'corazon',d:'La Resolución 1572 de 2023 busca que el personal tenga buena calidad de vida. Los incentivos no son un derecho adquirido.'},
+  {t:'Salario emocional',ico:'corazon',d:'Son beneficios que no son dinero. Intrínsecos: nacen de ti (orgullo, propósito). Extrínsecos: vienen de afuera (permisos, reconocimientos).'},
+  {t:'Estrategia 4D',ico:'usuario',d:'Cuatro dimensiones de la persona:',lista:['Física: el cuerpo','Mental: la mente','Afectiva: las emociones','Espiritual: el sentido']},
+  {t:'Horario flexible',ico:'reloj',d:'Lo decide el Comité de Gestión Humana y Cultura Institucional. Se renueva cada 6 meses.',num:[['6','meses']]}
+ ],
+ 'bl-permisos':[
+  {t:'Días especiales',ico:'reloj',d:'Permisos por momentos importantes:',num:[['1','día: cumpleaños'],['3','días: ascenso'],['1','día: título o condecoración']]},
+  {t:'Traslado y calamidad',ico:'mapa',d:'Traslado: 1 día si es cerca, 3 si es otra ciudad. Calamidad: de 1 a 5 días, se pide por el PSI y la familia debe estar en el SIATH.'},
+  {t:'Especiales',ico:'estrella',d:'Los decide el Director General: navideño, Semana Santa, electorales, de apoyo y extraordinarios.'},
+  {t:'Regla',ico:'x',d:'Los permisos no se fraccionan ni se acumulan. Y solo se dan los que están en el reglamento.'}
+ ],
+ 'bl-incentivos':[
+  {t:'Dos clases de incentivo',ico:'trofeo',d:'Pecuniario: con dinero. No pecuniario: sin dinero, como felicitaciones o permisos.'},
+  {t:'Reconocimientos',ico:'medalla',d:'Felicitación por buen desempeño: 1 día de permiso. También hay personaje del mes, del trimestre y del año.'},
+  {t:'Ir en bicicleta paga',ico:'reloj',d:'Se registra en el SICOVI.',num:[['30','recorridos'],['½','día de permiso'],['8','medios días al año, máximo']]},
+  {t:'Premio Excelencia Policial',ico:'trofeo',d:'9 categorías:',lista:['Guardianes con humanidad','Garantes de paz','Protectores de vida','Transformadores del servicio','Constructores de sueños','Líderes integrales','Policía un día, policía toda la vida','Jóvenes con compromiso social','Servidores que inspiran']}
+ ],
+ 'bl-licencias':[
+  {t:'¿Qué es una licencia?',ico:'reloj',d:'Es un tiempo en que te separas del servicio con autorización.'},
+  {t:'Familia',ico:'bebe',d:'Las licencias más preguntadas:',num:[['18','semanas: maternidad'],['2','semanas: paternidad'],['5','días hábiles: luto']]},
+  {t:'Con su ley',ico:'balanza',d:'Maternidad: Ley 1822 de 2017 (más 2 semanas si es parto múltiple). Paternidad: Ley 2114 de 2021. Luto: Ley 1635 de 2013.'},
+  {t:'Otras licencias',ico:'doc',d:'Para tener en cuenta:',lista:['Patrullero sin sueldo: hasta 90 días, más 30','Remunerada para cursos: hasta 2 años','No uniformados: ordinaria 60 días, más 30','Especial: si el cónyuge está en comisión en el exterior']}
+ ]
+};
+TEMAS.forEach(t=>{if(APR[t.id])t.aprende=APR[t.id]});
 </script>
 
 <script>
@@ -1893,7 +2045,7 @@ function dominio(t){const p=S.cards[t.id]||{};const n=t.tarjetas.filter((_,k)=>p
 function toca(t){const r=S.repaso[t.id];return !!r&&r.next<=hoy()}
 /* ================= Juego: XP, niveles, logros, jefe ================= */
 const RANGOS=['Patrullero','Subintendente','Intendente','Intendente Jefe','Subcomisario','Comisario','Subteniente','Teniente','Capitán','Mayor','Teniente Coronel','Coronel','Brigadier General','Mayor General','General'];
-const cumXP=n=>30*n*(n-1);
+const cumXP=n=>80*n*(n-1); /* más XP por nivel: la idea es practicar mucho */
 function nivelDe(xp){let n=1;while(n<RANGOS.length&&xp>=cumXP(n+1))n++;return n}
 
 /* ================= Insignias (dibujos de estudio) ================= */
@@ -2008,26 +2160,26 @@ function verJefe(){
   pararVoz();
   const pool=[];TEMAS.forEach(t=>t.quiz.forEach(q=>pool.push({t:t.titulo,q:q})));
   const qs=mezcla(pool).slice(0,Math.min(10,pool.length));
-  let n=0,ok=0,vidas=3,resp=false;
-  app.innerHTML='<button class="btn sm back" id="volver">Volver</button><h2 style="font-size:28px">Batalla del jefe</h2><p class="lead">Responde '+qs.length+' preguntas de todos tus temas. Tienes 3 vidas: cada error te quita una. Si vences al jefe ganas un buen premio de XP.</p><div id="bj" style="margin-top:12px"></div>';
+  let n=0,ok=0,resp=false;const META=Math.ceil(qs.length*0.7);
+  app.innerHTML='<button class="btn sm back" id="volver">Volver</button><h2 style="font-size:28px">Batalla del jefe</h2><p class="lead">Responde '+qs.length+' preguntas de todos tus temas. Acierta '+META+' o más para vencer al jefe y ganar un buen premio de XP.</p><div id="bj" style="margin-top:12px"></div>';
   $('#volver').onclick=()=>{location.hash='retos'};
   const bj=$('#bj');
   function fin(gana){
-    if(gana){S.jefe=(S.jefe||0)+1;save();dar(60,'jefe vencido')}else if(ok>0)dar(ok*3,'batalla del jefe');
+    if(ok>0)dar(ok*3,'batalla del jefe');if(gana){S.jefe=(S.jefe||0)+1;save();una('jefe:'+hoy(),60,'jefe vencido hoy')}
     bj.innerHTML='<section class="card"><h3 style="font-size:28px">'+(gana?'Jefe vencido':'Derrotado esta vez')+'</h3><p>Acertaste '+ok+' de '+qs.length+'. '+(gana?'Excelente. Vuelve mañana para otro round.':'Repasa las tarjetas de lo que fallaste e inténtalo otra vez.')+'</p><div class="row"><button class="btn fill" id="otra">Otra batalla</button><button class="btn" id="home">Volver</button></div></section>';
     $('#otra').onclick=verJefe;$('#home').onclick=()=>{location.hash=''};
   }
   function pinta(){
-    if(n>=qs.length){fin(true);return}
+    if(n>=qs.length){fin(ok>=META);return}
     const it=qs[n],q=it.q,idx=mezcla(q.o.map((_,k)=>k));resp=false;
     const hp=100*(qs.length-ok)/qs.length;
-    bj.innerHTML='<div class="row" style="margin-bottom:8px"><span class="tag">Vidas: '+vidas+'</span><span class="tag">Pregunta '+(n+1)+' de '+qs.length+'</span></div><div class="small">Salud del jefe</div><div class="bar" aria-hidden="true" style="margin:4px 0 12px"><span style="width:'+hp+'%;background:var(--bad)"></span></div><section class="card"><div class="small">'+esc(it.t)+'</div><h3 style="font-size:24px;margin:6px 0 4px;line-height:1.25">'+esc(q.q)+'</h3><div>'+idx.map(k=>'<button class="opt" data-k="'+k+'">'+esc(q.o[k])+'</button>').join('')+'</div><div id="fb"></div></section>';
+    bj.innerHTML='<div class="row" style="margin-bottom:8px"><span class="tag">Aciertos: '+ok+' de '+META+'</span><span class="tag">Pregunta '+(n+1)+' de '+qs.length+'</span></div><div class="small">Salud del jefe</div><div class="bar" aria-hidden="true" style="margin:4px 0 12px"><span style="width:'+hp+'%;background:var(--bad)"></span></div><section class="card"><div class="small">'+esc(it.t)+'</div><h3 style="font-size:24px;margin:6px 0 4px;line-height:1.25">'+esc(q.q)+'</h3><div>'+idx.map(k=>'<button class="opt" data-k="'+k+'">'+esc(q.o[k])+'</button>').join('')+'</div><div id="fb"></div></section>';
     bj.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(resp)return;resp=true;const k=+b.dataset.k;
       bj.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.k===q.c)x.classList.add('ok')});
-      if(k===q.c)ok++;else{b.classList.add('bad');vidas--}
-      $('#fb').innerHTML='<div class="fb"><b>'+(k===q.c?'Golpe certero.':'Fallaste y pierdes una vida.')+'</b> '+esc(q.e)+'</div><button class="btn fill" id="sig" style="margin-top:10px">'+((vidas<=0||n+1>=qs.length)?'Ver resultado':'Siguiente')+'</button>';
-      $('#sig').onclick=()=>{n++;if(vidas<=0)fin(false);else pinta()};
+      if(k===q.c)ok++;else b.classList.add('bad')
+      $('#fb').innerHTML='<div class="fb"><b>'+(k===q.c?'Golpe certero.':'Fallaste. Mira la respuesta.')+'</b> '+esc(q.e)+'</div><button class="btn fill" id="sig" style="margin-top:10px">'+(n+1>=qs.length?'Ver resultado':'Siguiente')+'</button>';
+      $('#sig').onclick=()=>{n++;pinta()};
     });
   }
   pinta();
@@ -2083,7 +2235,7 @@ $('#m5').onclick=()=>ponT(300,'pausa');
 
 /* ================= Vistas ================= */
 const app=$('#app');
-let tabActual='plan';
+let tabActual='aprende';
 
 /* ================= Horario de la semana ================= */
 const SEMANA={titulo:'Semana 50, del 7 al 13 de diciembre de 2026 · Compañía Gilibert, curso 011',dias:[
@@ -2170,21 +2322,21 @@ function verTema(t){
   $('#volver').onclick=()=>{location.hash=''};
   $('#lecBtn').onclick=()=>{location.hash='l-'+t.id};
   pintaRepaso(t);
-  const tabs=[['plan','Plan']];
+  const tabs=[['aprende','Aprende'],['plan','Plan']];
   if(t.entender)tabs.push(['entender','Entender']);
   if(t.tipo!=='entender'&&t.texto&&t.texto.length)tabs.push(['texto','Texto']);
   tabs.push(['tarjetas','Tarjetas'],['quiz','Práctica']);
   if(t.ordenes&&t.ordenes.length)tabs.push(['orden','Ordenar']);
   if(t.insignias)tabs.push(['insig','Insignias']);
   const tb=$('#tabs');
-  if(!tabs.some(x=>x[0]===tabActual))tabActual='plan';
+  if(!tabs.some(x=>x[0]===tabActual))tabActual='aprende';
   tabs.forEach(([k,n])=>{
     const b=document.createElement('button');b.className='btn';b.textContent=n;b.setAttribute('role','tab');
     b.setAttribute('aria-pressed',String(tabActual===k));
     b.onclick=()=>{tabActual=k;pararVoz();[...tb.children].forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pintaTab(t)};
     tb.appendChild(b);
   });
-  if(!tabs.some(x=>x[0]===tabActual))tabActual='plan';
+  if(!tabs.some(x=>x[0]===tabActual))tabActual='aprende';
   pintaTab(t);
 }
 function pintaRepaso(t){
@@ -2207,6 +2359,7 @@ function pintaRepaso(t){
 }
 function pintaTab(t){
   const p=$('#panel');
+  if(tabActual==='aprende')return panelAprende(t,p);
   if(tabActual==='plan')return panelPlan(t,p);
   if(tabActual==='entender')return panelEntender(t,p);
   if(tabActual==='texto')return panelTexto(t,p);
@@ -2641,7 +2794,7 @@ function abreHoja(t){
     <button class="btn sm" id="hc" style="justify-self:center;border:0;box-shadow:none">Cerrar</button></div></div>`;
   h.style.display='flex';
   $('#hl').onclick=()=>{cierraHoja();location.hash='l-'+t.id};
-  $('#hs').onclick=()=>{cierraHoja();tabActual='plan';location.hash='t-'+t.id};
+  $('#hs').onclick=()=>{cierraHoja();tabActual='aprende';location.hash='t-'+t.id};
   $('#hc').onclick=cierraHoja;
   h.onclick=ev=>{if(ev.target===h)cierraHoja()};
   $('#hl').focus();
@@ -2706,51 +2859,128 @@ function armaMixta(){
   return mezcla(L);
 }
 
-/* ================= Reproductor de lecciones ================= */
+/* ================= Ilustraciones ================= */
+function semillaTxt(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function escena(ic,col,w,sem){
+  const r=azar(semillaTxt(String(sem||ic)));
+  let deco='';
+  for(let i=0;i<5;i++){const x=(20+r()*180).toFixed(0),y=(14+r()*110).toFixed(0);
+    deco+=i%2?'<circle cx="'+x+'" cy="'+y+'" r="'+(3+r()*4).toFixed(1)+'" fill="'+col+'" opacity=".35"/>'
+      :'<path transform="translate('+x+' '+y+') scale(.5)" d="'+ICO.estrella+'" fill="#FFC247" opacity=".9"/>'}
+  const nube=(x,y)=>'<path d="M'+x+' '+y+'a10 10 0 0 1 18-6a12 12 0 0 1 22 4a8 8 0 0 1 0 16h-38a8 8 0 0 1-2-14z" fill="#fff" opacity=".7"/>';
+  return '<svg class="esc" width="'+w+'" height="'+Math.round(w*.62)+'" viewBox="0 0 220 136" aria-hidden="true">'+
+   '<rect x="0" y="0" width="220" height="136" rx="22" fill="'+col+'" opacity=".13"/>'+nube(18,22)+nube(150,14)+
+   '<ellipse cx="110" cy="118" rx="54" ry="8" fill="#000" opacity=".08"/>'+
+   '<circle cx="110" cy="68" r="46" fill="'+col+'"/><circle cx="110" cy="68" r="46" fill="#fff" opacity=".12" transform="translate(-6 -6) scale(1)" />'+
+   '<g transform="translate(80 38) scale(2.5)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+(ICO[ic]||ICO.escudo)+'"/></g>'+deco+'</svg>';
+}
+function visualDe(sl){
+  let o='';
+  if(sl.num)o+='<div class="nums">'+sl.num.map(n=>'<div class="numb"><b>'+esc(n[0])+'</b><span>'+esc(n[1])+'</span></div>').join('')+'</div>';
+  if(sl.col)o+='<div class="cols">'+sl.col.map(c=>'<div class="colb"><i style="background:'+c[1]+'"></i><span>'+esc(c[0])+'</span></div>').join('')+'</div>';
+  if(sl.ins)o+='<div class="insl">'+sl.ins.map(n=>'<div>'+insig(n,104)+'<span>'+esc(n)+'</span></div>').join('')+'</div>';
+  if(sl.lista)o+='<ul class="lista">'+sl.lista.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  return o;
+}
+/* Pantallas de explicación: las escritas a mano o, si no hay, armadas con lo que tiene el tema */
+function slidesDe(t){
+  if(t.aprende)return t.aprende;
+  const sl=[],e=t.entender;
+  if(e){
+    sl.push({t:'La idea',ico:icoDe(t),d:e.idea});
+    sl.push({t:'En palabras simples',ico:'libroA',d:e.simple});
+    sl.push({t:'Ejemplo real',ico:'lupa',d:e.ejemplo});
+    sl.push({t:'Ojo con',ico:'alarma',d:e.ojo});
+    sl.push({t:'Lo clave',ico:'check',d:'Si recuerdas esto, entendiste el tema:',lista:e.claves});
+  }else{
+    const fr=String(t.resumen||'').match(/[^.!?]+[.!?]+/g)||[t.resumen||''];
+    for(let i=0;i<fr.length;i+=2)sl.push({t:i?'Sigue':'De qué trata',ico:i?'libroA':icoDe(t),d:fr.slice(i,i+2).join(' ').trim()});
+    if(t.insignias)sl.push({t:'Así se ven',ico:'estrella',d:'Fíjate en la pieza y en cuántas hay.',ins:['General','Coronel','Capitán','Intendente']});
+  }
+  const est=(t.estrategia||[]).slice(0,2);
+  if(est.length)sl.push({t:'Cómo aprenderlo',ico:'estrella',d:est[0].t+': '+est[0].d+(est[1]?' '+est[1].t+': '+est[1].d:'')});
+  const tj=(t.tarjetas||[]).filter(c=>c.a.length<=90).slice(0,5);
+  if(!t.aprende&&!e&&tj.length)sl.push({t:'Datos clave',ico:'tarjeta',d:'Repasa estos datos antes de practicar:',lista:tj.map(c=>c.q.replace(/[¿?]/g,'')+': '+c.a)});
+  return sl;
+}
+function htmlSlide(t,sl,i,n){
+  const c=colorDe(t);
+  return `<div class="slide" style="--uc:${c}"><div class="sltop">${escena(sl.ico||icoDe(t),c,260,t.id+i)}</div>
+    <div class="ltipo">Aprende · ${i+1} de ${n}</div><h2 class="slt">${esc(sl.t)}</h2><p class="sld">${esc(sl.d)}</p>${visualDe(sl)}</div>`;
+}
+function panelAprende(t,p){
+  const sl=slidesDe(t);
+  p.innerHTML=sl.map((s,i)=>`<section class="card" style="margin-top:${i?12:0}px">${htmlSlide(t,s,i,sl.length)}</section>`).join('')+
+   `<div class="row" style="margin-top:14px"><button class="btn" id="oirA">Escuchar</button><button class="btn fill" id="aLec">Practicar</button></div>`;
+  $('#oirA').onclick=ev=>leer(sl.map(s=>s.t+'. '+s.d+(s.lista?' '+s.lista.join('. '):'')).join('. '),ev.target);
+  $('#aLec').onclick=()=>{location.hash='l-'+t.id};
+}
+
+/* ================= Reproductor de lecciones (sin vidas) ================= */
 let LEC=null;
+function ejInsig(t,nm){const o=opcionesIns(nm);return {k:'insq',tema:t,tipo:'¿Qué grado es?',nombre:nm,o:o,c:o.indexOf(nm),e:pistaIns(nm)}}
 function verLeccion(t,mixta){
   pararVoz();
   const ej=mixta?armaMixta():armaLeccion(t);
+  if(t&&t.insignias){mezcla(JERARQUIA).slice(0,2).forEach((nm,i)=>ej.splice(2+i*4,0,ejInsig(t,nm)))}
   if(!ej.length){aviso('Este tema aún no tiene ejercicios.');location.hash=t?'t-'+t.id:'';return}
-  LEC={t:t,mixta:!!mixta,ej:ej,i:0,total:ej.length,bien:0,err:0,vidas:5,xp0:S.xp,falladas:new Set()};
-  pintaEj();
+  LEC={t:t,mixta:!!mixta,ej:ej,i:0,total:ej.length,bien:0,prim:0,err:0,racha:0,xp0:S.xp,falladas:new Set(),sl:t?slidesDe(t):[],s:0};
+  if(!t)LEC.s=0,LEC.sl=[];
+  LEC.s=LEC.sl.length?0:-1;
+  LEC.s<0?pintaEj():pintaSlide();
 }
 function salirLeccion(){
   if(LEC&&LEC.i>0&&LEC.i<LEC.ej.length&&!confirm('¿Salir de la lección? Perderás el avance de esta lección.'))return;
   const t=LEC&&LEC.t;LEC=null;location.hash=t?'':'repasar';
 }
+function pintaSlide(){
+  const L=LEC,sl=L.sl,i=L.s,t=L.t,n=sl.length;
+  const pct=Math.round(100*(i+1)/n);
+  app.innerHTML=`<div class="lhead"><button class="x" id="lx" aria-label="Salir">${ico('x',26,2.6)}</button><div class="lbar" style="background:var(--soft)"><span style="width:${pct}%;background:var(--green)"></span></div><span class="vidas" style="color:var(--green)">${ico('libroA',22)}</span></div>`+htmlSlide(t,sl[i],i,n);
+  $('#lx').onclick=salirLeccion;
+  const ult=i>=n-1,skip=estrellas(t)>0&&!ult;
+  pie(`<div class="row">${i>0?'<button class="btn" id="sAnt" style="flex:0 0 auto">Atrás</button>':''}<button class="btn wide fill" id="sSig" style="flex:1">${ult?'¡A practicar!':'Siguiente'}</button></div>${skip?'<button class="btn sm" id="sSkip" style="border:0;box-shadow:none;justify-self:center">Ya lo sé, ir a las preguntas</button>':''}`);
+  $('#sSig').onclick=()=>{if(ult){L.s=-1;una('ap:'+t.id,10,'explicación leída');pintaEj()}else{L.s++;pintaSlide()}window.scrollTo(0,0)};
+  const a=$('#sAnt');if(a)a.onclick=()=>{L.s--;pintaSlide();window.scrollTo(0,0)};
+  const k=$('#sSkip');if(k)k.onclick=()=>{L.s=-1;pintaEj()};
+  $('#sSig').focus();
+}
 function cabezaLec(){
   const pct=Math.round(100*LEC.bien/LEC.total);
-  return `<div class="lhead"><button class="x" id="lx" aria-label="Salir de la lección">${ico('x',26,2.6)}</button><div class="lbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><span class="vidas" aria-label="${LEC.vidas} vidas">${corazonF(24)}${LEC.vidas}</span></div>`;
+  return `<div class="lhead"><button class="x" id="lx" aria-label="Salir de la lección">${ico('x',26,2.6)}</button><div class="lbar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${pct}%"></span></div><span class="vidas" style="color:#F0612E" aria-label="${LEC.racha} seguidas">${ico('fuego',22)}${LEC.racha}</span></div>`;
 }
 function pie(html,cls){let p=$('#pie');if(!p){p=document.createElement('div');p.id='pie';document.body.appendChild(p)}p.className='pie'+(cls?' '+cls:'');p.innerHTML='<div class="in">'+html+'</div>'}
 function quitaPie(){const p=$('#pie');if(p)p.remove()}
 function pintaEj(){
   if(!LEC)return;
-  if(LEC.vidas<=0)return finLeccion(false);
-  if(LEC.i>=LEC.ej.length)return finLeccion(true);
-  const x=LEC.ej[LEC.i];
+  if(LEC.i>=LEC.ej.length)return finLeccion();
+  window.scrollTo(0,0);
+  const x=LEC.ej[LEC.i],c=colorDe(x.tema);
   let cuerpo='';
   const etiqueta=`<div class="ltipo">${esc(x.tipo)}${LEC.mixta?' · '+esc(x.tema.titulo):''}${LEC.falladas.has(x)?' · otra vez':''}</div>`;
-  if(x.k==='mc'||x.k==='hueco'){
-    const pregunta=x.k==='mc'?`<div class="lq dialogo">${masc(64,'guino')}<div class="burbuja">${esc(x.q)}</div></div>`
-      :`<div class="lq" style="font-weight:500;font-size:20px">${esc(x.antes)} <span class="hueco" id="hv">____</span> ${esc(x.despues)}</div>`;
+  const ilus=LEC.i%3===1;
+  if(x.k==='mc'||x.k==='hueco'||x.k==='insq'){
+    let pregunta;
+    if(x.k==='insq')pregunta=`<div class="lq" style="text-align:center"><div class="insbig">${insig(x.nombre,240,true)}</div></div>`;
+    else if(x.k==='hueco')pregunta=`<div class="lq" style="font-weight:500;font-size:20px">${esc(x.antes)} <span class="hueco" id="hv">____</span> ${esc(x.despues)}</div>`;
+    else if(ilus)pregunta=`<div class="ilq">${escena(icoDe(x.tema),c,200,x.q)}</div><div class="lq">${esc(x.q)}</div>`;
+    else pregunta=`<div class="lq dialogo">${masc(64,'guino')}<div class="burbuja">${esc(x.q)}</div></div>`;
     cuerpo=pregunta+`<div class="ops">${x.o.map((o,k)=>`<button class="op" data-k="${k}"><span class="k">${k+1}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
   }else if(x.k==='vf'){
-    cuerpo=`<div class="lq dialogo">${masc(64,'guino')}<div class="burbuja">${esc(x.q)}<div style="margin-top:8px;font-weight:500;color:var(--muted);font-size:16px">Respuesta: <span style="color:var(--ink)">${esc(x.a)}</span></div></div></div><div class="ops" style="grid-template-columns:1fr 1fr"><button class="op" data-k="1" style="justify-content:center"><b>Verdadero</b></button><button class="op" data-k="0" style="justify-content:center"><b>Falso</b></button></div>`;
+    cuerpo=`<div class="lq dialogo">${masc(64,'guino')}<div class="burbuja">${esc(x.q)}<div style="margin-top:8px;font-weight:500;color:var(--muted);font-size:16px">Respuesta: <span style="color:var(--ink)">${esc(x.a)}</span></div></div></div><div class="ops" style="grid-template-columns:1fr 1fr"><button class="op vfb" data-k="1">${ico('check',26,3)}<b>Verdadero</b></button><button class="op vfb" data-k="0">${ico('x',26,3)}<b>Falso</b></button></div>`;
   }else if(x.k==='par'){
     x._izq=x._izq||mezcla(x.pares.map((p,i)=>i));x._der=x._der||mezcla(x.pares.map((p,i)=>i));
-    cuerpo=`<div class="lq">Toca un elemento de cada columna para unirlos.</div><div class="pares">${x._izq.map((i,n)=>`<button class="op" data-l="${i}">${esc(x.pares[i][0])}</button><button class="op" data-r="${x._der[n]}">${esc(x.pares[x._der[n]][1])}</button>`).join('')}</div>`;
+    cuerpo=`<div class="ilq">${escena('red',c,180,'par'+x.tema.id)}</div><div class="lq">Toca un elemento de cada columna para unirlos.</div><div class="pares">${x._izq.map((i,n)=>`<button class="op" data-l="${i}">${esc(x.pares[i][0])}</button><button class="op" data-r="${x._der[n]}">${esc(x.pares[x._der[n]][1])}</button>`).join('')}</div>`;
   }else if(x.k==='ord'){
     x._mez=x._mez||mezcla(x.items.map((_,i)=>i));
-    cuerpo=`<div class="lq">${esc(x.q)}</div><div class="armado" id="arm" aria-live="polite"></div><div class="chips" id="fich">${x._mez.map(i=>`<button class="ficha" data-i="${i}">${esc(x.items[i])}</button>`).join('')}</div>`;
+    cuerpo=`<div class="ilq">${escena('ciclo',c,180,'ord'+x.q)}</div><div class="lq">${esc(x.q)}</div><div class="armado" id="arm" aria-live="polite"></div><div class="chips" id="fich">${x._mez.map(i=>`<button class="ficha" data-i="${i}">${esc(x.items[i])}</button>`).join('')}</div>`;
   }
   app.innerHTML=cabezaLec()+etiqueta+cuerpo;
   $('#lx').onclick=salirLeccion;
   pie('<button class="btn wide fill" id="comp" disabled>Comprobar</button>');
   let sel=null;
   const comp=$('#comp');
-  if(x.k==='mc'||x.k==='hueco'||x.k==='vf'){
+  if(x.k==='mc'||x.k==='hueco'||x.k==='vf'||x.k==='insq'){
     app.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
       app.querySelectorAll('.op').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');sel=+b.dataset.k;comp.disabled=false;
       if(x.k==='hueco')$('#hv').textContent=x.o[sel];
@@ -2780,27 +3010,26 @@ function pintaEj(){
       const bl=app.querySelector('[data-l="'+L+'"]'),br=app.querySelector('[data-r="'+R+'"]');
       if(L===R){bl.classList.add('ok');br.classList.add('ok');setTimeout(()=>{bl.classList.add('fuera');br.classList.add('fuera');bl.disabled=br.disabled=true;bl.classList.remove('ok');br.classList.remove('ok')},350);hechos++;
         if(hechos===x.pares.length)setTimeout(()=>responde(!fallo,fallo?'Tuviste un error al unir. Repasa estas parejas.':'Todas las parejas unidas.'),450)}
-      else{bl.classList.add('bad');br.classList.add('bad');if(!fallo){fallo=true;LEC.vidas--;app.querySelector('.vidas').innerHTML=corazonF(24)+LEC.vidas}
-        setTimeout(()=>{bl.classList.remove('bad');br.classList.remove('bad')},450)}
+      else{bl.classList.add('bad');br.classList.add('bad');fallo=true;setTimeout(()=>{bl.classList.remove('bad');br.classList.remove('bad')},450)}
       app.querySelectorAll('.pares .op').forEach(o=>o.setAttribute('aria-pressed','false'));L=R=null;
     };
     app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-l]').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');L=+b.dataset.l;prueba()});
     app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-r]').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');R=+b.dataset.r;prueba()});
-    x._parFallo=()=>fallo;
   }
 }
 const ANIMO_OK=['¡Excelente!','¡Muy bien!','¡Correcto!','¡Así se hace!','¡Perfecto!'];
+const ANIMO_MAL=['Casi. Mira la respuesta:','No pasa nada. Era:','Sigue intentando. Era:'];
 function responde(bien,sol){
   const x=LEC.ej[LEC.i];
-  if(bien)LEC.bien++
+  if(bien){LEC.bien++;LEC.racha++;if(!LEC.falladas.has(x))LEC.prim++}
   else{
-    if(x.k!=='par')LEC.vidas--;LEC.err++;
-    if(!LEC.falladas.has(x)){LEC.falladas.add(x);LEC.ej.push(x)}
-    else LEC.bien++;
+    LEC.err++;LEC.racha=0;
+    if(!LEC.falladas.has(x)){LEC.falladas.add(x);LEC.ej.push(x)}else LEC.bien++;
   }
   try{navigator.vibrate&&navigator.vibrate(bien?30:[60,40,60])}catch(e){}
-  pie(`<div class="msg">${bien?ico('check',30,3):ico('x',30,3)}<div><b>${bien?ANIMO_OK[Math.floor(Math.random()*ANIMO_OK.length)]:'Respuesta correcta:'}</b><div class="det">${esc(sol)}</div></div></div><button class="btn wide ${bien?'okb':'badb'}" id="cont">Continuar</button>`,bien?'ok':'bad');
-  const v=app.querySelector('.vidas');if(v)v.innerHTML=corazonF(24)+LEC.vidas;
+  const extra=bien&&LEC.racha>=3?' '+LEC.racha+' seguidas':'';
+  pie(`<div class="msg">${masc(58,bien?'feliz':'triste')}<div><b>${bien?ANIMO_OK[Math.floor(Math.random()*ANIMO_OK.length)]+extra:ANIMO_MAL[Math.floor(Math.random()*ANIMO_MAL.length)]}</b><div class="det">${esc(sol)}</div>${!bien?'<div class="det small" style="margin-top:4px">Esta pregunta volverá al final.</div>':''}</div></div><button class="btn wide ${bien?'okb':'badb'}" id="cont">Continuar</button>`,bien?'ok':'bad');
+  const v=app.querySelector('.vidas');if(v)v.innerHTML=ico('fuego',22)+LEC.racha;
   const c=$('#cont');c.focus();c.onclick=()=>{LEC.i++;pintaEj()};
 }
 function confeti(){
@@ -2810,25 +3039,19 @@ function confeti(){
   for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.6)+'s';c.appendChild(s)}
   document.body.appendChild(c);setTimeout(()=>c.remove(),2800);
 }
-function finLeccion(gana){
+function finLeccion(){
   quitaPie();
   const L=LEC,t=L.t;
-  if(!gana){
-    app.innerHTML=`<div class="fin">${masc(150,'triste')}<h2>Te quedaste sin vidas</h2><p class="lead" style="max-width:420px">No pasa nada. Repasa las tarjetas del tema y vuelve a intentarlo. Cada intento te ayuda a recordar.</p>
-      <div class="grid" style="width:100%;max-width:420px"><button class="btn fill wide" id="otra">Intentar otra vez</button>${t?'<button class="btn wide" id="est">Estudiar el tema</button>':''}<button class="btn wide" id="vol">Volver</button></div></div>`;
-    $('#otra').onclick=()=>verLeccion(t,L.mixta);
-    if(t)$('#est').onclick=()=>{LEC=null;tabActual='tarjetas';location.hash='t-'+t.id};
-    $('#vol').onclick=()=>{LEC=null;location.hash=t?'':'repasar'};
-    return;
-  }
-  const prec=Math.round(100*L.total/(L.total+L.err));
+  const prec=Math.round(100*L.prim/L.total);
   S.lv=S.lv||{};
   let e0=0,e1=0;
+  /* Cada práctica da XP según los aciertos a la primera. Los premios extra son de una sola vez. */
+  if(L.prim)dar(L.prim*3,'práctica');
   if(t){
     e0=estrellas(t);e1=Math.min(5,e0+1);S.lv[t.id]=Math.max(e0,e1);
     if(!S.repaso[t.id]){S.repaso[t.id]={stage:0,next:suma(hoy(),INTERVALOS[0])};una('st:'+t.id,15,'tema empezado')}
     else if(toca(t)){const s=S.repaso[t.id].stage+1;S.repaso[t.id]={stage:s,next:suma(hoy(),INTERVALOS[Math.min(s,INTERVALOS.length-1)])};S.nrep=(S.nrep||0)+1;dar(30,'repaso hecho')}
-    if(e1>e0)una('lv:'+t.id+':'+e1,30,'lección completada');
+    if(e1>e0)una('lv:'+t.id+':'+e1,30,'estrella nueva');
     if(!L.err)una('pf:'+t.id,20,'lección perfecta');
   }else{
     TEMAS.filter(x=>toca(x)&&L.ej.some(y=>y.tema===x)).forEach(x=>{const s=S.repaso[x.id].stage+1;S.repaso[x.id]={stage:s,next:suma(hoy(),INTERVALOS[Math.min(s,INTERVALOS.length-1)])};S.nrep=(S.nrep||0)+1});
@@ -2838,11 +3061,11 @@ function finLeccion(gana){
   const ganado=S.xp-L.xp0;
   app.innerHTML=`<div class="fin">${masc(150,'feliz')}<h2>${L.err?'¡Lección completada!':'¡Lección perfecta!'}</h2>
     ${t?`<div style="display:flex;gap:4px">${[1,2,3,4,5].map(k=>estrellaF(34,k<=e1)).join('')}</div><p class="lead" style="margin:0">${esc(t.titulo)} · ${e1} de 5 estrellas</p>`:'<p class="lead" style="margin:0">Práctica mixta de tus temas</p>'}
-    <div class="kpis"><div class="kpi" style="--kc:#F5A300"><div class="kt">XP</div><div class="kv">+${ganado}</div></div><div class="kpi" style="--kc:#12A150"><div class="kt">Precisión</div><div class="kv">${prec}%</div></div><div class="kpi" style="--kc:#FF6B4A"><div class="kt">Racha</div><div class="kv">${racha()}</div></div></div>
-    ${ganado===0?'<p class="small" style="margin:0">Esta lección ya dio su XP. Sigue con otro tema para ganar más.</p>':''}
-    <div class="grid" style="width:100%;max-width:420px">${t&&e1<5?'<button class="btn fill wide" id="otra">Siguiente lección</button>':''}<button class="btn wide ${t&&e1<5?'':'fill'}" id="vol">Continuar</button></div></div>`;
+    <div class="kpis"><div class="kpi" style="--kc:#F5A300"><div class="kt">XP</div><div class="kv">+${ganado}</div></div><div class="kpi" style="--kc:#12A150"><div class="kt">A la primera</div><div class="kv">${prec}%</div></div><div class="kpi" style="--kc:#FF6B4A"><div class="kt">Racha</div><div class="kv">${racha()}</div></div></div>
+    <p class="small" style="margin:0">${e1>=5?'Tema en oro. Sigue practicándolo para ganar XP y no olvidarlo.':'Cada práctica suma XP. ¡Practica y practica!'}</p>
+    <div class="grid" style="width:100%;max-width:420px"><button class="btn fill wide" id="otra">${t?(e1<5?'Siguiente lección':'Practicar otra vez'):'Otra práctica'}</button><button class="btn wide" id="vol">Continuar</button></div></div>`;
   confeti();
-  const o=$('#otra');if(o)o.onclick=()=>verLeccion(t,false);
+  $('#otra').onclick=()=>verLeccion(t,L.mixta);
   $('#vol').onclick=()=>{LEC=null;location.hash=t?'':'repasar'};
 }
 
@@ -2864,7 +3087,7 @@ function verRetos(){
   pararVoz();
   const ins=TEMAS.find(t=>t.id==='un-insignias')||TEMAS.find(t=>t.insignias);
   app.innerHTML=`<h2 style="font-size:28px">Retos</h2><p class="lead">Pon a prueba todo lo que sabes.</p>
-  <section class="hero" style="margin-top:14px;background:linear-gradient(135deg,#E5484D,#FF6B4A)"><div class="mas">${ico('espadas',70,2)}</div><div style="position:relative;z-index:1"><h2>Batalla del jefe</h2><p>10 preguntas de todos los temas y 3 vidas. Victorias: ${S.jefe||0}.</p><button class="btn" id="jefe">Pelear</button></div></section>
+  <section class="hero" style="margin-top:14px;background:linear-gradient(135deg,#E5484D,#FF6B4A)"><div class="mas">${ico('espadas',70,2)}</div><div style="position:relative;z-index:1"><h2>Batalla del jefe</h2><p>10 preguntas de todos los temas. Acierta 7 para vencerlo. Victorias: ${S.jefe||0}.</p><button class="btn" id="jefe">Pelear</button></div></section>
   <section class="hero" style="margin-top:14px;background:linear-gradient(135deg,#F5A300,#FF8A3D)"><div class="mas">${insig('Coronel',96)}</div><div style="position:relative;z-index:1"><h2>Insignias</h2><p>Explora, adivina y ordena las insignias de grado.</p><button class="btn" id="ins">Jugar</button></div></section>
   <section class="hero" style="margin-top:14px;background:linear-gradient(135deg,#7C5CFF,#2E5BFF)"><div class="mas">${ico('ciclo',70,2)}</div><div style="position:relative;z-index:1"><h2>Práctica mixta</h2><p>Preguntas al azar de los temas que ya empezaste.</p><button class="btn" id="mix">Empezar</button></div></section>`;
   $('#jefe').onclick=()=>{location.hash='jefe'};

@@ -6,7 +6,8 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 - El usuario dice los temas que le tocan y tú los agregas con estrategias de estudio. Los textos se muestran completos, no solo en audio.
 - Cada tema es un objeto del arreglo `TEMAS` (se agregan antes de `/*__NUEVOS_TEMAS__*/`).
   Campos: id, u (unidad del camino), ico (ícono: ver `ICO`), titulo, materia, resumen, notaTexto, ganchos, texto[] ("|" separa frases), estrategia[{t,d}], tarjetas[{q,a}], quiz[{q,o[],c,e}], ordenes[{titulo,items}], pares[[a,b]] (para el ejercicio de unir), insignias (rangos y un-insignias), pegar:true (el usuario pega la letra).
-- Las lecciones (tipo app de idiomas) se generan solas desde quiz, tarjetas, pares, ordenes y texto: 8–9 ejercicios, 5 vidas, 5 estrellas por tema (`S.lv`).
+- Cada lección empieza con pantallas "Aprende" (bloque `APR`: {t,d,ico,lista[],num[[cifra,texto]],col[[nombre,#color]],ins[rangos]}); si un tema no tiene, se arman solas con ENT, resumen, estrategia y tarjetas. Al escribir un tema nuevo, agrégale su entrada en `APR`.
+- Luego vienen las preguntas, generadas desde quiz, tarjetas, pares, ordenes y texto (más insignias si aplica). SIN vidas: lo que se falla vuelve al final. 5 estrellas por tema (`S.lv`).
 - `tipo`: 'memoria' (por defecto: pestaña Texto con frase por frase y huecos), 'entender' o 'mixto'. Los temas de entender y mixtos se definen en el bloque `ENT` (idea, simple, ejemplo, ojo, claves[]) y usan la pestaña Entender.
 - No reproducir letras de himnos ni canciones: el usuario las pega desde su material (`pegar:true`, guardadas en `S.letras`).
 - Las insignias de rangos son dibujos propios basados en la descripción de la Res. 3372 de 2009 (generales: estrellas de 10 puntas; superiores: barras con laurel; subalternos: barras; nivel ejecutivo: estrella + barras, y ángulos desde Intendente Jefe). No son la imagen oficial.
@@ -17,7 +18,7 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 - `speechSynthesis` no funciona en el visor de la app de Claude; sí en un navegador normal.
 - Móvil primero, modo claro/oscuro, `prefers-reduced-motion`. Rutas por hash: `#` camino, `#t-<id>` estudiar, `#l-<id>` lección, `#mixta`, `#repasar`, `#retos`, `#perfil`, `#mas`, `#jefe`.
 - Diseño: paleta cobalto #2E5BFF, girasol #F5A300, verde #12A150, rojo #E5484D; letra Lexend; mascota propia (cachorro con gorra, SVG original). No usar escudos ni logos oficiales.
-- Juego: XP (`XPF=0.4`), 15 rangos, logros, racha y batalla del jefe. Los premios son de una sola vez para evitar abusos.
+- Juego: XP (`XPF=0.4`), curva `cumXP=80*n*(n-1)` (el usuario pidió que cueste más subir), 15 rangos, logros, racha y batalla del jefe sin vidas (gana con 70 %). Cada práctica da XP por aciertos a la primera (el usuario quiere practicar y practicar); los bonos (estrella nueva, perfecta, jefe del día) son de una sola vez.
 
 ## Verificar antes de entregar
 Extraer los `<script>` y correr `node --check`; probar con Playwright que todos los temas y pestañas se pinten sin errores.
