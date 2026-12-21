@@ -5,22 +5,26 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 ## Cómo trabajar
 - El usuario dice los temas que le tocan y tú los agregas con estrategias de estudio. Los textos se muestran completos, no solo en audio.
 - Cada tema es un objeto del arreglo `TEMAS` (se agregan antes de `/*__NUEVOS_TEMAS__*/`).
-  Campos: id, u (unidad), titulo, materia, resumen, notaTexto, ganchos, texto[] ("|" separa frases), estrategia[{t,d}], tarjetas[{q,a}], quiz[{q,o[],c,e}], ordenes[{titulo,items}], insignias (solo 'rangos'), pegar:true (el usuario pega la letra).
+  Campos: id, u (unidad del camino), ico (ícono: ver `ICO`), titulo, materia, resumen, notaTexto, ganchos, texto[] ("|" separa frases), estrategia[{t,d}], tarjetas[{q,a}], quiz[{q,o[],c,e}], ordenes[{titulo,items}], pares[[a,b]] (para el ejercicio de unir), insignias (rangos y un-insignias), pegar:true (el usuario pega la letra).
+- Las lecciones (tipo app de idiomas) se generan solas desde quiz, tarjetas, pares, ordenes y texto: 8–9 ejercicios, 5 vidas, 5 estrellas por tema (`S.lv`).
 - `tipo`: 'memoria' (por defecto: pestaña Texto con frase por frase y huecos), 'entender' o 'mixto'. Los temas de entender y mixtos se definen en el bloque `ENT` (idea, simple, ejemplo, ojo, claves[]) y usan la pestaña Entender.
 - No reproducir letras de himnos ni canciones: el usuario las pega desde su material (`pegar:true`, guardadas en `S.letras`).
-- Las insignias de rangos son dibujos propios, no oficiales.
+- Las insignias de rangos son dibujos propios basados en la descripción de la Res. 3372 de 2009 (generales: estrellas de 10 puntas; superiores: barras con laurel; subalternos: barras; nivel ejecutivo: estrella + barras, y ángulos desde Intendente Jefe). No son la imagen oficial.
 
 ## Restricciones técnicas
 - Un solo HTML, sin build. Solo CDNs/Google Fonts permitidos por la CSP.
 - Progreso en localStorage (clave `centro-estudio-v1`) dentro de try/catch.
 - `speechSynthesis` no funciona en el visor de la app de Claude; sí en un navegador normal.
-- Móvil primero, modo claro/oscuro, `prefers-reduced-motion`. Rutas por hash: `#t-<id>`, `#jefe`.
+- Móvil primero, modo claro/oscuro, `prefers-reduced-motion`. Rutas por hash: `#` camino, `#t-<id>` estudiar, `#l-<id>` lección, `#mixta`, `#repasar`, `#retos`, `#perfil`, `#mas`, `#jefe`.
+- Diseño: paleta cobalto #2E5BFF, girasol #F5A300, verde #12A150, rojo #E5484D; letra Lexend; mascota propia (cachorro con gorra, SVG original). No usar escudos ni logos oficiales.
 - Juego: XP (`XPF=0.4`), 15 rangos, logros, racha y batalla del jefe. Los premios son de una sola vez para evitar abusos.
 
 ## Verificar antes de entregar
 Extraer los `<script>` y correr `node --check`; probar con Playwright que todos los temas y pestañas se pinten sin errores.
 
 ## Pendiente
+- Inicio de sesión por usuario y cuenta de administrador (aprobar, denegar, bloquear). Plan: Firebase Auth + Firestore y publicar en GitHub Pages; el artefacto de Claude no lo permite.
+- Fuentes ya cargadas: Reglamento de Doctrina (Res. 1528/2024), Guarnición (Res. 0242/2023), Uniformes (Res. 3372/2009), Bienestar (Res. 1572/2023) y presentación de Régimen Institucional.
 - Horario de la próxima semana (el de la semana 7-13 dic ya pasó).
 - Confirmar con el instructor: Decreto 113 (2022 o 2023), Decreto 0446 de 1950 citado para dos escuelas, y la diapositiva de "13 tipos de unidades" que muestra 4.
 - Versión del Código de Ética ("oficiosamente" o "ilegalmente").
