@@ -283,6 +283,34 @@ textarea.meta{min-height:70px;resize:vertical}
 .st{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--surface)}
 .st b{font-size:20px;display:block;line-height:1.1}
 .st span{font-size:13px;color:var(--muted)}
+
+#acceso{display:none}
+body.cerrado>*:not(#acceso):not(#toast):not(script){display:none!important}
+body.cerrado #acceso{display:block;min-height:100vh;min-height:100dvh;background:var(--bg)}
+.acc{max-width:440px;margin:0 auto;padding:36px 20px 48px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.acc h1{font-family:var(--display);font-size:28px;margin:4px 0 0;line-height:1.15}
+.acc .lead{margin:0;font-size:17px}
+.acc-tabs{display:flex;gap:8px;margin:6px 0 2px}
+.acc-form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}
+.acc-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:16px}
+.acc-form .meta{font-size:17px;min-height:52px}
+.acc-pw{display:flex;gap:8px;align-items:center}
+.acc-pw .meta{flex:1}
+.acc-pw .btn{flex:0 0 auto}
+.acc-err{min-height:22px;margin:0;color:var(--bad);font-weight:700;font-size:15px}
+.acc-err.ok{color:var(--ok)}
+.acc-quien{width:100%;text-align:left}
+.acc-salir{margin-top:6px}
+.acc-spin{width:38px;height:38px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--green);animation:accg 1s linear infinite}
+@keyframes accg{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.acc-spin{animation:none}}
+.acc-admin{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:22px;border-color:var(--green)}
+.acc-admin b{font-size:18px}
+.acc-n{margin-left:auto;background:var(--bad);color:#fff;font-weight:800;border-radius:999px;min-width:30px;height:30px;display:grid;place-items:center;padding:0 8px}
+.acc-filtro{margin:14px 0}
+.acc-lista{display:flex;flex-direction:column;gap:10px}
+.acc-u{display:flex;flex-direction:column;gap:10px}
+.acc-u b{font-size:17px}
 </style>
 </head>
 <body>
@@ -319,6 +347,7 @@ textarea.meta{min-height:70px;resize:vertical}
 <div id="hoja" role="dialog" aria-modal="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modal"></div>
+<div id="acceso"></div>
 
 <script>
 /* ================= TEMAS =================
@@ -2241,13 +2270,13 @@ TEMAS.forEach(t=>{if(!t.pegar&&!(t.texto&&t.texto.length)&&(!t.tipo||t.tipo==='m
 
 <script>
 /* ================= Utilidades y estado ================= */
-const LS_KEY='centro-estudio-v1';
+let LS_KEY='centro-estudio-v1';
 let S={cards:{},repaso:{},blocks:{},notes:[],quiz:{},xp:0,dias:{},logros:{},hechos:{},once:{},jefe:0,nrep:0};
 try{const r=localStorage.getItem(LS_KEY);if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
 function letraATexto(raw){return String(raw||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>l.replace(/([,;:])\s+/g,'$1| ')).slice(0,200)}
 function hidrata(){TEMAS.forEach(t=>{if(t.pegar){t.texto=letraATexto(S.letras&&S.letras[t.id])}})}
 hidrata();
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}if(typeof programaSubida==='function')programaSubida()}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -3363,7 +3392,8 @@ function verPerfil(){
   </div></section>
   <section class="sec"><h2>Logros · ${Object.keys(S.logros).length} de ${LOGROS.length}</h2>${gridLogros()}</section>
   <section class="sec"><h2>Apariencia</h2><div class="row" id="temaB">${[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(([k,v])=>`<button class="btn sm" data-t="${k}" aria-pressed="${tema===k}">${v}</button>`).join('')}</div></section>
-  <p class="small" style="margin-top:20px">Tu progreso se guarda solo en este dispositivo y navegador.</p>`;
+  ${cuentaHTML()}`;
+  ligaCuenta();
   app.querySelectorAll('#temaB .btn').forEach(b=>b.onclick=()=>{S.tema=b.dataset.t;save();aplicaTema();verPerfil()});
 }
 function aplicaTema(){const t=S.tema;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
@@ -3373,7 +3403,7 @@ function gridLogros(){
 function verMas(){
   pararVoz();
   const ult=SEMANA.dias[SEMANA.dias.length-1].f;
-  app.innerHTML=`<h2 style="font-size:28px">Herramientas</h2><p class="lead">Temporizador de bloques, ideas pendientes y horario.</p>
+  app.innerHTML=`${adminHTML()}<h2 style="font-size:28px">Herramientas</h2><p class="lead">Temporizador de bloques, ideas pendientes y horario.</p>
   <section class="sec" id="tHueco"><h2>Temporizador</h2></section>
   <section class="sec"><h2>Pendientes</h2><div class="card"><p class="small" style="margin-top:0">Si en pleno bloque se te cruza una idea, anótala aquí y sigue. La revisas en la pausa.</p>
     <div class="row"><input class="meta" id="nota" type="text" maxlength="120" placeholder="Escribe la idea y toca Agregar" aria-label="Nueva nota"><button class="btn fill" id="addNota" style="flex:0 0 auto">Agregar</button></div><div id="notas"></div></div></section>
@@ -3385,9 +3415,10 @@ function verMas(){
 }
 const NAV=[['','Aprender','casa'],['repasar','Repasar','ciclo'],['retos','Retos','espadas'],['perfil','Perfil','usuario'],['mas','Más','menu']];
 function pintaNav(h){
-  let act=h.replace('#','');if(act.indexOf('t-')===0)act='';if(act==='jefe')act='retos';
+  let act=h.replace('#','');if(act.indexOf('t-')===0)act='';if(act==='jefe')act='retos';if(act==='admin')act='mas';
+  const np=typeof nPend==='function'?nPend():0;
   const due=TEMAS.filter(toca).length;
-  $('#nav').innerHTML=NAV.map(([k,n,i])=>`<a href="#${k}" ${act===k?'aria-current="page"':''}><span class="ni" style="position:relative">${ico(i,24)}${k==='repasar'&&due?'<span class="due-dot" style="top:-6px;right:0;width:18px;height:18px;font-size:11px;border-width:2px">'+due+'</span>':''}</span>${n}</a>`).join('');
+  $('#nav').innerHTML=NAV.map(([k,n,i])=>`<a href="#${k}" ${act===k?'aria-current="page"':''}><span class="ni" style="position:relative">${ico(i,24)}${(k==='repasar'&&due)||(k==='mas'&&np)?'<span class="due-dot" style="top:-6px;right:0;width:18px;height:18px;font-size:11px;border-width:2px">'+(k==='mas'?np:due)+'</span>':''}</span>${n}</a>`).join('');
 }
 LOGROS.push(
  {id:'l1',n:'Primera lección',d:'Termina tu primera lección.',ok:()=>(S.lecs||0)>=1},
@@ -3412,6 +3443,7 @@ function route(){
   else if(h==='#retos')verRetos();
   else if(h==='#perfil')verPerfil();
   else if(h==='#mas')verMas();
+  else if(h==='#admin')verAdmin();
   else if(h==='#mixta')verLeccion(null,true);
   else if(h.indexOf('#l-')===0&&t)verLeccion(t,false);
   else if(h.indexOf('#t-')===0&&t)verTema(t);
@@ -3419,8 +3451,251 @@ function route(){
   pintaNav(h);pintaHud();
   window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',route);
-pintaBloques();pintaT();route();
+</script>
+<script>
+/* ===== Cuentas con Firebase =====
+   Si NUBE_CFG es null, la página funciona sola, sin inicio de sesión (progreso solo en el dispositivo).
+   Para activar las cuentas, pega aquí la configuración web de tu proyecto de Firebase
+   (Consola de Firebase > Configuración del proyecto > Tus apps > SDK config). Ver GUIA-CUENTAS.md. */
+const NUBE_CFG=null;
+const NUBE_URL='https://payaresmiguel16.github.io/centro-de-estudio/';
+const FB_V='13.5.1';
+const PRUEBA=window.__NUBE_TEST||null;
+const CFG=PRUEBA?PRUEBA.cfg:NUBE_CFG;
+const N={on:!!CFG,f:null,auth:null,db:null,user:null,ficha:null,admin:false,dentro:false,lista:[],prog:{},unFicha:null,unLista:null,t:null,ultimo:'',registrando:false,confirma:''};
+const S_BASE=()=>({cards:{},repaso:{},blocks:{},notes:[],quiz:{},xp:0,dias:{},logros:{},hechos:{},once:{},jefe:0,nrep:0});
+let APP_LISTA=false;
+function arrancaApp(){
+  document.body.classList.remove('cerrado');
+  const a=$('#acceso');if(a)a.innerHTML='';
+  if(APP_LISTA){pintaBloques();pintaT();route();return}
+  APP_LISTA=true;window.addEventListener('hashchange',route);pintaBloques();pintaT();route();
+}
+function cierraApp(){document.body.classList.add('cerrado');window.scrollTo(0,0)}
+function nPend(){return N.admin?N.lista.filter(u=>u.estado==='pendiente').length:0}
+
+/* --- Pantallas de acceso --- */
+function pAcceso(html){cierraApp();$('#acceso').innerHTML='<div class="acc">'+html+'</div>'}
+function pCargando(t){pAcceso(masc(110,'feliz')+'<h1>'+esc(t||'Conectando…')+'</h1><div class="acc-spin" aria-hidden="true"></div>')}
+function pError(){
+  pAcceso(masc(110,'triste')+'<h1>No me pude conectar</h1><p class="lead">Revisa tu internet e intenta otra vez.</p>'+
+  '<button class="btn fill wide" id="aRe">Reintentar</button>'+
+  (NUBE_URL?'<p class="small">Si estás en otra copia de la página, abre la versión en línea:<br><a href="'+esc(NUBE_URL)+'" target="_blank" rel="noopener">'+esc(NUBE_URL)+'</a></p>':''));
+  $('#aRe').onclick=()=>location.reload();
+}
+function msgError(e){
+  const c=(e&&e.code)||'';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Correo o contraseña incorrectos.';
+  if(/email-already-in-use/.test(c))return 'Ese correo ya tiene cuenta. Toca “Entrar”.';
+  if(/weak-password/.test(c))return 'La contraseña necesita al menos 6 caracteres.';
+  if(/invalid-email|missing-email/.test(c))return 'Revisa el correo: no parece válido.';
+  if(/too-many-requests/.test(c))return 'Muchos intentos. Espera unos minutos.';
+  if(/network-request-failed|unavailable/.test(c))return 'Sin internet. Revisa tu conexión.';
+  if(/permission-denied/.test(c))return 'No tienes permiso para esto.';
+  return 'Algo salió mal. Intenta de nuevo.';
+}
+function pEntrar(modo,info){
+  modo=modo||'entrar';
+  const reg=modo==='pedir';
+  pAcceso(masc(100,reg?'guino':'feliz')+
+  '<h1>'+(reg?'Pide tu acceso':'Centro de Estudio')+'</h1>'+
+  '<p class="lead">'+(reg?'Llena tus datos.<br>El administrador aprueba tu cuenta.':'Entra con tu correo y tu contraseña.')+'</p>'+
+  '<div class="acc-tabs" role="tablist"><button class="btn sm" role="tab" id="aT1" aria-pressed="'+!reg+'">Entrar</button><button class="btn sm" role="tab" id="aT2" aria-pressed="'+reg+'">Pedir acceso</button></div>'+
+  '<form id="aF" class="acc-form" novalidate>'+
+  (reg?'<label>Nombre completo<input class="meta" id="aNom" autocomplete="name" maxlength="60" required></label>':'')+
+  '<label>Correo<input class="meta" id="aMail" type="email" autocomplete="email" inputmode="email" required></label>'+
+  '<label>Contraseña<span class="acc-pw"><input class="meta" id="aPw" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" minlength="6" required><button type="button" class="btn sm" id="aVer" aria-pressed="false">Ver</button></span></label>'+
+  (reg?'<p class="small" style="margin:0">Mínimo 6 caracteres.</p>':'')+
+  '<p class="acc-err" id="aErr" role="alert">'+(info?esc(info):'')+'</p>'+
+  '<button class="btn fill wide" id="aGo" type="submit">'+(reg?'Enviar solicitud':'Entrar')+'</button>'+
+  (reg?'':'<button class="btn sm" type="button" id="aOlv" style="margin:6px auto 0;border:0;box-shadow:none">Olvidé mi contraseña</button>')+
+  '</form>');
+  $('#aT1').onclick=()=>pEntrar('entrar');
+  $('#aT2').onclick=()=>pEntrar('pedir');
+  $('#aVer').onclick=e=>{const p=$('#aPw'),v=p.type==='password';p.type=v?'text':'password';e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Ocultar':'Ver'};
+  const err=t=>{const el=$('#aErr');el.textContent=t;el.classList.toggle('ok',false)};
+  if($('#aOlv'))$('#aOlv').onclick=async()=>{
+    const m=$('#aMail').value.trim();if(!m){err('Escribe tu correo arriba y toca otra vez “Olvidé mi contraseña”.');return}
+    try{await N.f.auth.sendPasswordResetEmail(N.auth,m);const el=$('#aErr');el.textContent='Te enviamos un correo para cambiar la contraseña. Revisa también “Spam”.';el.classList.add('ok')}catch(e){err(msgError(e))}
+  };
+  $('#aF').onsubmit=async ev=>{
+    ev.preventDefault();
+    const m=$('#aMail').value.trim(),p=$('#aPw').value,nom=reg?$('#aNom').value.trim().replace(/\s+/g,' '):'';
+    if(reg&&nom.length<2){err('Escribe tu nombre.');return}
+    if(!m){err('Escribe tu correo.');return}
+    if(p.length<6){err('La contraseña necesita al menos 6 caracteres.');return}
+    const b=$('#aGo');b.disabled=true;b.textContent=reg?'Enviando…':'Entrando…';
+    try{
+      if(reg){
+        N.registrando=true;
+        const c=await N.f.auth.createUserWithEmailAndPassword(N.auth,m,p);
+        try{await N.f.auth.updateProfile(c.user,{displayName:nom})}catch(e){}
+        await creaFicha(c.user,nom);
+        try{await N.f.auth.sendEmailVerification(c.user)}catch(e){}
+        N.registrando=false;
+        sesion(c.user);
+      }else{
+        await N.f.auth.signInWithEmailAndPassword(N.auth,m,p);
+      }
+    }catch(e){N.registrando=false;b.disabled=false;b.textContent=reg?'Enviar solicitud':'Entrar';err(msgError(e))}
+  };
+}
+function creaFicha(user,nom){
+  const F=N.f.fs;
+  return F.setDoc(F.doc(N.db,'usuarios',user.uid),{nombre:nom,correo:user.email,estado:'pendiente',creado:F.serverTimestamp()});
+}
+function pFicha(){
+  pAcceso(masc(100,'guino')+'<h1>Falta tu nombre</h1><p class="lead">Escríbelo para enviar tu solicitud.</p>'+
+  '<form id="aF" class="acc-form"><label>Nombre completo<input class="meta" id="aNom" maxlength="60" autocomplete="name"></label><p class="acc-err" id="aErr" role="alert"></p><button class="btn fill wide">Enviar solicitud</button></form>'+
+  '<button class="btn sm acc-salir" id="aSal">Cerrar sesión</button>');
+  $('#aF').onsubmit=async ev=>{ev.preventDefault();const nom=$('#aNom').value.trim().replace(/\s+/g,' ');if(nom.length<2){$('#aErr').textContent='Escribe tu nombre.';return}
+    try{await creaFicha(N.user,nom)}catch(e){$('#aErr').textContent=msgError(e)}};
+  $('#aSal').onclick=salir;
+}
+function pEstado(f){
+  const e=f.estado;
+  const txt={
+    pendiente:['guino','Solicitud enviada','El administrador tiene que aprobar tu cuenta.|Cuando la apruebe, esta pantalla se abre sola.'],
+    denegado:['triste','Tu solicitud fue denegada','Si crees que es un error, habla con el administrador.|Puedes pedir el acceso otra vez.'],
+    bloqueado:['triste','Tu acceso está bloqueado','El administrador bloqueó tu cuenta.|Si necesitas entrar, habla con el administrador.']
+  }[e]||['triste','Sin acceso','Habla con el administrador.'];
+  pAcceso(masc(110,txt[0])+'<h1>'+esc(txt[1])+'</h1>'+txt[2].split('|').map(s=>'<p class="lead">'+esc(s)+'</p>').join('')+
+  '<div class="card acc-quien"><b>'+esc(f.nombre||'')+'</b><div class="small">'+esc(f.correo||'')+'</div></div>'+
+  (e==='pendiente'&&N.user&&!N.user.emailVerified?'<p class="small">¿Eres el administrador? Abre el correo de confirmación que te llegó, toca el enlace y luego este botón.</p><button class="btn sm" id="aConf">Ya confirmé mi correo</button>':'')+
+  (e==='denegado'?'<button class="btn fill wide" id="aOtra">Pedir otra vez</button>':'')+
+  '<button class="btn sm acc-salir" id="aSal">Cerrar sesión</button>');
+  if($('#aOtra'))$('#aOtra').onclick=async()=>{const F=N.f.fs;try{await F.updateDoc(F.doc(N.db,'usuarios',N.user.uid),{estado:'pendiente',cambio:F.serverTimestamp()})}catch(e){aviso(msgError(e))}};
+  if($('#aConf'))$('#aConf').onclick=()=>sesion(N.auth.currentUser);
+  $('#aSal').onclick=salir;
+}
+
+/* --- Sesión --- */
+async function sesion(user){
+  if(N.unFicha){N.unFicha();N.unFicha=null}
+  if(N.unLista){N.unLista();N.unLista=null}
+  N.user=user;N.admin=false;N.ficha=null;N.lista=[];
+  if(!user){N.dentro=false;LS_KEY='centro-estudio-v1';pEntrar();return}
+  if(N.registrando)return;
+  pCargando('Revisando tu cuenta…');
+  const F=N.f.fs;
+  try{if(!user.emailVerified){await user.reload();await user.getIdToken(true)}}catch(e){}
+  try{await F.getDocs(F.query(F.collection(N.db,'usuarios'),F.limit(1)));N.admin=true}catch(e){N.admin=false}
+  if(N.user!==user)return;
+  N.unFicha=F.onSnapshot(F.doc(N.db,'usuarios',user.uid),async d=>{
+    if(!d.exists()){
+      if(N.admin){try{await creaFicha(user,user.displayName||'Administrador')}catch(e){}return}
+      N.ficha=null;N.dentro=false;pFicha();return;
+    }
+    N.ficha=d.data();
+    if(N.admin&&N.ficha.estado!=='aprobado'){try{await F.updateDoc(d.ref,{estado:'aprobado',cambio:F.serverTimestamp()})}catch(e){}}
+    if(N.ficha.estado==='aprobado'||N.admin){if(!N.dentro)await entra(user)}
+    else{if(N.dentro)aviso('Tu acceso cambió.');N.dentro=false;clearTimeout(N.t);pEstado(N.ficha)}
+  },()=>pError());
+  if(N.admin){
+    N.unLista=F.onSnapshot(F.collection(N.db,'usuarios'),q=>{
+      N.lista=q.docs.map(x=>Object.assign({uid:x.id},x.data()));
+      if(N.dentro){pintaNav(location.hash);if(location.hash==='#admin')verAdmin(true)}
+    },()=>{});
+  }
+}
+async function entra(user){
+  N.dentro=true;
+  pCargando('Cargando tu progreso…');
+  const F=N.f.fs,uid=user.uid;
+  LS_KEY='centro-estudio-v1-'+uid;
+  let local=null,nube=null;
+  try{const r=localStorage.getItem(LS_KEY);if(r)local=JSON.parse(r)}catch(e){}
+  if(!local){try{if(!localStorage.getItem('centro-estudio-v1-dueno')){const v=localStorage.getItem('centro-estudio-v1');if(v)local=JSON.parse(v);localStorage.setItem('centro-estudio-v1-dueno',uid)}}catch(e){}}
+  try{const d=await F.getDoc(F.doc(N.db,'progreso',uid));if(d.exists())nube=JSON.parse(d.data().s)}catch(e){}
+  if(N.user!==user||!N.dentro)return;
+  const usaNube=nube&&(!local||(nube.xp||0)>=(local.xp||0));
+  const elegido=usaNube?nube:(local||{});
+  Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,S_BASE(),elegido);
+  hidrata();aplicaTema();
+  N.ultimo=usaNube?JSON.stringify(S):'';
+  try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}
+  if(!usaNube)sube();
+  arrancaApp();
+}
+function programaSubida(){if(!N.dentro)return;clearTimeout(N.t);N.t=setTimeout(sube,2500)}
+async function sube(){
+  clearTimeout(N.t);
+  if(!N.dentro||!N.user)return;
+  const s=JSON.stringify(S);if(s===N.ultimo)return;
+  const F=N.f.fs;
+  try{await F.setDoc(F.doc(N.db,'progreso',N.user.uid),{s,xp:Math.round(S.xp||0),nivel:nivelDe(S.xp||0),t:F.serverTimestamp()});N.ultimo=s}catch(e){}
+}
+async function salir(){
+  try{await sube()}catch(e){}
+  N.dentro=false;clearTimeout(N.t);
+  history.replaceState(null,'',location.pathname+location.search);
+  try{await N.f.auth.signOut(N.auth)}catch(e){}
+}
+async function iniciaNube(){
+  pCargando();
+  const U='https://www.gstatic.com/firebasejs/'+FB_V+'/';
+  try{
+    const [app,auth,fs]=await Promise.all([import(U+'firebase-app.js'),import(U+'firebase-auth.js'),import(U+'firebase-firestore.js')]);
+    N.f={app,auth,fs};
+    const a=app.initializeApp(CFG);
+    N.auth=auth.getAuth(a);N.db=fs.getFirestore(a);
+    try{N.auth.languageCode='es'}catch(e){}
+    if(PRUEBA&&PRUEBA.emu){auth.connectAuthEmulator(N.auth,'http://127.0.0.1:9099',{disableWarnings:true});fs.connectFirestoreEmulator(N.db,'127.0.0.1',8080)}
+    auth.onAuthStateChanged(N.auth,u=>{sesion(u)});
+  }catch(e){pError()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sube()});
+window.addEventListener('pagehide',()=>{sube()});
+
+/* --- Partes de la app que cambian con las cuentas --- */
+function cuentaHTML(){
+  if(!N.on||!N.user)return '<p class="small" style="margin-top:20px">Tu progreso se guarda solo en este dispositivo y navegador.</p>';
+  const nom=(N.ficha&&N.ficha.nombre)||N.user.displayName||'';
+  return '<section class="sec"><h2>Tu cuenta</h2><div class="card"><b>'+esc(nom)+'</b>'+(N.admin?' <span class="tag">Administrador</span>':'')+
+  '<div class="small">'+esc(N.user.email||'')+'</div><p class="small">Tu progreso se guarda en tu cuenta. Si entras desde otro celular, lo encuentras igual.</p>'+
+  '<button class="btn" id="bSalir">Cerrar sesión</button></div></section>';
+}
+function ligaCuenta(){const b=$('#bSalir');if(b)b.onclick=salir}
+function adminHTML(){
+  if(!N.admin)return '';
+  const n=nPend();
+  return '<a class="card acc-admin" href="#admin">'+masc(56,n?'guino':'feliz')+'<div><b>Administrar compañeros</b><div class="small">'+(n?n+(n===1?' solicitud nueva':' solicitudes nuevas'):'Sin solicitudes nuevas')+'</div></div>'+(n?'<span class="acc-n">'+n+'</span>':'')+'</a>';
+}
+let ADM_F='pendiente';
+const ADM_EST=[['pendiente','Pendientes'],['aprobado','Aprobados'],['denegado','Denegados'],['bloqueado','Bloqueados']];
+async function verAdmin(soloLista){
+  if(!N.admin){location.hash='';return}
+  if(!soloLista){
+    pararVoz();
+    app.innerHTML='<h2 style="font-size:28px">Compañeros</h2><p class="lead">Aprueba, deniega o bloquea el acceso. Los cambios se aplican al instante.</p><div class="row acc-filtro" id="admF"></div><div id="admL" class="acc-lista"></div>';
+    const F=N.f.fs;
+    F.getDocs(F.collection(N.db,'progreso')).then(q=>{q.docs.forEach(d=>{const x=d.data();N.prog[d.id]={xp:x.xp,nivel:x.nivel}});if(location.hash==='#admin')verAdmin(true)}).catch(()=>{});
+  }
+  const fil=$('#admF'),lis=$('#admL');if(!fil||!lis)return;
+  fil.innerHTML=ADM_EST.map(([k,v])=>{const c=N.lista.filter(u=>u.estado===k).length;return '<button class="btn sm" data-f="'+k+'" aria-pressed="'+(ADM_F===k)+'">'+v+' · '+c+'</button>'}).join('');
+  fil.querySelectorAll('button').forEach(b=>b.onclick=()=>{ADM_F=b.dataset.f;N.confirma='';verAdmin(true)});
+  const fecha=x=>{try{return x&&x.toDate?x.toDate().toLocaleDateString('es-CO',{day:'numeric',month:'short'}):''}catch(e){return ''}};
+  const l=N.lista.filter(u=>u.estado===ADM_F).sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre),'es'));
+  if(!l.length){lis.innerHTML='<div class="card" style="text-align:center">'+masc(70,'feliz')+'<p class="small">No hay nadie aquí.</p></div>';return}
+  const acc={pendiente:[['aprobado','Aprobar','okb'],['denegado','Denegar','']],aprobado:[['bloqueado','Bloquear','badb']],denegado:[['aprobado','Aprobar','okb']],bloqueado:[['aprobado','Desbloquear','']]};
+  lis.innerHTML=l.map(u=>{
+    const p=N.prog[u.uid],yo=N.user&&u.uid===N.user.uid;
+    return '<div class="card acc-u"><div><b>'+esc(u.nombre||'Sin nombre')+'</b>'+(yo?' <span class="tag">Tú</span>':'')+'<div class="small">'+esc(u.correo||'')+'</div>'+
+    '<div class="small">'+(fecha(u.creado)?'Pidió acceso el '+esc(fecha(u.creado)):'')+(p?' · '+p.xp+' XP · '+esc(RANGOS[(p.nivel||1)-1]||''):'')+'</div></div>'+
+    (yo?'':'<div class="row">'+(acc[u.estado]||[]).map(([e,t,c])=>{const k=u.uid+':'+e,pide=(e==='bloqueado'||e==='denegado');
+      return '<button class="btn sm '+c+'" data-u="'+esc(u.uid)+'" data-e="'+e+'" data-p="'+(pide?1:0)+'">'+(N.confirma===k?'¿Seguro? Toca otra vez':t)+'</button>'}).join('')+'</div>')+'</div>';
+  }).join('');
+  lis.querySelectorAll('button[data-u]').forEach(b=>b.onclick=async()=>{
+    const k=b.dataset.u+':'+b.dataset.e;
+    if(b.dataset.p==='1'&&N.confirma!==k){N.confirma=k;verAdmin(true);return}
+    N.confirma='';b.disabled=true;
+    const F=N.f.fs;
+    try{await F.updateDoc(F.doc(N.db,'usuarios',b.dataset.u),{estado:b.dataset.e,cambio:F.serverTimestamp()});aviso({aprobado:'Acceso aprobado.',denegado:'Solicitud denegada.',bloqueado:'Cuenta bloqueada.'}[b.dataset.e])}
+    catch(e){b.disabled=false;aviso(msgError(e))}
+  });
+}
+
+if(N.on)iniciaNube();else arrancaApp();
 </script>
 </body>
 </html>

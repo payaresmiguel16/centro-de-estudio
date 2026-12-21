@@ -1,0 +1,68 @@
+rules_version = '2';
+// Reglas de seguridad de Firestore para Centro de Estudio.
+// Antes de publicarlas, cambia CORREO_DEL_ADMINISTRADOR por tu correo (en minúsculas).
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function sesion() {
+      return request.auth != null;
+    }
+    // El administrador es quien inició sesión con este correo y ya lo verificó.
+    function esAdmin() {
+      return sesion()
+        && request.auth.token.email == 'CORREO_DEL_ADMINISTRADOR'
+        && request.auth.token.email_verified == true;
+    }
+    function soyYo(uid) {
+      return sesion() && request.auth.uid == uid;
+    }
+    function aprobado() {
+      return sesion()
+        && get(/databases/$(db)/documents/usuarios/$(request.auth.uid)).data.estado == 'aprobado';
+    }
+
+    // Una ficha por persona: nombre, correo y estado de su acceso.
+    match /usuarios/{uid} {
+      allow read: if soyYo(uid) || esAdmin();
+
+      // Solicitar acceso: solo para uno mismo y siempre como 'pendiente'.
+      allow create: if soyYo(uid)
+        && request.resource.data.keys().hasOnly(['nombre', 'correo', 'estado', 'creado'])
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() > 1
+        && request.resource.data.nombre.size() <= 60
+        && request.resource.data.correo == request.auth.token.email
+        && request.resource.data.creado == request.time;
+
+      // Si te denegaron, puedes volver a pedir acceso. Si te bloquearon, no.
+      allow update: if (soyYo(uid)
+          && resource.data.estado == 'denegado'
+          && request.resource.data.estado == 'pendiente'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'cambio'])
+          && request.resource.data.cambio == request.time)
+        || (esAdmin()
+          && request.resource.data.estado in ['pendiente', 'aprobado', 'denegado', 'bloqueado']
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'cambio']));
+
+      allow delete: if esAdmin();
+    }
+
+    // Progreso de estudio: solo lo lee y escribe su dueño aprobado. El administrador lo puede ver.
+    match /progreso/{uid} {
+      allow read: if (soyYo(uid) && (aprobado() || esAdmin())) || esAdmin();
+      allow write: if soyYo(uid) && (aprobado() || esAdmin())
+        && request.resource.data.keys().hasOnly(['s', 'xp', 'nivel', 't'])
+        && request.resource.data.s is string
+        && request.resource.data.s.size() < 800000
+        && request.resource.data.xp is int
+        && request.resource.data.nivel is int;
+      allow delete: if esAdmin();
+    }
+
+    // Todo lo demás está cerrado.
+    match /{todo=**} {
+      allow read, write: if false;
+    }
+  }
+}

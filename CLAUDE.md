@@ -22,11 +22,17 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 - Diseño: paleta cobalto #2E5BFF, girasol #F5A300, verde #12A150, rojo #E5484D; letra Lexend; mascota propia (cachorro con gorra, SVG original). No usar escudos ni logos oficiales.
 - Juego: XP (`XPF=0.4`), curva `cumXP=80*n*(n-1)` (el usuario pidió que cueste más subir), 15 rangos, logros, racha y batalla del jefe sin vidas (gana con 70 %). Cada práctica da XP por aciertos a la primera (el usuario quiere practicar y practicar); los bonos (estrella nueva, perfecta, jefe del día) son de una sola vez.
 
+## Cuentas (tercer `<script>`)
+- `NUBE_CFG=null`: la página funciona sola, sin inicio de sesión. Con la configuración de Firebase: pantalla de acceso (`#acceso`, `body.cerrado`), registro con correo y contraseña, solicitud `pendiente` → el admin aprueba, deniega o bloquea en `#admin` (en Más).
+- Firestore: `usuarios/{uid}` {nombre, correo, estado, creado, cambio} y `progreso/{uid}` {s: JSON de S, xp, nivel, t}. La seguridad está en `firestore.rules` (el admin es el correo verificado que se escribe en la consola, nunca en el repo). No poner seguridad solo en el cliente.
+- Progreso por cuenta: `LS_KEY` pasa a `centro-estudio-v1-<uid>`; al entrar gana el que tenga más XP (nube o dispositivo); `save()` sube a la nube a los 2,5 s.
+- Pruebas: emulador de Firebase (`firebase-tools@13`, Java 21) + `window.__NUBE_TEST={cfg,emu:true}` y rutas de Playwright que sirven el SDK. El contenido de los temas sigue siendo público (repo público).
+
 ## Verificar antes de entregar
 Extraer los `<script>` y correr `node --check`; probar con Playwright que todos los temas y pestañas se pinten sin errores.
 
 ## Pendiente
-- Inicio de sesión por usuario y cuenta de administrador (aprobar, denegar, bloquear). Plan: Firebase Auth + Firestore y publicar en GitHub Pages; el artefacto de Claude no lo permite.
+- Activar las cuentas: el usuario debe crear el proyecto de Firebase (GUIA-CUENTAS.md) y pasar su `firebaseConfig`; luego se pega en `NUBE_CFG` y se publica en GitHub Pages (pedir permiso antes de pasar a `main`).
 - Fuentes ya cargadas: Reglamento de Doctrina (Res. 1528/2024), Guarnición (Res. 0242/2023), Uniformes (Res. 3372/2009), Bienestar (Res. 1572/2023) y presentación de Régimen Institucional.
 - Horario de la próxima semana (el de la semana 7-13 dic ya pasó).
 - Confirmar con el instructor: Decreto 113 (2022 o 2023), Decreto 0446 de 1950 citado para dos escuelas, y la diapositiva de "13 tipos de unidades" que muestra 4.
