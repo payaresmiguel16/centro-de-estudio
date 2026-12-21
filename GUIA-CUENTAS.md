@@ -1,5 +1,7 @@
 # Cómo activar las cuentas (usuario, contraseña y administrador)
 
+Cada persona crea su usuario y su contraseña. La solicitud le llega al administrador, que la **acepta** o la **bloquea**. Si alguien está bloqueado, ve el mensaje: *No fue posible ingresar al aula de estudios*.
+
 La página ya trae todo lo necesario para las cuentas. Solo falta conectarla a **Firebase**, un servicio gratuito de Google.
 
 Son 6 pasos. Te toma unos 15 minutos.
@@ -27,6 +29,7 @@ Son 6 pasos. Te toma unos 15 minutos.
 ## Paso 3. Activa el inicio de sesión con correo
 
 1. En el menú de la izquierda, entra a **Compilación > Authentication** y toca **Comenzar**.
+   (Por dentro, la página usa "correo y contraseña", pero tus compañeros solo escriben un usuario.)
 2. En **Método de acceso**, elige **Correo electrónico/contraseña**.
 3. Activa el primer interruptor y toca **Guardar**.
 4. Ve a la pestaña **Configuración**, luego **Dominios autorizados**, y toca **Agregar dominio**.
@@ -43,8 +46,8 @@ Son 6 pasos. Te toma unos 15 minutos.
 1. Dentro de Firestore, abre la pestaña **Reglas**.
 2. Borra todo lo que haya.
 3. Pega el contenido del archivo `firestore.rules`, que está en este repositorio.
-4. Busca `CORREO_DEL_ADMINISTRADOR` y cámbialo por **tu correo, en minúsculas**.
-   - Ese correo será la cuenta de administrador.
+4. Busca `USUARIO_DEL_ADMINISTRADOR` y cámbialo por **el usuario que vas a usar tú**, en minúsculas. Por ejemplo: `miguel.admin`.
+   - Ese usuario será la cuenta de administrador.
    - Ponlo solo aquí en Firebase, no en el repositorio, porque el repositorio es público.
 5. Toca **Publicar**.
 
@@ -52,42 +55,41 @@ Son 6 pasos. Te toma unos 15 minutos.
 
 Hazlo cuando yo te confirme que la página ya tiene tu configuración.
 
-1. Abre la página y toca **Pedir acceso**.
-2. Escribe tu nombre, **el mismo correo del paso 5** y una contraseña.
-3. Te llega un correo para confirmar tu dirección. Ábrelo y toca el enlace. Si no lo ves, revisa Spam.
-4. Vuelve a la página y toca **Ya confirmé mi correo**.
-5. Entras como administrador.
+1. Abre la página y toca **Crear usuario**.
+2. Escribe **el mismo usuario del paso 5** y una contraseña.
+3. Entras directo como administrador.
+
+Hazlo apenas publiques las reglas, antes de pasarle el enlace a nadie. Así nadie más puede quedarse con ese usuario.
 
 ---
 
 ## Cómo se usa
 
 **Tus compañeros:**
-1. Abren el enlace y tocan **Pedir acceso**.
-2. Ven "Solicitud enviada" hasta que tú los apruebes.
-3. Cuando los apruebas, la página se les abre sola.
+1. Abren el enlace y tocan **Crear usuario**.
+2. Ven "Solicitud enviada" hasta que tú los aceptes.
+3. Cuando los aceptas, la página se les abre sola.
 
 **Tú, como administrador:**
-1. En **Más**, abre **Administrar compañeros**. El punto rojo te avisa cuando hay solicitudes nuevas.
-2. Ahí ves las pestañas Pendientes, Aprobados, Denegados y Bloqueados.
+1. Cuando llega una solicitud, te sale el aviso "Nueva solicitud de acceso" y un punto rojo en **Más**.
+2. En **Más**, abre **Administrar compañeros**. Ahí ves las pestañas Solicitudes, Aceptados y Bloqueados.
 
 | Botón | Qué pasa |
 |---|---|
-| Aprobar | La persona entra a estudiar. |
-| Denegar | No entra, pero puede volver a pedir acceso. |
-| Bloquear | Sale de la página al instante y no puede volver a pedir. |
+| Aceptar | La persona entra a estudiar. |
+| Bloquear | No entra. Ve "No fue posible ingresar al aula de estudios". Si ya estaba dentro, sale al instante. |
 | Desbloquear | Vuelve a entrar. |
 
-Para denegar o bloquear hay que tocar dos veces, así no se hace por error.
+Para bloquear hay que tocar dos veces, así no se hace por error.
 
 **El progreso** (XP, estrellas, racha) se guarda en la cuenta de cada persona. Si cambia de celular, lo encuentra igual. Como administrador, ves el XP y el rango de cada compañero.
 
-**Si alguien olvida su contraseña,** toca "Olvidé mi contraseña" y le llega un correo para cambiarla.
+**Si alguien olvida su contraseña,** como no hay correo, no se puede recuperar: tiene que crear otro usuario y tú lo aceptas. Si quieres, puedes bloquear el usuario viejo.
 
 ## Qué protege y qué no
 
 - **Protege de verdad:** las reglas de Firebase revisan cada petición en el servidor.
-  - Nadie puede aprobarse solo, ni ver los datos o el progreso de otro.
+  - Nadie puede aceptarse solo, ni ver los datos o el progreso de otro.
   - Una cuenta bloqueada no puede guardar ni leer nada, aunque modifique la página.
 - **No protege el texto de estudio:** el contenido de los temas está dentro del archivo de la página, y el repositorio de GitHub es público. Alguien que sepa leer código podría ver ese texto sin cuenta.
   - Si algún día necesitas protegerlo también, se puede mover a la base de datos.

@@ -3455,14 +3455,14 @@ function route(){
 <script>
 /* ===== Cuentas con Firebase =====
    Si NUBE_CFG es null, la página funciona sola, sin inicio de sesión (progreso solo en el dispositivo).
-   Para activar las cuentas, pega aquí la configuración web de tu proyecto de Firebase
-   (Consola de Firebase > Configuración del proyecto > Tus apps > SDK config). Ver GUIA-CUENTAS.md. */
+   Para activar las cuentas (usuario y contraseña, solicitudes al administrador), pega aquí la
+   configuración web de tu proyecto de Firebase. Ver GUIA-CUENTAS.md. */
 const NUBE_CFG=null;
 const NUBE_URL='https://payaresmiguel16.github.io/centro-de-estudio/';
 const FB_V='13.5.1';
 const PRUEBA=window.__NUBE_TEST||null;
 const CFG=PRUEBA?PRUEBA.cfg:NUBE_CFG;
-const N={on:!!CFG,f:null,auth:null,db:null,user:null,ficha:null,admin:false,dentro:false,lista:[],prog:{},unFicha:null,unLista:null,t:null,ultimo:'',registrando:false,confirma:''};
+const N={on:!!CFG,f:null,auth:null,db:null,user:null,ficha:null,admin:false,dentro:false,lista:[],prog:{},unFicha:null,unLista:null,vistos:null,t:null,ultimo:'',registrando:false,confirma:''};
 const S_BASE=()=>({cards:{},repaso:{},blocks:{},notes:[],quiz:{},xp:0,dias:{},logros:{},hechos:{},once:{},jefe:0,nrep:0});
 let APP_LISTA=false;
 function arrancaApp(){
@@ -3483,89 +3483,71 @@ function pError(){
   (NUBE_URL?'<p class="small">Si estás en otra copia de la página, abre la versión en línea:<br><a href="'+esc(NUBE_URL)+'" target="_blank" rel="noopener">'+esc(NUBE_URL)+'</a></p>':''));
   $('#aRe').onclick=()=>location.reload();
 }
+const DOM_U='@aula-estudio.app';
+const limpiaU=u=>String(u||'').trim().toLowerCase();
+const usuarioDe=user=>user&&user.email?user.email.replace(DOM_U,''):'';
 function msgError(e){
   const c=(e&&e.code)||'';
-  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'Correo o contraseña incorrectos.';
-  if(/email-already-in-use/.test(c))return 'Ese correo ya tiene cuenta. Toca “Entrar”.';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-login|invalid-email/.test(c))return 'Usuario o contraseña incorrectos.';
+  if(/email-already-in-use/.test(c))return 'Ese usuario ya existe. Elige otro o toca “Entrar”.';
   if(/weak-password/.test(c))return 'La contraseña necesita al menos 6 caracteres.';
-  if(/invalid-email|missing-email/.test(c))return 'Revisa el correo: no parece válido.';
   if(/too-many-requests/.test(c))return 'Muchos intentos. Espera unos minutos.';
   if(/network-request-failed|unavailable/.test(c))return 'Sin internet. Revisa tu conexión.';
   if(/permission-denied/.test(c))return 'No tienes permiso para esto.';
   return 'Algo salió mal. Intenta de nuevo.';
 }
-function pEntrar(modo,info){
-  modo=modo||'entrar';
-  const reg=modo==='pedir';
+function pEntrar(modo){
+  const reg=modo==='crear';
   pAcceso(masc(100,reg?'guino':'feliz')+
-  '<h1>'+(reg?'Pide tu acceso':'Centro de Estudio')+'</h1>'+
-  '<p class="lead">'+(reg?'Llena tus datos.<br>El administrador aprueba tu cuenta.':'Entra con tu correo y tu contraseña.')+'</p>'+
-  '<div class="acc-tabs" role="tablist"><button class="btn sm" role="tab" id="aT1" aria-pressed="'+!reg+'">Entrar</button><button class="btn sm" role="tab" id="aT2" aria-pressed="'+reg+'">Pedir acceso</button></div>'+
+  '<h1>'+(reg?'Crea tu usuario':'Aula de estudios')+'</h1>'+
+  '<p class="lead">'+(reg?'Inventa un usuario y una contraseña.<br>Tu solicitud le llega al administrador.':'Entra con tu usuario y tu contraseña.')+'</p>'+
+  '<div class="acc-tabs" role="tablist"><button class="btn sm" role="tab" id="aT1" aria-pressed="'+!reg+'">Entrar</button><button class="btn sm" role="tab" id="aT2" aria-pressed="'+reg+'">Crear usuario</button></div>'+
   '<form id="aF" class="acc-form" novalidate>'+
-  (reg?'<label>Nombre completo<input class="meta" id="aNom" autocomplete="name" maxlength="60" required></label>':'')+
-  '<label>Correo<input class="meta" id="aMail" type="email" autocomplete="email" inputmode="email" required></label>'+
+  '<label>Usuario<input class="meta" id="aUs" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required></label>'+
+  (reg?'<p class="small" style="margin:-6px 0 0">De 3 a 20 letras o números, sin espacios ni tildes. Ejemplo: juan.perez</p>':'')+
   '<label>Contraseña<span class="acc-pw"><input class="meta" id="aPw" type="password" autocomplete="'+(reg?'new-password':'current-password')+'" minlength="6" required><button type="button" class="btn sm" id="aVer" aria-pressed="false">Ver</button></span></label>'+
-  (reg?'<p class="small" style="margin:0">Mínimo 6 caracteres.</p>':'')+
-  '<p class="acc-err" id="aErr" role="alert">'+(info?esc(info):'')+'</p>'+
+  (reg?'<label>Repite la contraseña<input class="meta" id="aPw2" type="password" autocomplete="new-password" required></label><p class="small" style="margin:-6px 0 0">Mínimo 6 caracteres. Anótala: si la olvidas, tendrás que crear otro usuario.</p>':'')+
+  '<p class="acc-err" id="aErr" role="alert"></p>'+
   '<button class="btn fill wide" id="aGo" type="submit">'+(reg?'Enviar solicitud':'Entrar')+'</button>'+
-  (reg?'':'<button class="btn sm" type="button" id="aOlv" style="margin:6px auto 0;border:0;box-shadow:none">Olvidé mi contraseña</button>')+
   '</form>');
   $('#aT1').onclick=()=>pEntrar('entrar');
-  $('#aT2').onclick=()=>pEntrar('pedir');
-  $('#aVer').onclick=e=>{const p=$('#aPw'),v=p.type==='password';p.type=v?'text':'password';e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Ocultar':'Ver'};
-  const err=t=>{const el=$('#aErr');el.textContent=t;el.classList.toggle('ok',false)};
-  if($('#aOlv'))$('#aOlv').onclick=async()=>{
-    const m=$('#aMail').value.trim();if(!m){err('Escribe tu correo arriba y toca otra vez “Olvidé mi contraseña”.');return}
-    try{await N.f.auth.sendPasswordResetEmail(N.auth,m);const el=$('#aErr');el.textContent='Te enviamos un correo para cambiar la contraseña. Revisa también “Spam”.';el.classList.add('ok')}catch(e){err(msgError(e))}
-  };
+  $('#aT2').onclick=()=>pEntrar('crear');
+  $('#aVer').onclick=e=>{const v=$('#aPw').type==='password';['#aPw','#aPw2'].forEach(q=>{const x=$(q);if(x)x.type=v?'text':'password'});e.target.setAttribute('aria-pressed',v);e.target.textContent=v?'Ocultar':'Ver'};
+  const err=t=>{$('#aErr').textContent=t};
   $('#aF').onsubmit=async ev=>{
     ev.preventDefault();
-    const m=$('#aMail').value.trim(),p=$('#aPw').value,nom=reg?$('#aNom').value.trim().replace(/\s+/g,' '):'';
-    if(reg&&nom.length<2){err('Escribe tu nombre.');return}
-    if(!m){err('Escribe tu correo.');return}
+    const u=limpiaU($('#aUs').value),p=$('#aPw').value;
+    if(!u){err('Escribe tu usuario.');return}
+    if(!/^[a-z0-9._]{3,20}$/.test(u)){err(reg?'El usuario solo puede tener letras sin tilde, números, punto o guion bajo (de 3 a 20).':'Usuario o contraseña incorrectos.');return}
     if(p.length<6){err('La contraseña necesita al menos 6 caracteres.');return}
+    if(reg&&p!==$('#aPw2').value){err('Las dos contraseñas no son iguales.');return}
     const b=$('#aGo');b.disabled=true;b.textContent=reg?'Enviando…':'Entrando…';
     try{
       if(reg){
         N.registrando=true;
-        const c=await N.f.auth.createUserWithEmailAndPassword(N.auth,m,p);
-        try{await N.f.auth.updateProfile(c.user,{displayName:nom})}catch(e){}
-        await creaFicha(c.user,nom);
-        try{await N.f.auth.sendEmailVerification(c.user)}catch(e){}
+        const c=await N.f.auth.createUserWithEmailAndPassword(N.auth,u+DOM_U,p);
+        await creaFicha(c.user);
         N.registrando=false;
         sesion(c.user);
       }else{
-        await N.f.auth.signInWithEmailAndPassword(N.auth,m,p);
+        await N.f.auth.signInWithEmailAndPassword(N.auth,u+DOM_U,p);
       }
     }catch(e){N.registrando=false;b.disabled=false;b.textContent=reg?'Enviar solicitud':'Entrar';err(msgError(e))}
   };
 }
-function creaFicha(user,nom){
+function creaFicha(user){
   const F=N.f.fs;
-  return F.setDoc(F.doc(N.db,'usuarios',user.uid),{nombre:nom,correo:user.email,estado:'pendiente',creado:F.serverTimestamp()});
-}
-function pFicha(){
-  pAcceso(masc(100,'guino')+'<h1>Falta tu nombre</h1><p class="lead">Escríbelo para enviar tu solicitud.</p>'+
-  '<form id="aF" class="acc-form"><label>Nombre completo<input class="meta" id="aNom" maxlength="60" autocomplete="name"></label><p class="acc-err" id="aErr" role="alert"></p><button class="btn fill wide">Enviar solicitud</button></form>'+
-  '<button class="btn sm acc-salir" id="aSal">Cerrar sesión</button>');
-  $('#aF').onsubmit=async ev=>{ev.preventDefault();const nom=$('#aNom').value.trim().replace(/\s+/g,' ');if(nom.length<2){$('#aErr').textContent='Escribe tu nombre.';return}
-    try{await creaFicha(N.user,nom)}catch(e){$('#aErr').textContent=msgError(e)}};
-  $('#aSal').onclick=salir;
+  return F.setDoc(F.doc(N.db,'usuarios',user.uid),{usuario:usuarioDe(user),estado:'pendiente',creado:F.serverTimestamp()});
 }
 function pEstado(f){
-  const e=f.estado;
-  const txt={
-    pendiente:['guino','Solicitud enviada','El administrador tiene que aprobar tu cuenta.|Cuando la apruebe, esta pantalla se abre sola.'],
-    denegado:['triste','Tu solicitud fue denegada','Si crees que es un error, habla con el administrador.|Puedes pedir el acceso otra vez.'],
-    bloqueado:['triste','Tu acceso está bloqueado','El administrador bloqueó tu cuenta.|Si necesitas entrar, habla con el administrador.']
-  }[e]||['triste','Sin acceso','Habla con el administrador.'];
-  pAcceso(masc(110,txt[0])+'<h1>'+esc(txt[1])+'</h1>'+txt[2].split('|').map(s=>'<p class="lead">'+esc(s)+'</p>').join('')+
-  '<div class="card acc-quien"><b>'+esc(f.nombre||'')+'</b><div class="small">'+esc(f.correo||'')+'</div></div>'+
-  (e==='pendiente'&&N.user&&!N.user.emailVerified?'<p class="small">¿Eres el administrador? Abre el correo de confirmación que te llegó, toca el enlace y luego este botón.</p><button class="btn sm" id="aConf">Ya confirmé mi correo</button>':'')+
-  (e==='denegado'?'<button class="btn fill wide" id="aOtra">Pedir otra vez</button>':'')+
-  '<button class="btn sm acc-salir" id="aSal">Cerrar sesión</button>');
-  if($('#aOtra'))$('#aOtra').onclick=async()=>{const F=N.f.fs;try{await F.updateDoc(F.doc(N.db,'usuarios',N.user.uid),{estado:'pendiente',cambio:F.serverTimestamp()})}catch(e){aviso(msgError(e))}};
-  if($('#aConf'))$('#aConf').onclick=()=>sesion(N.auth.currentUser);
+  if(f.estado==='pendiente'){
+    pAcceso(masc(110,'guino')+'<h1>Solicitud enviada</h1><p class="lead">Tu solicitud le llegó al administrador.</p><p class="lead">Cuando te acepte, esta pantalla se abre sola.</p>'+
+    '<div class="card acc-quien"><span class="small">Tu usuario</span><br><b>'+esc(f.usuario||'')+'</b></div>'+
+    '<button class="btn sm acc-salir" id="aSal">Salir</button>');
+  }else{
+    pAcceso(masc(110,'triste')+'<h1>No fue posible ingresar al aula de estudios</h1>'+
+    '<button class="btn fill wide acc-salir" id="aSal">Salir</button>');
+  }
   $('#aSal').onclick=salir;
 }
 
@@ -3573,19 +3555,15 @@ function pEstado(f){
 async function sesion(user){
   if(N.unFicha){N.unFicha();N.unFicha=null}
   if(N.unLista){N.unLista();N.unLista=null}
-  N.user=user;N.admin=false;N.ficha=null;N.lista=[];
+  N.user=user;N.admin=false;N.ficha=null;N.lista=[];N.vistos=null;
   if(!user){N.dentro=false;LS_KEY='centro-estudio-v1';pEntrar();return}
   if(N.registrando)return;
   pCargando('Revisando tu cuenta…');
   const F=N.f.fs;
-  try{if(!user.emailVerified){await user.reload();await user.getIdToken(true)}}catch(e){}
   try{await F.getDocs(F.query(F.collection(N.db,'usuarios'),F.limit(1)));N.admin=true}catch(e){N.admin=false}
   if(N.user!==user)return;
   N.unFicha=F.onSnapshot(F.doc(N.db,'usuarios',user.uid),async d=>{
-    if(!d.exists()){
-      if(N.admin){try{await creaFicha(user,user.displayName||'Administrador')}catch(e){}return}
-      N.ficha=null;N.dentro=false;pFicha();return;
-    }
+    if(!d.exists()){try{await creaFicha(user)}catch(e){pError()}return}
     N.ficha=d.data();
     if(N.admin&&N.ficha.estado!=='aprobado'){try{await F.updateDoc(d.ref,{estado:'aprobado',cambio:F.serverTimestamp()})}catch(e){}}
     if(N.ficha.estado==='aprobado'||N.admin){if(!N.dentro)await entra(user)}
@@ -3593,7 +3571,9 @@ async function sesion(user){
   },()=>pError());
   if(N.admin){
     N.unLista=F.onSnapshot(F.collection(N.db,'usuarios'),q=>{
-      N.lista=q.docs.map(x=>Object.assign({uid:x.id},x.data()));
+      const antes=N.vistos;N.lista=q.docs.map(x=>Object.assign({uid:x.id},x.data()));
+      N.vistos=new Set(N.lista.filter(u=>u.estado==='pendiente').map(u=>u.uid));
+      if(antes)N.lista.filter(u=>u.estado==='pendiente'&&!antes.has(u.uid)).forEach(u=>aviso('Nueva solicitud de acceso: '+(u.usuario||'')));
       if(N.dentro){pintaNav(location.hash);if(location.hash==='#admin')verAdmin(true)}
     },()=>{});
   }
@@ -3650,9 +3630,9 @@ window.addEventListener('pagehide',()=>{sube()});
 /* --- Partes de la app que cambian con las cuentas --- */
 function cuentaHTML(){
   if(!N.on||!N.user)return '<p class="small" style="margin-top:20px">Tu progreso se guarda solo en este dispositivo y navegador.</p>';
-  const nom=(N.ficha&&N.ficha.nombre)||N.user.displayName||'';
+  const nom=usuarioDe(N.user);
   return '<section class="sec"><h2>Tu cuenta</h2><div class="card"><b>'+esc(nom)+'</b>'+(N.admin?' <span class="tag">Administrador</span>':'')+
-  '<div class="small">'+esc(N.user.email||'')+'</div><p class="small">Tu progreso se guarda en tu cuenta. Si entras desde otro celular, lo encuentras igual.</p>'+
+  '<p class="small">Tu progreso se guarda en tu cuenta. Si entras desde otro celular, lo encuentras igual.</p>'+
   '<button class="btn" id="bSalir">Cerrar sesión</button></div></section>';
 }
 function ligaCuenta(){const b=$('#bSalir');if(b)b.onclick=salir}
@@ -3662,12 +3642,12 @@ function adminHTML(){
   return '<a class="card acc-admin" href="#admin">'+masc(56,n?'guino':'feliz')+'<div><b>Administrar compañeros</b><div class="small">'+(n?n+(n===1?' solicitud nueva':' solicitudes nuevas'):'Sin solicitudes nuevas')+'</div></div>'+(n?'<span class="acc-n">'+n+'</span>':'')+'</a>';
 }
 let ADM_F='pendiente';
-const ADM_EST=[['pendiente','Pendientes'],['aprobado','Aprobados'],['denegado','Denegados'],['bloqueado','Bloqueados']];
+const ADM_EST=[['pendiente','Solicitudes'],['aprobado','Aceptados'],['bloqueado','Bloqueados']];
 async function verAdmin(soloLista){
   if(!N.admin){location.hash='';return}
   if(!soloLista){
     pararVoz();
-    app.innerHTML='<h2 style="font-size:28px">Compañeros</h2><p class="lead">Aprueba, deniega o bloquea el acceso. Los cambios se aplican al instante.</p><div class="row acc-filtro" id="admF"></div><div id="admL" class="acc-lista"></div>';
+    app.innerHTML='<h2 style="font-size:28px">Compañeros</h2><p class="lead">Acepta o bloquea a cada persona. El cambio se aplica al instante.</p><div class="row acc-filtro" id="admF"></div><div id="admL" class="acc-lista"></div>';
     const F=N.f.fs;
     F.getDocs(F.collection(N.db,'progreso')).then(q=>{q.docs.forEach(d=>{const x=d.data();N.prog[d.id]={xp:x.xp,nivel:x.nivel}});if(location.hash==='#admin')verAdmin(true)}).catch(()=>{});
   }
@@ -3675,14 +3655,14 @@ async function verAdmin(soloLista){
   fil.innerHTML=ADM_EST.map(([k,v])=>{const c=N.lista.filter(u=>u.estado===k).length;return '<button class="btn sm" data-f="'+k+'" aria-pressed="'+(ADM_F===k)+'">'+v+' · '+c+'</button>'}).join('');
   fil.querySelectorAll('button').forEach(b=>b.onclick=()=>{ADM_F=b.dataset.f;N.confirma='';verAdmin(true)});
   const fecha=x=>{try{return x&&x.toDate?x.toDate().toLocaleDateString('es-CO',{day:'numeric',month:'short'}):''}catch(e){return ''}};
-  const l=N.lista.filter(u=>u.estado===ADM_F).sort((a,b)=>String(a.nombre).localeCompare(String(b.nombre),'es'));
+  const l=N.lista.filter(u=>u.estado===ADM_F).sort((a,b)=>String(a.usuario).localeCompare(String(b.usuario),'es'));
   if(!l.length){lis.innerHTML='<div class="card" style="text-align:center">'+masc(70,'feliz')+'<p class="small">No hay nadie aquí.</p></div>';return}
-  const acc={pendiente:[['aprobado','Aprobar','okb'],['denegado','Denegar','']],aprobado:[['bloqueado','Bloquear','badb']],denegado:[['aprobado','Aprobar','okb']],bloqueado:[['aprobado','Desbloquear','']]};
+  const acc={pendiente:[['aprobado','Aceptar','okb'],['bloqueado','Bloquear','badb']],aprobado:[['bloqueado','Bloquear','badb']],bloqueado:[['aprobado','Desbloquear','']]};
   lis.innerHTML=l.map(u=>{
     const p=N.prog[u.uid],yo=N.user&&u.uid===N.user.uid;
-    return '<div class="card acc-u"><div><b>'+esc(u.nombre||'Sin nombre')+'</b>'+(yo?' <span class="tag">Tú</span>':'')+'<div class="small">'+esc(u.correo||'')+'</div>'+
+    return '<div class="card acc-u"><div><b>'+esc(u.usuario||'Sin usuario')+'</b>'+(yo?' <span class="tag">Tú</span>':'')+
     '<div class="small">'+(fecha(u.creado)?'Pidió acceso el '+esc(fecha(u.creado)):'')+(p?' · '+p.xp+' XP · '+esc(RANGOS[(p.nivel||1)-1]||''):'')+'</div></div>'+
-    (yo?'':'<div class="row">'+(acc[u.estado]||[]).map(([e,t,c])=>{const k=u.uid+':'+e,pide=(e==='bloqueado'||e==='denegado');
+    (yo?'':'<div class="row">'+(acc[u.estado]||[]).map(([e,t,c])=>{const k=u.uid+':'+e,pide=e==='bloqueado';
       return '<button class="btn sm '+c+'" data-u="'+esc(u.uid)+'" data-e="'+e+'" data-p="'+(pide?1:0)+'">'+(N.confirma===k?'¿Seguro? Toca otra vez':t)+'</button>'}).join('')+'</div>')+'</div>';
   }).join('');
   lis.querySelectorAll('button[data-u]').forEach(b=>b.onclick=async()=>{
@@ -3690,7 +3670,7 @@ async function verAdmin(soloLista){
     if(b.dataset.p==='1'&&N.confirma!==k){N.confirma=k;verAdmin(true);return}
     N.confirma='';b.disabled=true;
     const F=N.f.fs;
-    try{await F.updateDoc(F.doc(N.db,'usuarios',b.dataset.u),{estado:b.dataset.e,cambio:F.serverTimestamp()});aviso({aprobado:'Acceso aprobado.',denegado:'Solicitud denegada.',bloqueado:'Cuenta bloqueada.'}[b.dataset.e])}
+    try{await F.updateDoc(F.doc(N.db,'usuarios',b.dataset.u),{estado:b.dataset.e,cambio:F.serverTimestamp()});aviso({aprobado:'Aceptado. Ya puede entrar.',bloqueado:'Bloqueado.'}[b.dataset.e])}
     catch(e){b.disabled=false;aviso(msgError(e))}
   });
 }

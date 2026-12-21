@@ -23,8 +23,8 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 - Juego: XP (`XPF=0.4`), curva `cumXP=80*n*(n-1)` (el usuario pidió que cueste más subir), 15 rangos, logros, racha y batalla del jefe sin vidas (gana con 70 %). Cada práctica da XP por aciertos a la primera (el usuario quiere practicar y practicar); los bonos (estrella nueva, perfecta, jefe del día) son de una sola vez.
 
 ## Cuentas (tercer `<script>`)
-- `NUBE_CFG=null`: la página funciona sola, sin inicio de sesión. Con la configuración de Firebase: pantalla de acceso (`#acceso`, `body.cerrado`), registro con correo y contraseña, solicitud `pendiente` → el admin aprueba, deniega o bloquea en `#admin` (en Más).
-- Firestore: `usuarios/{uid}` {nombre, correo, estado, creado, cambio} y `progreso/{uid}` {s: JSON de S, xp, nivel, t}. La seguridad está en `firestore.rules` (el admin es el correo verificado que se escribe en la consola, nunca en el repo). No poner seguridad solo en el cliente.
+- `NUBE_CFG=null`: la página funciona sola, sin inicio de sesión. Con la configuración de Firebase: pantalla de acceso (`#acceso`, `body.cerrado`), el usuario crea **usuario** y contraseña (por dentro `usuario@aula-estudio.app`, sin correo real), solicitud `pendiente` → aviso al admin, que **acepta** o **bloquea** en `#admin` (en Más). Bloqueado ve exactamente: "No fue posible ingresar al aula de estudios".
+- Firestore: `usuarios/{uid}` {usuario, estado: pendiente|aprobado|bloqueado, creado, cambio} y `progreso/{uid}` {s: JSON de S, xp, nivel, t}. La seguridad está en `firestore.rules` (el admin es el usuario que se escribe en las reglas dentro de la consola, nunca en el repo). No poner seguridad solo en el cliente.
 - Progreso por cuenta: `LS_KEY` pasa a `centro-estudio-v1-<uid>`; al entrar gana el que tenga más XP (nube o dispositivo); `save()` sube a la nube a los 2,5 s.
 - Pruebas: emulador de Firebase (`firebase-tools@13`, Java 21) + `window.__NUBE_TEST={cfg,emu:true}` y rutas de Playwright que sirven el SDK. El contenido de los temas sigue siendo público (repo público).
 
@@ -32,7 +32,7 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 Extraer los `<script>` y correr `node --check`; probar con Playwright que todos los temas y pestañas se pinten sin errores.
 
 ## Pendiente
-- Activar las cuentas: el usuario debe crear el proyecto de Firebase (GUIA-CUENTAS.md) y pasar su `firebaseConfig`; luego se pega en `NUBE_CFG` y se publica en GitHub Pages (pedir permiso antes de pasar a `main`).
+- Activar las cuentas: el usuario pausó Firebase. Cuando quiera, crea el proyecto (GUIA-CUENTAS.md) y pasa su `firebaseConfig`; se pega en `NUBE_CFG`. La página se publica en GitHub Pages desde `main` (el usuario pidió montarla en el repo).
 - Fuentes ya cargadas: Reglamento de Doctrina (Res. 1528/2024), Guarnición (Res. 0242/2023), Uniformes (Res. 3372/2009), Bienestar (Res. 1572/2023) y presentación de Régimen Institucional.
 - Horario de la próxima semana (el de la semana 7-13 dic ya pasó).
 - Confirmar con el instructor: Decreto 113 (2022 o 2023), Decreto 0446 de 1950 citado para dos escuelas, y la diapositiva de "13 tipos de unidades" que muestra 4.

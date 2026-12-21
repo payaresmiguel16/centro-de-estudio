@@ -1,17 +1,17 @@
 rules_version = '2';
 // Reglas de seguridad de Firestore para Centro de Estudio.
-// Antes de publicarlas, cambia CORREO_DEL_ADMINISTRADOR por tu correo (en minúsculas).
+// Antes de publicarlas, cambia USUARIO_DEL_ADMINISTRADOR por tu usuario (en minúsculas).
+// Los usuarios entran con usuario y contraseña; por dentro, Firebase los guarda como usuario@aula-estudio.app.
 service cloud.firestore {
   match /databases/{db}/documents {
 
     function sesion() {
       return request.auth != null;
     }
-    // El administrador es quien inició sesión con este correo y ya lo verificó.
+    // El administrador es la cuenta con este usuario.
     function esAdmin() {
       return sesion()
-        && request.auth.token.email == 'CORREO_DEL_ADMINISTRADOR'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email == 'USUARIO_DEL_ADMINISTRADOR@aula-estudio.app';
     }
     function soyYo(uid) {
       return sesion() && request.auth.uid == uid;
@@ -21,29 +21,23 @@ service cloud.firestore {
         && get(/databases/$(db)/documents/usuarios/$(request.auth.uid)).data.estado == 'aprobado';
     }
 
-    // Una ficha por persona: nombre, correo y estado de su acceso.
+    // Una ficha por persona: usuario y estado de su acceso.
     match /usuarios/{uid} {
       allow read: if soyYo(uid) || esAdmin();
 
       // Solicitar acceso: solo para uno mismo y siempre como 'pendiente'.
       allow create: if soyYo(uid)
-        && request.resource.data.keys().hasOnly(['nombre', 'correo', 'estado', 'creado'])
+        && request.resource.data.keys().hasOnly(['usuario', 'estado', 'creado'])
         && request.resource.data.estado == 'pendiente'
-        && request.resource.data.nombre is string
-        && request.resource.data.nombre.size() > 1
-        && request.resource.data.nombre.size() <= 60
-        && request.resource.data.correo == request.auth.token.email
+        && request.resource.data.usuario is string
+        && request.resource.data.usuario.matches('[a-z0-9._]{3,20}')
+        && request.auth.token.email == request.resource.data.usuario + '@aula-estudio.app'
         && request.resource.data.creado == request.time;
 
-      // Si te denegaron, puedes volver a pedir acceso. Si te bloquearon, no.
-      allow update: if (soyYo(uid)
-          && resource.data.estado == 'denegado'
-          && request.resource.data.estado == 'pendiente'
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'cambio'])
-          && request.resource.data.cambio == request.time)
-        || (esAdmin()
-          && request.resource.data.estado in ['pendiente', 'aprobado', 'denegado', 'bloqueado']
-          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'cambio']));
+      // Solo el administrador acepta o bloquea.
+      allow update: if esAdmin()
+        && request.resource.data.estado in ['pendiente', 'aprobado', 'bloqueado']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'cambio']);
 
       allow delete: if esAdmin();
     }
