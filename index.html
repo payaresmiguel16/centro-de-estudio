@@ -3457,7 +3457,7 @@ function route(){
    Si NUBE_CFG es null, la página funciona sola, sin inicio de sesión (progreso solo en el dispositivo).
    Para activar las cuentas (usuario y contraseña, solicitudes al administrador), pega aquí la
    configuración web de tu proyecto de Firebase. Ver GUIA-CUENTAS.md. */
-const NUBE_CFG=null;
+const NUBE_CFG={apiKey:'AIzaSyAP9qqasaHRTjhPzQfyDTtVDanvagNJPfA',authDomain:'centro-de-estudios-ae801.firebaseapp.com',projectId:'centro-de-estudios-ae801',storageBucket:'centro-de-estudios-ae801.firebasestorage.app',messagingSenderId:'236838467360',appId:'1:236838467360:web:26c9f4fb5a39b1aec30945'};
 const NUBE_URL='https://payaresmiguel16.github.io/centro-de-estudio/';
 const FB_V='13.5.1';
 const PRUEBA=window.__NUBE_TEST||null;
@@ -3494,6 +3494,7 @@ function msgError(e){
   if(/too-many-requests/.test(c))return 'Muchos intentos. Espera unos minutos.';
   if(/network-request-failed|unavailable/.test(c))return 'Sin internet. Revisa tu conexión.';
   if(/permission-denied/.test(c))return 'No tienes permiso para esto.';
+  if(/operation-not-allowed|configuration-not-found|admin-restricted/.test(c))return 'El inicio de sesión aún no está activado. Avísale al administrador.';
   return 'Algo salió mal. Intenta de nuevo.';
 }
 function pEntrar(modo){
