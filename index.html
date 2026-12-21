@@ -3484,7 +3484,7 @@ function pError(){
   $('#aRe').onclick=()=>location.reload();
 }
 const DOM_U='@aula-estudio.app';
-const limpiaU=u=>String(u||'').trim().toLowerCase();
+const limpiaU=u=>String(u||'').trim().toLowerCase().replace(/@.*$/,'');
 const usuarioDe=user=>user&&user.email?user.email.replace(DOM_U,''):'';
 function msgError(e){
   const c=(e&&e.code)||'';
