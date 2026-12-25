@@ -32,6 +32,7 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 Extraer los `<script>` y correr `node --check`; probar con Playwright que todos los temas y pestañas se pinten sin errores.
 
 ## Pendiente
+- Constitución, artículos 1 al 73 (materia "Constitución Política", temas `cp-*`): texto literal de SUIN-Juriscol (oct. 2024) con tildes corregidas; art. 65 según Acto Legislativo 01 de 2025; del art. 48 solo los seis primeros párrafos (faltan las reglas de pensiones del A.L. 01 de 2005). Revisar si se promulgó la reforma del art. 48 sobre mesada 14 de docentes. No mezclar estos temas con los casos de clase.
 - Fuentes ya cargadas: Reglamento de Doctrina (Res. 1528/2024), Guarnición (Res. 0242/2023), Uniformes (Res. 3372/2009), Bienestar (Res. 1572/2023) y presentación de Régimen Institucional.
 - Horario de la próxima semana (el de la semana 7-13 dic ya pasó).
 - Confirmar con el instructor: Decreto 113 (2022 o 2023), Decreto 0446 de 1950 citado para dos escuelas, y la diapositiva de "13 tipos de unidades" que muestra 4.
