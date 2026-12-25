@@ -32,6 +32,7 @@ Página personal de estudio (un solo archivo `index.html`) de un estudiante del 
 Extraer los `<script>` y correr `node --check`; probar con Playwright que todos los temas y pestañas se pinten sin errores.
 
 ## Pendiente
+- PROYECTO INSTITUCIONAL: los mandos quieren llevarla a los planes de estudio. Hoja de ruta (doc): https://claude.ai/artifact/9wwsn6hLVAs6MTuECmpadF. Falta: nombre (sugerido Aula Patria), aval escrito, repo nuevo PRIVADO con ese nombre. Logos, insignias y símbolos oficiales SOLO con archivos y autorización escrita de la institución; nunca redibujarlos por cuenta propia.
 - Fuentes ya cargadas: Reglamento de Doctrina (Res. 1528/2024), Guarnición (Res. 0242/2023), Uniformes (Res. 3372/2009), Bienestar (Res. 1572/2023) y presentación de Régimen Institucional.
 - Horario de la próxima semana (el de la semana 7-13 dic ya pasó).
 - Confirmar con el instructor: Decreto 113 (2022 o 2023), Decreto 0446 de 1950 citado para dos escuelas, y la diapositiva de "13 tipos de unidades" que muestra 4.
